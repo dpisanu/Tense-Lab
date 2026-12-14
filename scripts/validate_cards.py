@@ -32,6 +32,16 @@ def validate():
         if t['era'] not in ERAS or t['track'] not in TRACKS:errors.append(f'Ungültige Matrix-Position für {t["id"]}')
         if not isinstance(t.get('school'),bool):errors.append(f'{t["id"]}: school muss true oder false sein')
         if not all(k in t.get('examples',{}) for k in ('positive','negative','question')):errors.append(f'{t["id"]}: positive/negative/question fehlt')
+        checkin=t.get('checkin')
+        if not isinstance(checkin,dict):
+            errors.append(f'{t["id"]}: checkin-Objekt fehlt')
+        else:
+            for field in ('negativeFormula','questionFormula'):
+                if not isinstance(checkin.get(field),str) or not checkin[field].strip():
+                    errors.append(f'{t["id"]}: checkin.{field} muss Text enthalten')
+            answers=checkin.get('shortAnswers')
+            if not isinstance(answers,dict) or any(not isinstance(answers.get(q),str) or not answers[q].strip() for q in ('yes','no')):
+                errors.append(f'{t["id"]}: checkin.shortAnswers.yes/no müssen Text enthalten')
     seen=set();count=Counter()
     for i,c in enumerate(cards,1):
         if not isinstance(c,dict):errors.append(f'Karte #{i}: Objekt erwartet');continue

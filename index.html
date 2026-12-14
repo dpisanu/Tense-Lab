@@ -20,6 +20,7 @@
       <nav class="tabs" aria-label="Hauptnavigation">
         <button class="tab is-active" type="button" data-tab="overview" aria-current="page">01 <span>Überblick</span></button>
         <button class="tab" type="button" data-tab="practice">02 <span>Test me</span></button>
+        <button class="tab" type="button" data-tab="checkin">03 <span>Lernstand</span></button>
       </nav>
       <div class="topbar-side"><span class="status-dot"></span> ENGLISCH <span class="topbar-grade">/ KLASSE 7</span></div>
     </header>
@@ -82,12 +83,34 @@
           <div id="finished" class="finished" hidden></div>
         </div>
       </section>
+
+      <section class="page" id="page-checkin" aria-labelledby="checkin-title" hidden>
+        <div class="checkin-hero">
+          <div class="eyebrow"><span class="eyebrow-index">03 / SELF-CHECK</span><span class="eyebrow-line"></span> YOUR LEARNING MAP</div>
+          <h1 id="checkin-title">Know it. <span class="heading-outline">Or learn it.</span></h1>
+          <p class="hero-intro">Wie gut kennst du die Zeitformen wirklich? Schätze dich in <strong>fünf Bereichen</strong> ein. Kein Test, keine Noten – nur dein Lernplan.</p>
+          <div class="checkin-legend" aria-label="Bewertung erklären"><span><b class="legend-dot known"></b> Kann ich</span><span><b class="legend-dot practice"></b> Noch üben</span><span><b class="legend-dot open"></b> Noch offen</span></div>
+        </div>
+        <div class="checkin-dashboard">
+          <div class="checkin-dashboard-title"><span class="section-kicker">DEIN STATUS</span><h2>So weit bist du<span class="period">.</span></h2><p>Nur für diese Browser-Sitzung – beim Neuladen beginnt alles von vorne.</p></div>
+          <div class="checkin-metrics" aria-live="polite" id="checkinMetrics"><span class="loading">Wird geladen…</span></div>
+        </div>
+        <div class="checkin-toolbar">
+          <div><p class="section-kicker">SELBSTEINSCHÄTZUNG</p><h2>Deine Lern-Matrix<span class="period">.</span></h2><p>Markiere <strong>Kann ich</strong> oder <strong>Üben</strong>. Mit <strong>?</strong> kannst du dich selbst überprüfen: erst überlegen, dann die Lösung aufdecken.</p></div>
+          <div class="checkin-tools"><fieldset class="checkin-scope"><legend>Zeitformen anzeigen</legend><div class="scope-buttons"><button type="button" data-checkin-scope="school">Schulstoff (7)</button><button type="button" class="is-active" data-checkin-scope="all">Alle (13)</button></div></fieldset><button type="button" class="checkin-reset" id="resetCheckin">Zurücksetzen ↺</button></div>
+        </div>
+        <div class="checkin-table-wrap" aria-label="Selbsteinschätzung für alle Zeitformen">
+          <div class="checkin-table" id="checkinTable"><p class="loading">Lade Lern-Matrix…</p></div>
+        </div>
+        <div class="checkin-insights"><div class="checkin-insights-title"><div><p class="section-kicker">DEIN NÄCHSTER SCHRITT</p><h2>Woran kannst du arbeiten<span class="period">?</span></h2></div><span class="insight-mark" aria-hidden="true">↗</span></div><div id="checkinFocus" class="checkin-focus">Setze ein paar Markierungen, um deinen Lernfokus zu sehen.</div></div>
+      </section>
     </main>
     <footer class="footer"><div class="footer-brand">TENSE<span>LAB</span><b>.</b></div><p>Made for curious minds. Deutsch erklärt, Englisch geübt.</p><span><span class="status-dot"></span> KEIN ACCOUNT · KEIN TRACKING · KEIN SPEICHERN</span></footer>
   </div>
 
   <dialog id="tenseDialog" class="modal" aria-labelledby="tenseDialogTitle"><div id="tenseDialogContent"></div></dialog>
   <dialog id="reportDialog" class="modal report-modal" aria-labelledby="reportDialogTitle"><div id="reportDialogContent"></div></dialog>
+  <dialog id="checkinDialog" class="modal checkin-modal" aria-labelledby="checkinDialogTitle"><div id="checkinDialogContent"></div></dialog>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 </body>
 </html>

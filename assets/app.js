@@ -13,6 +13,14 @@ const ERAS = [
   {id:'future', title:'Future', sub:'Zukunft'}
 ];
 const LEVELS = {easy:'Easy',medium:'Medium',hard:'Hard',difficult:'Difficult'};
+const CHECKIN_SKILLS = [
+  {id:'when', title:'Wann verwenden?', short:'Verwendung', prompt:'Wann benutzt du diese Zeitform? Erkläre es in eigenen Worten.'},
+  {id:'signal', title:'Signalwörter', short:'Signalwörter', prompt:'Welche typischen Signalwörter fallen dir ein? Sind sie immer ein Beweis?'},
+  {id:'positive', title:'Positive (+)', short:'Bejahung (+)', prompt:'Kannst du einen bejahten englischen Satz in dieser Zeitform bilden?'},
+  {id:'negative', title:'Negative (−)', short:'Verneinung (−)', prompt:'Wie verneinst du einen Satz in dieser Zeitform? Wo steht not?'},
+  {id:'questions', title:'Questions & short answers', short:'Fragen & Antworten', prompt:'Wie stellst du eine Ja/Nein-Frage? Und wie antwortest du ganz kurz?'}
+];
+const CHECKIN_STATES = {known:'Kann ich',practice:'Noch üben',open:'Noch offen'};
 const PALETTE = {present:'#1a967e',past:'#e58b4d',future:'#4569e5'};
 const $ = (selector, context=document) => context.querySelector(selector);
 const $$ = (selector, context=document) => [...context.querySelectorAll(selector)];
@@ -23,7 +31,7 @@ const shuffle = arr => {const a = [...arr]; for(let i=a.length-1;i>0;i--){const 
 
 let tenses = [], cards = [], toastTimer, drag = null;
 const state = {
-  page:'overview', schoolOnly:true, columns:new Set(['simple','continuous','perfect']),
+  page:'overview', schoolOnly:true, columns:new Set(['simple','continuous','perfect']), checkinScope:'all', checkinRatings:{},
   selected:new Set(), level:'easy', deck:[], index:0, results:[], gameTenses:[], gameLevel:'easy'
 };
 
@@ -39,7 +47,7 @@ async function boot() {
     if (!Array.isArray(tenses) || !Array.isArray(cards) || !tenses.length) throw new Error('Keine Zeitformen gefunden.');
     state.selected = new Set(tenses.filter(t=>t.school).map(t=>t.id));
     renderColumnFilters(); renderOverview(); renderChoices();
-    buildGame();
+    renderCheckin(); buildGame();
     bindEvents();
   } catch(error) {
     console.error('Tense Lab startup error:',error);
@@ -51,6 +59,14 @@ async function boot() {
 
 function bindEvents() {
   document.addEventListener('click', e => {
+    const checkinRating = e.target.closest('[data-checkin-rating]');
+    if(checkinRating){setCheckinRating(checkinRating.dataset.checkinRating,checkinRating.dataset.checkinSkill,checkinRating.dataset.rating);return;}
+    const checkinExplain = e.target.closest('[data-checkin-explain]');
+    if(checkinExplain){showCheckinHelp(checkinExplain.dataset.checkinExplain,checkinExplain.dataset.checkinSkill);return;}
+    const scope = e.target.closest('[data-checkin-scope]');
+    if(scope){state.checkinScope=scope.dataset.checkinScope;renderCheckin();return;}
+    const reveal = e.target.closest('[data-checkin-reveal]');
+    if(reveal){$('#checkinAnswer').hidden=false;reveal.hidden=true;return;}
     const tab = e.target.closest('[data-tab]');
     if(tab){switchTab(tab.dataset.tab); return;}
     const openTense = e.target.closest('[data-tense-open]');
@@ -62,7 +78,7 @@ function bindEvents() {
     const close = e.target.closest('[data-close]');
     if(close){const dialog=close.closest('dialog');if(dialog)dialog.close();return;}
   });
-  $$('#tenseDialog, #reportDialog').forEach(dialog => {
+  $$('#tenseDialog, #reportDialog, #checkinDialog').forEach(dialog => {
     dialog.addEventListener('click', e => {if(e.target===dialog)dialog.close();});
   });
   $('#schoolOnly').addEventListener('change', e=>{state.schoolOnly=e.target.checked;renderOverview();});
@@ -83,6 +99,13 @@ function bindEvents() {
   $('#selectNone').addEventListener('click',()=>setChoices([]));
   $$('input[name="difficulty"]').forEach(radio=>radio.addEventListener('change',e=>{if(e.target.checked)state.level=e.target.value;}));
   $('#startGame').addEventListener('click',buildGame);
+  $('#resetCheckin').addEventListener('click',()=>{
+    const count=Object.keys(state.checkinRatings).length;
+    if(!count){showToast('Noch keine Markierungen vorhanden.');return;}
+    if(window.confirm('Alle Lernstand-Markierungen dieser Sitzung löschen?')){
+      state.checkinRatings={};renderCheckin();showToast('Lernstand zurückgesetzt.');
+    }
+  });
   // Tap the zone to sort, or drag the top card to the zone on phones/tablets/desktop.
   const deckEl=$('#deck');
   deckEl.addEventListener('pointerdown',startDrag);
@@ -95,7 +118,7 @@ function bindEvents() {
 }
 
 function switchTab(name){
-  if(name!=='overview'&&name!=='practice')return;
+  if(!['overview','practice','checkin'].includes(name))return;
   state.page=name;
   $$('.page').forEach(page=>{const active=page.id===`page-${name}`;page.hidden=!active;page.classList.toggle('is-active',active);});
   $$('.tab').forEach(tab=>{const active=tab.dataset.tab===name;tab.classList.toggle('is-active',active);if(active)tab.setAttribute('aria-current','page');else tab.removeAttribute('aria-current');});
@@ -180,6 +203,124 @@ function finishGame(){
   $('#finished').innerHTML=`<h3>Set complete<span class="period">.</span></h3><div class="finished-stats">${correct} / ${total} richtig zugeordnet</div><p>Gut gemacht – auch aus Fehlern lernt man. Öffne <strong>Show me</strong> unter den Feldern und schau dir die Begründungen an. Ein neues Set mischt die Karten neu.</p><div class="finished-actions"><button type="button" class="btn btn-accent" id="againBtn">Noch eine Runde ↗</button><button type="button" class="btn btn-dark" id="overviewBtn">Zum Spickzettel</button></div>`;
   $('#againBtn').addEventListener('click',buildGame);
   $('#overviewBtn').addEventListener('click',()=>switchTab('overview'));
+}
+
+// Self-check is an intentionally separate, session-only assessment of all 13 tenses.
+// A rating is stored only in this page's JS state (never cookies, localStorage or a server).
+function checkinKey(id, skill){return `${id}:${skill}`;}
+function visibleCheckinTenses(){
+  const visible=tenses.filter(t=>state.checkinScope==='all'||t.school);
+  return [...visible].sort((a,b)=>{
+    const eraOrder=['present','past','future'];
+    return eraOrder.indexOf(a.era)-eraOrder.indexOf(b.era) ||
+      (a.track==='simple' ? -1 : a.track==='continuous'? 0 : a.track==='perfect'?1:2)-
+      (b.track==='simple' ? -1 : b.track==='continuous'? 0 : b.track==='perfect'?1:2) ||
+      a.name.localeCompare(b.name);
+  });
+}
+function setCheckinRating(id,skill,value){
+  if(!byId(id)||!CHECKIN_SKILLS.some(item=>item.id===skill)||!['known','practice'].includes(value))return;
+  const key=checkinKey(id,skill);
+  if(state.checkinRatings[key]===value)delete state.checkinRatings[key];
+  else state.checkinRatings[key]=value;
+  renderCheckin();
+  // Re-rendering the matrix must not strand keyboard users at the document root.
+  if(!$('#checkinDialog').open){
+    const replacement=$$('.checkin-table [data-checkin-rating]').find(button=>
+      button.dataset.checkinRating===id && button.dataset.checkinSkill===skill && button.dataset.rating===value);
+    if(replacement)replacement.focus({preventScroll:true});
+  }
+  // Rating buttons are also inside the dialog. Keep the dialog open as the student works.
+  const dialog=$('#checkinDialog');
+  if(dialog.open){
+    $$('.checkin-dialog-rating',dialog).forEach(button=>{
+      const active=state.checkinRatings[key]===button.dataset.rating;
+      button.classList.toggle('is-chosen',active);
+      button.setAttribute('aria-pressed',String(active));
+    });
+  }
+}
+function renderCheckin(){
+  const visible=visibleCheckinTenses();
+  if(!visible.length)return;
+  $$('.scope-buttons button').forEach(b=>{
+    b.textContent=b.dataset.checkinScope==='school'
+      ? `Schulstoff (${tenses.filter(t=>t.school).length})` : `Alle (${tenses.length})`;
+    const active=b.dataset.checkinScope===state.checkinScope;
+    b.classList.toggle('is-active',active);b.setAttribute('aria-pressed',String(active));
+  });
+  let mastered=0, practice=0;
+  visible.forEach(t=>CHECKIN_SKILLS.forEach(skill=>{
+    const rating=state.checkinRatings[checkinKey(t.id,skill.id)];
+    if(rating==='known')mastered++;
+    if(rating==='practice')practice++;
+  }));
+  const total=visible.length*CHECKIN_SKILLS.length;
+  const open=total-mastered-practice;
+  $('#checkinMetrics').innerHTML=`
+    <div class="checkin-metric"><strong>${mastered}<small> / ${total}</small></strong><span>Kann ich ✓</span><div class="metric-track"><i style="width:${mastered/total*100}%"></i></div></div>
+    <div class="checkin-metric"><strong>${practice}</strong><span>Noch üben ↻</span></div>
+    <div class="checkin-metric"><strong>${open}</strong><span>Noch offen ◯</span></div>
+    <div class="checkin-metric view-count"><strong>${visible.length}<small> / ${tenses.length}</small></strong><span>Zeitformen sichtbar</span></div>`;
+  let html=`<div class="checkin-table-head"><div class="checkin-heading-tense">I KNOW… <span>ZEITFORM</span></div>${CHECKIN_SKILLS.map(s=>`<div class="checkin-heading-skill">${esc(s.title)}</div>`).join('')}</div>`;
+  let lastEra='';
+  for(const t of visible){
+    if(t.era!==lastEra){lastEra=t.era;const era=ERAS.find(x=>x.id===t.era);html+=`<div class="checkin-era" style="--accent:${PALETTE[t.era]}"><span class="checkin-era-bar"></span>${esc(era.title)} <small>— ${esc(era.sub)}</small></div>`;}
+    html+=`<div class="checkin-row" style="--accent:${PALETTE[t.era]}"><div class="checkin-tense-name"><button class="checkin-tense-link" type="button" data-tense-open="${esc(t.id)}" aria-label="Regeln für ${esc(t.name)} öffnen"><strong>${esc(t.name)}</strong><span aria-hidden="true">↗</span></button><span class="checkin-tense-formula">${esc(t.formula)}</span>${t.school?'<span class="checkin-school-tag">KLASSE 7</span>':'<span class="checkin-extra-tag">EXTRA</span>'}</div>`;
+    for(const skill of CHECKIN_SKILLS){
+      const rating=state.checkinRatings[checkinKey(t.id,skill.id)]||'open';
+      html+=`<div class="checkin-cell is-${rating}" data-checkin-cell="${esc(t.id)}:${skill.id}">
+        <span class="checkin-mobile-label">${esc(skill.short)}</span>
+        <div class="checkin-cell-action">
+          <button type="button" class="checkin-toggle known ${rating==='known'?'is-chosen':''}" data-checkin-rating="${esc(t.id)}" data-checkin-skill="${skill.id}" data-rating="known" aria-pressed="${rating==='known'}" aria-label="${esc(t.name)}: ${esc(skill.title)} – kann ich" title="Kann ich">✓</button>
+          <button type="button" class="checkin-toggle practice ${rating==='practice'?'is-chosen':''}" data-checkin-rating="${esc(t.id)}" data-checkin-skill="${skill.id}" data-rating="practice" aria-pressed="${rating==='practice'}" aria-label="${esc(t.name)}: ${esc(skill.title)} – noch üben" title="Noch üben">↻</button>
+          <button type="button" class="checkin-cell-help" data-checkin-explain="${esc(t.id)}" data-checkin-skill="${skill.id}" aria-label="${esc(t.name)}: ${esc(skill.title)} – Mini-Check öffnen" title="Mini-Check mit Beispielen">?</button>
+        </div><span class="checkin-status-label">${CHECKIN_STATES[rating]}</span></div>`;
+    }
+    html+='</div>';
+  }
+  $('#checkinTable').innerHTML=html;
+  renderCheckinFocus(visible);
+}
+function renderCheckinFocus(visible){
+  const skillTotals=CHECKIN_SKILLS.map(skill=>{
+    const known=visible.filter(t=>state.checkinRatings[checkinKey(t.id,skill.id)]==='known').length;
+    const practice=visible.filter(t=>state.checkinRatings[checkinKey(t.id,skill.id)]==='practice').length;
+    return {...skill,known,practice,open:visible.length-known-practice};
+  });
+  const allUnmarked=skillTotals.every(s=>s.known===0&&s.practice===0);
+  const attention=[...skillTotals].sort((a,b)=>b.practice-a.practice || b.open-a.open || a.known-b.known)[0];
+  const firstNeedsPractice=visible.find(t=>state.checkinRatings[checkinKey(t.id,attention.id)]==='practice');
+  const firstOpen=visible.find(t=>!state.checkinRatings[checkinKey(t.id,attention.id)]);
+  const suggested=firstNeedsPractice||firstOpen;
+  $('#checkinFocus').innerHTML=`<div class="checkin-focus-bars">${skillTotals.map(s=>`
+    <div class="checkin-focus-item"><div class="focus-item-head"><strong>${esc(s.short)}</strong><span>${s.known} / ${visible.length} sicher</span></div>
+    <div class="focus-track"><span style="width:${s.known/visible.length*100}%"></span></div>
+    <small>${s.practice} zum Üben · ${s.open} offen</small></div>`).join('')}</div>
+    <div class="focus-advice">${allUnmarked?'<strong>Ready when you are.</strong><p>Starte mit einer Zeitform. Überlege erst selbst und öffne dann den Mini-Check mit <b>?</b>.</p>':`<strong>${skillTotals.every(s=>s.known===visible.length)?'Alles grün. Stark!':'Dein Fokus: '+esc(attention.short)}</strong><p>${skillTotals.every(s=>s.known===visible.length)?'Alle sichtbaren Bereiche hast du als sicher markiert. Du kannst im Test me dein Wissen prüfen.':'Du hast hier '+attention.practice+' Bereiche als „Noch üben“ markiert und '+attention.open+' noch nicht eingeschätzt. Nimm dir einen davon vor.'}</p>`}
+    ${suggested?`<button class="btn btn-dark" type="button" data-checkin-explain="${esc(suggested.id)}" data-checkin-skill="${attention.id}">Mini-Check: ${esc(suggested.name)} ↗</button>`:`<button class="btn btn-dark" type="button" data-tab="practice">Test me öffnen ↗</button>`}</div>`;
+}
+function checkinAnswer(t,skill){
+  const info=t.checkin||{};
+  const example=(label,sentence)=>`<div class="checkin-answer-example"><small>${label}</small><strong>${esc(sentence)}</strong></div>`;
+  switch(skill){
+    case 'when':return `<p>${esc(t.when)}</p>${example('WORAN ERKENNST DU ES?',t.recognition)}<div class="tip-block"><strong>Merke:</strong> ${esc(t.tip)}</div>`;
+    case 'signal':return `<div class="checkin-signal-list">${t.signal.split('·').map(x=>`<span>${esc(x.trim())}</span>`).join('')}</div>${example('BEJAHTER BEISPIELSATZ',t.examples.positive)}${example('VERNEINTER BEISPIELSATZ',t.examples.negative)}<div class="tip-block"><strong>Achtung:</strong> Signalwörter sind Hinweise, keine sicheren Regeln. Entscheidend sind Bedeutung und Verbform.</div>`;
+    case 'positive':return `<div class="checkin-answer-formula">${esc(t.formula)}</div>${example('BEISPIEL (+)',t.examples.positive)}<p class="checkin-note">Denk an das Subjekt und die richtige Verbform.</p>`;
+    case 'negative':return `<div class="checkin-answer-formula">${esc(info.negativeFormula||t.formula)}</div>${example('BEISPIEL (−)',t.examples.negative)}<div class="tip-block"><strong>Merke:</strong> ${esc(t.tip)}</div>`;
+    case 'questions':return `<div class="checkin-answer-formula">${esc(info.questionFormula||t.formula)}</div>${example('FRAGE (?)',t.examples.question)}<div class="checkin-short-answers"><div class="short-yes">✓ ${esc(info.shortAnswers?.yes||'Yes, ...')}</div><div class="short-no">✕ ${esc(info.shortAnswers?.no||'No, ...')}</div></div><p class="checkin-note">Kurzantworten wiederholen normalerweise nur das passende Hilfsverb.</p>`;
+    default:return '';
+  }
+}
+function showCheckinHelp(id,skillId){
+  const t=byId(id),skill=CHECKIN_SKILLS.find(x=>x.id===skillId);
+  if(!t||!skill)return;
+  const rating=state.checkinRatings[checkinKey(id,skillId)]||'open';
+  $('#checkinDialogContent').innerHTML=`<header class="modal-header" style="${tone(t)}"><span class="modal-eyebrow">SELF-CHECK / ${esc(skill.short.toUpperCase())}</span><button type="button" class="close-modal" data-close aria-label="Schließen">×</button><h2 id="checkinDialogTitle">${esc(t.name)}</h2><p class="modal-subtitle">${esc(skill.title)}</p></header>
+  <div class="modal-body"><div class="checkin-question"><span>DEIN MINI-CHECK</span><h3>${esc(skill.prompt)}</h3><p>Erst im Kopf beantworten, dann die Lösung ansehen.</p></div>
+  <button type="button" class="btn btn-accent checkin-reveal" data-checkin-reveal>Antwort aufdecken ↓</button><div id="checkinAnswer" class="checkin-answer" hidden><span class="answer-eyebrow">DIE LÖSUNG</span>${checkinAnswer(t,skillId)}</div>
+  <div class="checkin-dialog-ratings"><p>Wie sicher fühlst du dich?</p><div class="checkin-dialog-actions"><button type="button" class="checkin-dialog-rating practice ${rating==='practice'?'is-chosen':''}" aria-pressed="${rating==='practice'}" data-checkin-rating="${esc(id)}" data-checkin-skill="${skillId}" data-rating="practice">↻ Noch üben</button><button type="button" class="checkin-dialog-rating known ${rating==='known'?'is-chosen':''}" aria-pressed="${rating==='known'}" data-checkin-rating="${esc(id)}" data-checkin-skill="${skillId}" data-rating="known">✓ Kann ich</button></div></div><div class="modal-close-footer"><button class="btn btn-dark" type="button" data-close>Zur Matrix ↗</button></div></div>`;
+  $('#checkinDialog').showModal();
 }
 
 function showTense(id){

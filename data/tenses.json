@@ -33,7 +33,15 @@
       "question": "Does your brother play tennis?"
     },
     "tip": "Bei he, she, it bekommt das Verb meist ein -s. In Fragen und Verneinungen übernimmt does das -s: Does she play? Ausnahme: be benutzt am/is/are und bildet Fragen ohne do/does (Is he happy?).",
-    "recognition": "Grundform bzw. -s nach he/she/it; bei Fragen und Verneinungen do/does."
+    "recognition": "Grundform bzw. -s nach he/she/it; bei Fragen und Verneinungen do/does.",
+    "checkin": {
+      "negativeFormula": "do / does not + Grundform (bei be: am / is / are not)",
+      "questionFormula": "Do / Does + Person + Grundform? (bei be: Am / Is / Are ...?)",
+      "shortAnswers": {
+        "yes": "Yes, he does.",
+        "no": "No, he doesn’t."
+      }
+    }
   },
   {
     "id": "present-progressive",
@@ -71,7 +79,15 @@
       "question": "Are you waiting for the bus?"
     },
     "tip": "Nicht nur -ing! Das passende am/is/are muss immer davorstehen.",
-    "recognition": "am/is/are + Verb mit -ing."
+    "recognition": "am/is/are + Verb mit -ing.",
+    "checkin": {
+      "negativeFormula": "am / is / are + not + verb-ing",
+      "questionFormula": "Am / Is / Are + Person + verb-ing?",
+      "shortAnswers": {
+        "yes": "Yes, I am.",
+        "no": "No, I’m not."
+      }
+    }
   },
   {
     "id": "present-perfect",
@@ -109,7 +125,15 @@
       "question": "Have you ever visited Scotland?"
     },
     "tip": "Bei einer abgeschlossenen Zeitangabe wie yesterday nutzt du normalerweise Simple Past, nicht Present Perfect.",
-    "recognition": "have/has + 3. Verbform; wichtig ist der Bezug zu jetzt."
+    "recognition": "have/has + 3. Verbform; wichtig ist der Bezug zu jetzt.",
+    "checkin": {
+      "negativeFormula": "have / has + not + 3rd form",
+      "questionFormula": "Have / Has + Person + 3rd form?",
+      "shortAnswers": {
+        "yes": "Yes, I have.",
+        "no": "No, I haven’t."
+      }
+    }
   },
   {
     "id": "present-perfect-progressive",
@@ -147,7 +171,15 @@
       "question": "Have they been playing all afternoon?"
     },
     "tip": "for = Dauer (for two hours), since = Startpunkt (since Monday).",
-    "recognition": "have/has been + -ing, oft mit for oder since."
+    "recognition": "have/has been + -ing, oft mit for oder since.",
+    "checkin": {
+      "negativeFormula": "have / has + not + been + verb-ing",
+      "questionFormula": "Have / Has + Person + been + verb-ing?",
+      "shortAnswers": {
+        "yes": "Yes, they have.",
+        "no": "No, they haven’t."
+      }
+    }
   },
   {
     "id": "simple-past",
@@ -182,7 +214,15 @@
       "question": "Did you see the match last night?"
     },
     "tip": "Nach did und didn’t steht immer die Grundform: Did she go? (nicht went). Bei be heißt es was/were: Were you ill? (ohne did).",
-    "recognition": "2. Form oder -ed; bei Fragen/Verneinungen did + Grundform."
+    "recognition": "2. Form oder -ed; bei Fragen/Verneinungen did + Grundform.",
+    "checkin": {
+      "negativeFormula": "did not + Grundform (bei be: was / were not)",
+      "questionFormula": "Did + Person + Grundform? (bei be: Was / Were ...?)",
+      "shortAnswers": {
+        "yes": "Yes, I did.",
+        "no": "No, I didn’t."
+      }
+    }
   },
   {
     "id": "past-progressive",
@@ -220,7 +260,15 @@
       "question": "Was she sleeping when you called?"
     },
     "tip": "while ist ein Hinweis, aber kein Automatismus. Entscheidend ist: War die Handlung gerade im Verlauf?",
-    "recognition": "was/were + -ing; eine andauernde Handlung in der Vergangenheit."
+    "recognition": "was/were + -ing; eine andauernde Handlung in der Vergangenheit.",
+    "checkin": {
+      "negativeFormula": "was / were + not + verb-ing",
+      "questionFormula": "Was / Were + Person + verb-ing?",
+      "shortAnswers": {
+        "yes": "Yes, she was.",
+        "no": "No, she wasn’t."
+      }
+    }
   },
   {
     "id": "past-perfect",
@@ -258,7 +306,15 @@
       "question": "Had you finished before the deadline?"
     },
     "tip": "Past Perfect zeigt die frühere von zwei vergangenen Handlungen.",
-    "recognition": "had + 3. Verbform, zeitlich vor einem anderen Vergangenheitsereignis."
+    "recognition": "had + 3. Verbform, zeitlich vor einem anderen Vergangenheitsereignis.",
+    "checkin": {
+      "negativeFormula": "had + not + 3rd form",
+      "questionFormula": "Had + Person + 3rd form?",
+      "shortAnswers": {
+        "yes": "Yes, I had.",
+        "no": "No, I hadn’t."
+      }
+    }
   },
   {
     "id": "past-perfect-progressive",
@@ -296,7 +352,15 @@
       "question": "Had she been running before the race stopped?"
     },
     "tip": "Diese Zeitform verbindet Dauer und einen früheren Zeitpunkt in der Vergangenheit.",
-    "recognition": "had been + -ing; Dauer vor einem vergangenen Zeitpunkt."
+    "recognition": "had been + -ing; Dauer vor einem vergangenen Zeitpunkt.",
+    "checkin": {
+      "negativeFormula": "had + not + been + verb-ing",
+      "questionFormula": "Had + Person + been + verb-ing?",
+      "shortAnswers": {
+        "yes": "Yes, she had.",
+        "no": "No, she hadn’t."
+      }
+    }
   },
   {
     "id": "will-future",
@@ -334,7 +398,15 @@
       "question": "Will robots help in our homes one day?"
     },
     "tip": "Nach will kommt immer die Grundform, auch bei he/she/it: she will go, nicht goes.",
-    "recognition": "will / won’t + Grundform; oft Prognose oder spontaner Entschluss."
+    "recognition": "will / won’t + Grundform; oft Prognose oder spontaner Entschluss.",
+    "checkin": {
+      "negativeFormula": "will not / won’t + Grundform",
+      "questionFormula": "Will + Person + Grundform?",
+      "shortAnswers": {
+        "yes": "Yes, they will.",
+        "no": "No, they won’t."
+      }
+    }
   },
   {
     "id": "going-to-future",
@@ -372,7 +444,15 @@
       "question": "Are you going to watch the match tonight?"
     },
     "tip": "going to und will sind nicht austauschbar: Pläne und sichtbare Hinweise sprechen oft für going to.",
-    "recognition": "am/is/are going to + Grundform; Plan oder Hinweis."
+    "recognition": "am/is/are going to + Grundform; Plan oder Hinweis.",
+    "checkin": {
+      "negativeFormula": "am / is / are + not + going to + Grundform",
+      "questionFormula": "Am / Is / Are + Person + going to + Grundform?",
+      "shortAnswers": {
+        "yes": "Yes, I am.",
+        "no": "No, I’m not."
+      }
+    }
   },
   {
     "id": "future-progressive",
@@ -410,7 +490,15 @@
       "question": "Will they be playing at six tomorrow?"
     },
     "tip": "Nicht verwechseln mit going to: Bei will be + -ing steht die Handlung im Verlauf.",
-    "recognition": "will be + -ing, zu einem künftigen Zeitpunkt."
+    "recognition": "will be + -ing, zu einem künftigen Zeitpunkt.",
+    "checkin": {
+      "negativeFormula": "will not + be + verb-ing",
+      "questionFormula": "Will + Person + be + verb-ing?",
+      "shortAnswers": {
+        "yes": "Yes, they will.",
+        "no": "No, they won’t."
+      }
+    }
   },
   {
     "id": "future-perfect",
@@ -448,7 +536,15 @@
       "question": "Will they have cleaned up by eight?"
     },
     "tip": "by bedeutet hier spätestens bis zu einem bestimmten Zeitpunkt.",
-    "recognition": "will have + 3. Form; bis dahin abgeschlossen."
+    "recognition": "will have + 3. Form; bis dahin abgeschlossen.",
+    "checkin": {
+      "negativeFormula": "will not + have + 3rd form",
+      "questionFormula": "Will + Person + have + 3rd form?",
+      "shortAnswers": {
+        "yes": "Yes, they will.",
+        "no": "No, they won’t."
+      }
+    }
   },
   {
     "id": "future-perfect-progressive",
@@ -486,6 +582,14 @@
       "question": "By Friday, will they have been training for six weeks?"
     },
     "tip": "Diese Form ist fortgeschritten und im Schulstoff der 7. Klasse meist noch nicht nötig.",
-    "recognition": "will have been + -ing; Dauer bis zu einem zukünftigen Zeitpunkt."
+    "recognition": "will have been + -ing; Dauer bis zu einem zukünftigen Zeitpunkt.",
+    "checkin": {
+      "negativeFormula": "will not + have + been + verb-ing",
+      "questionFormula": "Will + Person + have + been + verb-ing?",
+      "shortAnswers": {
+        "yes": "Yes, they will.",
+        "no": "No, they won’t."
+      }
+    }
   }
 ]
