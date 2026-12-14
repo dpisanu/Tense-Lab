@@ -231,3 +231,48 @@
 @media (max-width:760px){.lab-hero{padding:40px 0 30px}.lab-hero-sign{display:none}.lab-hero h1{font-size:clamp(52px,10vw,76px)}.lab-setup{padding:20px 15px;margin-top:16px}.lab-tense-choices{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.lab-pick{padding:9px;min-height:47px}.lab-pick span{font-size:11px}.lab-pick small{display:none}.lab-setting-footer{align-items:stretch}.lab-setting-footer>fieldset{width:100%}.lab-levels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.lab-levels span{min-width:0}.lab-setting-footer>.btn{width:100%}.lab-statusbar{padding:13px 12px;gap:11px}.lab-case-paper{padding:16px 14px 22px}.lab-sentence{font-size:clamp(23px,6vw,32px);line-height:1.8}.lab-steps{grid-template-columns:1fr;gap:9px}.lab-step{padding:17px 14px}.lab-feedback-grid{grid-template-columns:1fr}.lab-feedback{padding:16px 13px}.lab-summary{padding:27px 16px}.lab-summary-actions .btn{width:100%}}
 @media (max-width:430px){.lab-setting-row{flex-wrap:wrap}.lab-batch button{font-size:11px}.lab-option{font-size:12px}.lab-choices{gap:6px}.lab-statusbar .lab-label{display:none}.lab-stage-progress{min-width:50px}.lab-case-top{font-size:9px}.lab-pick{gap:5px}.lab-hero .hero-intro{font-size:14px}}
 @media(prefers-reduced-motion:reduce){.lab-token,.lab-stage-progress>div{transition:none}}
+
+/* Mobile navigation: four full-size tabs are always visible and easy to tap. */
+@media (max-width: 600px) {
+  .topbar .tabs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: repeat(2, minmax(48px, auto));
+    width: 100%;
+    flex: 1 0 100%;
+    height: auto;
+    gap: 8px;
+    margin-top: 8px;
+    padding-bottom: 10px;
+    align-items: stretch;
+  }
+  .topbar .tabs .tab {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    min-height: 48px;
+    padding: 10px 5px;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-bottom: 3px solid transparent;
+    border-radius: 6px;
+    color: #555f5d;
+    font-size: 11px;
+    white-space: nowrap;
+    touch-action: manipulation;
+  }
+  .topbar .tabs .tab span {
+    font-size: 13px;
+    margin-left: 5px;
+  }
+  .topbar .tabs .tab.is-active {
+    background: #edf0fd;
+    border-color: #b7c5f8;
+    border-bottom-color: var(--blue);
+    color: var(--ink);
+  }
+}
+
+/* Navigation labels no longer have number prefixes. */
+.topbar .tabs .tab span { margin-left: 0; }

@@ -76,8 +76,6 @@ function bindEvents() {
     if(scope){state.checkinScope=scope.dataset.checkinScope;renderCheckin();return;}
     const reveal = e.target.closest('[data-checkin-reveal]');
     if(reveal){$('#checkinAnswer').hidden=false;reveal.hidden=true;return;}
-    const tab = e.target.closest('[data-tab]');
-    if(tab){switchTab(tab.dataset.tab); return;}
     const openTense = e.target.closest('[data-tense-open]');
     if(openTense){showTense(openTense.dataset.tenseOpen);return;}
     const report = e.target.closest('[data-report]');
@@ -570,4 +568,13 @@ function handleLabCommand(button){
   }
 }
 
+// Keep page navigation functional even if a content JSON request fails.
+// Bind it before the asynchronous content initialization finishes.
+function bindNavigation() {
+  document.addEventListener('click', event => {
+    const tab = event.target.closest('[data-tab]');
+    if (tab) switchTab(tab.dataset.tab);
+  });
+}
+bindNavigation();
 boot();
