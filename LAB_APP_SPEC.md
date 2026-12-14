@@ -1,7 +1,7 @@
 # Lab App — Shared Product, Design & Engineering Specification
 
 > **Reusable reference for building a family of learning Labs**  
-> Version: **1.0** · Reference application: **Tense Lab** (December 2026)  
+> Version: **1.1** · Reference application: **Tense Lab** (December 2026)  
 > Status: **Product/design specification**, not an executable starter template  
 > Primary audience: developers, designers and AI coding assistants building the next Lab
 
@@ -27,12 +27,12 @@ The **subject matter, sample questions, correct answers, skills, scoring rules a
 
 **Mission:** Make difficult school topics approachable for German-speaking students through clear explanations, short interactive activities, and useful feedback. A Lab should feel like a modern learning tool, **not** a toddler game or a traditional worksheet copied to a screen.
 
-**Primary users:** approximately 12–13-year-old students (German schools, beginning with grade 7). Other ages MAY be supported by changing learning content and language level without changing the product-family shell.
+**Primary users:** approximately 12–13-year-old students in German schools (beginning with grade 7), who need school topics explained in **accessible German**. In the reference product, Tense Lab, learners are studying **English as a foreign language**, not reading an app intended for native English speakers. German is the language of instruction and support; English is the language being learned and practised. Students in Germany may have different home languages, so do not equate “German-speaking” with a required German mother tongue. Other subjects, languages and ages MAY be supported by changing learning content and language level without changing the product-family shell.
 
 **Experience principles:**
 
 1. **Understand → practise → assess → apply.** Each Lab helps students learn concepts, test recognition, calibrate confidence and apply knowledge in context.
-2. **German explains; the subject supplies the exercises.** UI instructions, help and feedback default to plain German. Exercises use the language/notation appropriate to the topic (e.g. English sentences in Tense Lab).
+2. **German explains; learners practise the target subject.** UI instructions, conceptual explanations, hints, error feedback and learning strategies MUST use clear, age-appropriate German by default. In Tense Lab, example and exercise sentences MUST use authentic English, with German scaffolding around them. This is a pedagogical requirement, not merely a localization choice; see §7.
 3. **Cool, not cringe.** Editorial typography, restrained color, purposeful motion; avoid cartoon mascots, childish badges, confetti explosions, forced slang and nagging gamification.
 4. **No punishment for mistakes.** Allow retries, reveal *why* something was wrong, and offer targeted practice.
 5. **Works on phones first.** Tap interaction MUST be sufficient; drag-and-drop, hover or precise selection MUST NOT be the only way to play.
@@ -55,7 +55,7 @@ The **subject matter, sample questions, correct answers, skills, scoring rules a
 | Topic selector | Same preset/button styling and active-state behavior | `Basis (N)`/`Schulstoff (N)`, `Alle (M)`, `Reset`; actual counts/topics |
 | Difficulty | Easy, Medium, Hard, Difficult | Meaning and content of each level |
 | Feedback | Immediate, specific, non-shaming, retryable | Correctness rules and explanations |
-| UI language | German-first, compact English micro-headlines permitted | Technical subject terminology |
+| Learner/content language | German as the default instructional/scaffolding language for students in Germany; subject content is taught step by step | Target language/notation for authentic examples (e.g. English in Tense Lab); configurable for future Labs |
 | Content | JSON loading, validation and clear IDs | Data schemas and content themselves |
 | Hosting | GitHub Pages via Actions, static `dist/` | Repository name, page metadata, workflow display name |
 | Legal/privacy | Clear content-versus-code license scope; no session retention | Owner/license notices; third-party materials |
@@ -197,7 +197,7 @@ The **design and behavior** of these components are stable across Labs. Implemen
 ### 6.2 Learning overview
 
 - Show subject structure in an understandable map, grid or categorized cards, **not necessarily the Tense Lab 3 × 4 matrix**.
-- Each card communicates at a glance: **what it is**, **when/why to use it**, **core rule/formula**, and **one example** when sensible.
+- Each card communicates at a glance: **what it is**, **when/why to use it**, **core rule/formula**, and **one example** when sensible. For Tense Lab specifically, preserve the student-facing mental model: **wer?** (subject), **wie?** (verb construction), **wann/wofür?** (time relation and use). The **detailed overlay** contains positive/negative/question patterns, examples, contrasting use and common mistakes; see §7.
 - Click/tap opens a more detailed overlay with rules, worked examples, misconceptions and a simple way to close.
 - Allow filtering to the learner's current syllabus and, where useful, to categories/columns.
 
@@ -232,20 +232,142 @@ Every interactive module should handle: **loading**, **ready**, **empty selectio
 
 ---
 
-## 7. Difficulty, scoring and pedagogy
+## 7. Learner language, content design, difficulty and pedagogy
 
-Keep the visible level names: **Easy / Medium / Hard / Difficult**. Their meaning is subject-specific, but SHOULD follow increasing cognitive demand:
+> **Family-wide pedagogical invariant:** The Lab is made for **German-speaking school students learning a subject**, not subject experts or native speakers of the target language. **The explanations must meet students where they are.** A beautiful interface with poorly scaffolded learning content does not meet the Lab standard.
 
-| Level | Suggested learning demand |
+### 7.1 Learner and language contract (MUST)
+
+**Reference situation — Tense Lab:** A student at a German secondary school, approximately grade 7, is learning **English as a foreign language**. The student's German supports comprehension; **English is the object of study**, not the assumed language for lengthy instructions.
+
+- **German for teaching:** Write navigation, instructions, learning goals, concept summaries, hints, success/error explanations, reflection prompts and study guidance in **clear, natural German**. Address students directly with **du**; use correct but approachable wording. Do not write a German sentence that is merely a literal translation of an English UI phrase.
+- **Target language for practice:** Use authentic, grammatically accurate **English sentences** for Tense Lab's examples, questions and text cases. Keep relevant English grammar names (e.g. *Simple Present*, *Past Progressive*) so they match the classroom and handout. At first contact, give a short German description rather than replacing established grammar terms.
+- **Purposeful language switching:** Use English where students **need to see or produce English**; use German where they **need to understand the explanation or instructions**. Do not indiscriminately translate every English practice sentence: a translation may reveal a tense, a clue or the correct answer. Offer optional vocabulary support only when it does not solve the question for them.
+- **Concept before terminology:** Explain what an idea means before presenting a long technical label, exception list or abstract rule. Teach new terminology in context. Do not assume knowledge of grammatical terms like *participle*, *auxiliary* or *infinitive* unless briefly defined or already taught.
+- **Portable principle for other Labs:** The shared invariant is **accessible German scaffolding for the intended German-school audience**, with authentic subject notation, terms or target language. A Math Lab may use German for both questions and explanations and mathematical notation for calculations. A French Lab would use French example sentences but German explanations. Each Lab brief MUST state the instruction language, practice language/notation and learners' assumed prior knowledge.
+
+**Canonical Tense Lab product promise (source wording):**
+
+> Englische Zeitformen, auf Deutsch erklärt. Jede Karte zeigt dir **wer** etwas macht, **wie** das Verb aussieht und **wann** es passiert.
+
+This sentence is not only homepage copy; it is a **content architecture requirement**. In particular, “wann” includes **when an event occurs, its duration or relationship to another event, and when/why a tense is used**. Do not reduce a tense to a calendar date or a keyword lookup.
+
+### 7.2 The three-question explanation model
+
+A learner should be able to answer **three understandable questions** after reading a card:
+
+| Student question | What content must explain | Tense Lab illustration | Future-Lab equivalent |
+| --- | --- | --- | --- |
+| **Wer oder was?** | What person, object or situation is involved? What changes with the subject? | `I/you/we/they` versus `he/she/it` | Which numbers, objects, places, people or phenomena are involved? |
+| **Wie funktioniert es?** | How do I build, recognize or apply it? | `he plays` versus `he is playing`; auxiliaries and verb forms | Formula, procedure, steps, evidence or mechanism |
+| **Wann oder wofür?** | In which situation is it correct, useful or appropriate? | Habits versus something happening now | When to apply a method; why a concept explains a situation |
+
+- Use these **as a cognitive scaffold, not identical labels forced onto every subject**. A Geography Lab might ask **Wo? / Woran erkenne ich es? / Warum dort?**; a Physics Lab might ask **Was passiert? / Wie? / Warum?**.
+- The quick card MUST contain the **smallest useful answer** to these questions; the overlay expands them with constructions, contrast examples and nuance.
+- The school/current-topic filter MUST control **which concepts are shown**, not whether their explanations become precise or accurate.
+
+**Example — appropriate Tense Lab card:**
+
+| Layer | Content |
 | --- | --- |
-| Easy | Recognition, limited options, one clear concept and obvious clues |
-| Medium | Apply rule in context; more plausible distractors or an intermediate step |
-| Hard | Multi-step context, compare similar concepts, fewer obvious clues |
-| Difficult | Independent application/typed answer, larger context, justify reasoning |
+| Heading | **Simple Present** |
+| Kurz erklärt (DE) | **Gewohnheiten, regelmäßige Abläufe und allgemeine Tatsachen.** |
+| Wer? | **I/you/we/they** und **he/she/it** |
+| Wie? | `I play.` / `She plays.` — bei **he/she/it** oft **-s** am Verb |
+| Wann/wofür? | Etwas passiert **regelmäßig**, nicht zwingend genau jetzt. |
+| Beispiel (EN) | `Mila plays football every Friday.` |
+| Hinweis (DE) | **every Friday** deutet auf eine Gewohnheit hin; die Gewohnheit ist der eigentliche Grund für die Zeitform. |
+| Vergleich (EN + DE) | `Mila is playing football right now.` — gerade jetzt statt regelmäßig. |
 
-Avoid changing difficulty merely by making language harder or trick questions less fair. Display what level changes before a round begins. Keep random selection **balanced across selected topics** so one topic does not dominate because its JSON file has more examples. Don't imply point totals are comparable across different exercise types unless the scoring models actually match.
+This is illustrative content, **not an attempt to replace the current `data/tenses.json` schema or an exhaustive tense definition**.
 
-**Feedback template:** “Deine Antwort → richtige/stronger answer → decisive clue/rule → why the alternative was wrong → try again or continue.” Offer an optional short German explanation first, with more detail on request.
+### 7.3 Required educational layers (MUST where applicable)
+
+A concept should have **progressive disclosure** rather than a giant wall of rules:
+
+1. **Quick glance (overview card):** Name, **one-sentence German meaning**, a small **how it works** rule, and **one authentic example**. A student should understand the main idea in a few seconds.
+2. **Explain (overlay):** Full forms/steps, typical situations, a positive example, an incorrect or contrasting example when valuable, and the reason for the difference. For English grammar, show **positive (+), negative (−), questions and short answers** where relevant.
+3. **Try (practice):** Ask the student to **make a decision**—choose, sort, construct, mark evidence, or type—not merely read the same information again.
+4. **Understand feedback:** Reveal the correct answer **and the reasoning** in German. Highlight the evidence, state why a tempting alternative fails, and allow retry or a targeted next task.
+5. **Reflect (Lernstand):** Let the student distinguish “I recognize this” from “I can explain and apply this.” Self-rating must not be presented as a verified score.
+
+**Content authors MUST provide actual explanations and useful examples**, not placeholders like “This is the correct tense,” “Remember the rule,” or unexplained green/red correctness labels.
+
+### 7.4 Signal words, clues, and honest grammar explanations
+
+**In a foreign-language Lab, avoid teaching false one-word rules.** Signal words are often clues, not guaranteed proof. The *situation and meaning* can be more important than a phrase.
+
+- Distinguish **time/frequency expressions** (e.g. `every Friday`, `yesterday`), **grammatical form** (e.g. `has + past participle`), and **contextual evidence** (e.g. visible clouds supporting a going-to prediction).
+- If a sentence has **no decisive signal word**, teach that explicitly. Never require a student to tap an invented clue merely to earn points.
+- Cases with multiple plausible grammatical answers MUST accept all defensible answers **or add enough context** to make one answer clearly intended. Signal-word claims and answer keys require human educational review.
+- A distractor should reflect a **realistic misconception**, not arbitrary nonsense. Wrong-answer feedback should explain the difference between the selected and expected tense.
+- A case should ask students to justify a choice using **evidence** where possible: “Woran erkennst du das?” or “Warum passt diese Zeitform hier besser?”
+
+For other subjects, transfer the same principle: **evidence is not the same as a memorized keyword**, and causal or procedural understanding is more valuable than matching surface patterns.
+
+### 7.5 Language and tone guide for student-facing material
+
+- **German voice:** Direct, respectful, patient, confident, and clear. Prefer short active sentences over textbook bureaucracy. Do not sound like a cartoon character; avoid forced teen slang, overexcitement, sarcasm or shame.
+- **One idea at a time:** Use one learning point per summary, one primary decision per simple exercise, and break longer explanations into titled subsections. Prefer short readable blocks on mobile; never shrink text excessively to fit.
+- **Use concrete, relatable examples:** Familiar school, hobbies, friends, travel, sport and ordinary everyday situations may help, but vary names, situations and contexts. Avoid assumptions about students' family income, cultural background or home language.
+- **Be precise when simplifying:** Keep grammatical forms and rules accurate. Identify common patterns as common patterns rather than universal guarantees; introduce exceptions when pedagogically useful.
+- **Don't leak answers in hints:** The first hint should guide attention or recall (e.g. “Geht es um etwas Regelmäßiges oder um jetzt?”), not reveal the correct tense or full missing phrase.
+- **Vocabulary is not the test unless intended:** New English words should not unnecessarily prevent a learner from demonstrating knowledge of grammar. Use accessible English, optional unobtrusive definitions, and graded context; don't make higher levels harder merely through obscure vocabulary.
+- **No patronizing language:** Mistakes should be described as revisable ideas (“Fast — hier geht es um eine Gewohnheit …”), not as a judgment of the learner.
+
+**Preferred writing patterns:**
+
+| Purpose | Good student-facing German | Avoid |
+| --- | --- | --- |
+| Intro | `Hier lernst du, wann du die Zeitform benutzt und wie du sie bildest.` | `Master the tense like a pro!` |
+| Instruction | `Wähle die Zeitform. Markiere danach die Hinweise im Satz.` | `Select the appropriate answer and identify linguistic indicators.` |
+| Hint | `Passiert das regelmäßig oder gerade jetzt?` | `Die Antwort ist Present Progressive.` |
+| Helpful error | `Noch nicht ganz: „every Friday“ beschreibt etwas Regelmäßiges.` | `Falsch!` |
+| Success | `Richtig. Das ist eine Gewohnheit — deshalb Simple Present.` | `Superduper! 1000 XP!` |
+
+### 7.6 Difficulty and fair challenges
+
+Keep the visible level names: **Easy / Medium / Hard / Difficult**. Their meaning is subject-specific, but SHOULD follow increasing **cognitive demand** rather than increasingly difficult German instructions or obscure English vocabulary:
+
+| Level | Suggested learning demand | Example in Tense Lab |
+| --- | --- | --- |
+| Easy | Recognition, limited options, one clear concept and obvious clues | Choose a tense for one short sentence |
+| Medium | Apply rule in context; more plausible distractors or an intermediate step | Choose tense and verb form and mark the clue |
+| Hard | Multi-step context, compare similar concepts, fewer obvious clues | Distinguish tenses in connected sentences |
+| Difficult | Independent application/typed answer, larger context, justify reasoning | Fill in a story gap and explain the time relationship |
+
+Display what level changes before a round begins. Keep random selection **balanced across selected topics** so one topic does not dominate because its JSON file has more examples. Don't imply point totals are comparable across different exercise types unless the scoring models actually match.
+
+### 7.7 Feedback contract (MUST)
+
+The feedback sequence should be **“Deine Antwort → richtige/stronger answer → decisive clue/rule → why the alternative was wrong → try again or continue.”** Give the **short German explanation first**, with more detail on request.
+
+For example, for `Mila plays football every Friday.`:
+
+- **Richtige Antwort:** `Simple Present`.
+- **Begründung (DE):** `„Every Friday“ deutet auf etwas Regelmäßiges hin. Das Simple Present beschreibt hier eine Gewohnheit.`
+- **Form-Hinweis (DE):** `Bei „Mila“ (she) bekommt „play“ ein -s: plays.`
+- **Abgrenzung (DE):** `Present Progressive würde eher eine Handlung betonen, die gerade abläuft.`
+
+A feedback message should address the **specific student decision** and not simply repeat an unrelated grammar rule. Where the student chose the right tense but missed the clue or reason, award the relevant partial credit if the activity supports it.
+
+### 7.8 Editorial acceptance checklist — content must pass human review
+
+Before publishing a new concept or case, a reviewer SHOULD be able to answer **yes** to each applicable question:
+
+- [ ] Can a **German-speaking grade-7 learner** understand the instruction **without advanced English**?
+- [ ] Are the **learning goal, usage and construction** clear, not just the English name of the tense/concept?
+- [ ] Does the explanation show **what/who**, **how**, and **when/why** (or a subject-appropriate equivalent)?
+- [ ] Is at least one **realistic, correct example** provided in the target language/notation?
+- [ ] Is a **German explanation of why** the example is correct available?
+- [ ] Are signal words/evidence presented **without misleading absolute rules**?
+- [ ] Is the correct answer **unambiguous or are legitimate alternatives handled**?
+- [ ] Does a wrong answer receive **reasoned, age-appropriate feedback**?
+- [ ] Are hints helpful without immediately revealing the solution?
+- [ ] Do length, vocabulary, touch targets and text segmentation work **on a phone**?
+- [ ] Is the content **original or properly licensed**, and free of personal information?
+
+**CI can validate the presence, types and references of JSON fields; it cannot reliably approve educational quality.** Human content review is required before publishing new cases. New Labs MUST document their student-facing language and editorial rules in their New Lab Brief.
 
 ---
 
@@ -260,7 +382,8 @@ Avoid changing difficulty merely by making language harder or trick questions le
 - Include `difficulty`, `topicId`/equivalent, correct-answer key, feedback/explanation, and stable ID as needed for every graded exercise.
 - Validate JSON **structure and referential integrity in CI**. Human educational review is still required: a valid JSON case can be misleading or wrong.
 - Never run untrusted content as executable HTML or JS. Escape text when rendering it. Do not use `innerHTML` with unescaped user/content strings.
-- For multilingual content, start with `*_de` fields or locale dictionaries; avoid scattering translated copy through JavaScript.
+- **Pedagogical language data MUST be explicit:** German explanation fields such as `summary_de`, `instruction_de`, `hint_de`, `explanation_de` and target-language fields such as `example_en` or `sentence_en` SHOULD be separate when relevant. Do not scatter translations throughout JavaScript. Not every field is required for every exercise type; define a schema appropriate to the learning task and enforce it in validation.
+- Content validators SHOULD require the **educational support fields** specified by that schema (for example: a learner-facing German explanation and a correct target-language example), not just an answer key. See §7 for review requirements.
 - Asset paths must be **relative**, so project Pages URLs like `/my-lab/` work.
 
 ### 8.2 Actual Tense Lab content files (reference, not mandatory schema)
@@ -314,7 +437,7 @@ An applied Lab may have a separate `data/cases.json` schema tailored to its part
 
 ### 8.4 Small content checklist
 
-Each published case should pass: valid ID, selected topic exists, valid difficulty, nonempty instructions, one clear intended solution or explicit multi-answer policy, plausible distractors, usable hint, explanation in German, no copied third-party worksheet passages without rights, accessible interactive fragments, no personal data.
+Each published case should pass: valid ID, selected topic exists, valid difficulty, **student-facing instruction in accessible German**, one clear intended solution or explicit multi-answer policy, plausible distractors, useful non-spoiling hint, **reasoned German explanation**, authentic/correct target-language example, appropriate level and vocabulary, no copied third-party worksheet passages without rights, accessible interactive fragments, no personal data. Apply the full human editorial checklist in §7.8.
 
 ---
 
@@ -481,11 +604,14 @@ A new Lab is ready to ship when these acceptance checks pass:
 
 ### 12.2 Learning experience
 
-- [ ] Overview has understandable quick summaries and detailed explanations.
+- [ ] Overview has understandable **German** quick summaries and detailed explanations for the target age group.
 - [ ] Practice draws from user-selected topics and four difficulty levels.
 - [ ] Self-check has meaningful topic-specific skill dimensions and a reveal-answer mini-check.
 - [ ] Applied Lab offers real decisions, feedback with reasoning and retry.
-- [ ] Incorrect answers clearly explain why, not just red/green states.
+- [ ] Incorrect answers explain **why in German**, not just red/green states; English sentences/subject notation remain authentic.
+- [ ] An actual German-school learner can follow the **who/what → how → when/why** explanation model (adapted to the subject).
+- [ ] Examples are accurate, familiar and level-appropriate; clues are not oversold as absolute rules.
+- [ ] Editorial content review against §7.8 has been completed (JSON validation alone is insufficient).
 - [ ] Topic presets share labels, visual style and `Reset` behavior.
 - [ ] Reset does not wipe self-assessment marks; separate clear action asks confirmation.
 - [ ] Empty selections, missing exercises and insufficient content have humane UI states.
@@ -523,7 +649,7 @@ These record **why** the shared standard exists, so future work does not acciden
 | ID | Decision | Rationale / trade-off |
 | --- | --- | --- |
 | ADR-01 | Vanilla JS + static JSON + GitHub Pages | Low complexity, small hosting footprint, easy GitHub editing; no server-side premium features in baseline |
-| ADR-02 | German-first UX, subject-specific exercise language | Reduces reading friction for German learners while keeping authentic subject tasks |
+| ADR-02 | German-language teaching and scaffolding, authentic subject/target-language exercises | Tense Lab teaches **English to students in German schools**; German is for understanding, English is for practising, and both are intentional |
 | ADR-03 | No login or persisted progress | Privacy and simplicity for minors; refresh loses progress by design |
 | ADR-04 | Four stable navigation roles | Consistent mental model across Labs while allowing the contextual activity to change |
 | ADR-05 | Mobile 2 × 2 tab navigation | Fixes the previously hard-to-reach fourth tab; discoverability over compactness |
@@ -536,13 +662,15 @@ These record **why** the shared standard exists, so future work does not acciden
 | ADR-12 | Commit-SHA asset versioning + freshness for JSON | Reduces stale mobile/browser clients after deployments |
 | ADR-13 | Separate content and application licensing scopes | Supports open educational content while leaving app commercial strategy undecided |
 | ADR-14 | Purposeful restrained design | Age-appropriate for young teens without infantilizing the learning experience |
+| ADR-15 | Three-question content scaffold + layered German explanations | Makes **wer/was → wie → wann/wofür** explicit, with examples and reasoning rather than a label-only fact sheet |
+| ADR-16 | Explicit educational-language fields and human editorial review | JSON correctness alone cannot guarantee pedagogically accurate, age-appropriate explanations or non-ambiguous grammar cases |
 
 ---
 
 ## 14. Building a new Lab: implementation order
 
-1. **Write a New Lab Brief** using §15: topic, age, curriculum, core concepts, unique challenges.
-2. **Inventory subject content**: concepts, prerequisite graph, examples, misconceptions, level definitions, sources/rights.
+1. **Write a New Lab Brief** using §15: topic, age, curriculum, **instruction language vs. target/exercise language**, prior knowledge, core concepts, unique challenges.
+2. **Inventory subject content**: concepts, prerequisite graph, **student-friendly German explanations**, authentic target-language examples, common misconceptions, level definitions, sources/rights. Use §7.8 as the editorial checklist.
 3. **Keep the Lab shell**: replace name/lettermark, meta description, footer subject label and hero copy; preserve the design tokens, nav and responsive behavior.
 4. **Implement topic data** and the overview. Don't embed topic facts inside UI functions.
 5. **Implement practice mechanics** appropriate to the subject and four level definitions.
@@ -563,14 +691,18 @@ Copy this block into a new message or `NEW_LAB_BRIEF.md` alongside this spec.
 ```markdown
 # New Lab Brief
 
-Reference specification: LAB_APP_SPEC.md v1.0
+Reference specification: LAB_APP_SPEC.md v1.1
 
 Lab name:
 One-sentence subject description:
-Audience (age, class, country, language):
+Audience (age, school grade, region/country, learner language needs):
 Main curriculum / exam objectives:
-Primary interface language: German
-Exercise/content language:
+Instruction and explanation language (default): German
+Target language / notation used in examples and practice:
+Assumed prior knowledge and language level:
+What may need a German glossary or optional vocabulary help:
+Three-question teaching scaffold (Who/what? How? When/why? — adapt to topic):
+How misconceptions, evidence and alternative answers will be explained:
 
 Concepts/topics to teach (IDs and labels):
 Core/school preset topics:
@@ -584,6 +716,9 @@ Applied Lab — what decisions/evidence/problem-solving does a case require?:
 Difficulty definitions for Easy / Medium / Hard / Difficult:
 
 Seed content needed per topic and difficulty:
+Per-concept content fields (short German meaning, method/form, when/why, example, counterexample):
+Exercise hints and German feedback requirements:
+Editorial reviewer / quality-assurance approach (§7.8):
 Content sources and copyright status:
 Data files / content schema preferences:
 Known misconceptions or ambiguous cases to avoid:
@@ -598,7 +733,7 @@ Acceptance: shared UX + accessibility + privacy + GitHub Pages pipeline from LAB
 
 ### Copy/paste instruction for an AI builder
 
-> **Build a new educational Lab using `LAB_APP_SPEC.md` as the authoritative product/design/engineering reference and the accompanying New Lab Brief as the subject-specific source of truth. Preserve the four navigation roles, Lab family visual tokens, mobile 2 × 2 navigation, unified presets, session-only state, accessible tap-first games, JSON-driven content and GitHub Pages validate/deploy workflow. Replace all Tense Lab-specific grammar content, IDs, challenge logic and label counts. Provide working source files, content validation, a README, sample data, and a deployable static site. If there is a conflict, keep the family invariant unless the brief explicitly records a deviation.**
+> **Build a new educational Lab using `LAB_APP_SPEC.md` as the authoritative product/design/engineering reference and the accompanying New Lab Brief as the subject-specific source of truth. The learning audience is students in German schools; German is the default language for explanations, prompts, hints and feedback. If the Lab teaches a foreign language, practice sentences must be authentic in that target language, as in Tense Lab (German teaching English). Explain every concept with a clear, age-appropriate what/who → how → when/why scaffold, examples, and reasoned feedback (§7); do not merely translate the interface. Preserve the four navigation roles, Lab family visual tokens, mobile 2 × 2 navigation, unified presets, session-only state, accessible tap-first games, JSON-driven content and GitHub Pages validate/deploy workflow. Replace all Tense Lab-specific grammar content, IDs, challenge logic and label counts. Provide working source files, content validation, a README, sample data, and a deployable static site. If there is a conflict, keep the family invariant unless the brief explicitly records a deviation.**
 
 ---
 
@@ -607,6 +742,8 @@ Acceptance: shared UX + accessibility + privacy + GitHub Pages pipeline from LAB
 **Source used to define this standard:** the current Tense Lab archive `tense-lab-unified-tense-presets.zip` in the project conversation, specifically `index.html`, `assets/style.css`, `assets/app.js`, `data/*.json`, `scripts/*.py`, `.github/workflows/deploy.yml`, and the project README.
 
 **Official external reference:** [GitHub Pages — configuring a publishing source](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site), [GitHub Pages limits](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits).
+
+**v1.1 change (December 2026):** Made the German-school learner explicit, established German scaffolding versus English target-language content, added the three-question pedagogical content scaffold, layered concept/exercise structure, copy examples, editorial QA and two content-related ADRs.
 
 **Maintenance rule:** update this file deliberately when a *family-wide* component or behavior changes (e.g. a new navigation pattern), bump the spec version, and record a new ADR. Subject-specific changes should stay in the individual Lab's README/brief/data, not inflate the shared specification.
 
