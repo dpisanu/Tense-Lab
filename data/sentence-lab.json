@@ -1,0 +1,4858 @@
+[
+  {
+    "id": "simple-present-easy-01",
+    "tense": "simple-present",
+    "difficulty": "easy",
+    "mode": "sentence",
+    "segments": [
+      {
+        "text": "Every Monday",
+        "clue": "time",
+        "role": "decisive"
+      },
+      {
+        "text": ", Leo "
+      },
+      {
+        "blank": "go"
+      },
+      {
+        "text": " to basketball practice."
+      }
+    ],
+    "correctForm": "goes",
+    "choices": [
+      "goes",
+      "is going",
+      "went",
+      "has gone"
+    ],
+    "reason": "habit",
+    "reasons": [
+      {
+        "id": "habit",
+        "text_de": "Es geht um eine Gewohnheit oder einen allgemeinen Fakt."
+      },
+      {
+        "id": "now",
+        "text_de": "Die Handlung passiert gerade oder ist vorübergehend."
+      },
+      {
+        "id": "past_finished",
+        "text_de": "Die Handlung ist zu einem bestimmten Zeitpunkt in der Vergangenheit abgeschlossen."
+      }
+    ],
+    "explanation_de": "Der entscheidende Hinweis ist „Every Monday“. Es geht um eine Gewohnheit oder einen allgemeinen Fakt. Deshalb passt „goes“.",
+    "hint_de": "Handelt es sich um eine Gewohnheit, einen Fakt oder etwas Einmaliges?"
+  },
+  {
+    "id": "simple-present-easy-02",
+    "tense": "simple-present",
+    "difficulty": "easy",
+    "mode": "sentence",
+    "segments": [
+      {
+        "text": "My sister "
+      },
+      {
+        "text": "usually",
+        "clue": "time",
+        "role": "decisive"
+      },
+      {
+        "text": " "
+      },
+      {
+        "blank": "take"
+      },
+      {
+        "text": " the tram to school."
+      }
+    ],
+    "correctForm": "takes",
+    "choices": [
+      "takes",
+      "is taking",
+      "took",
+      "has taken"
+    ],
+    "reason": "habit",
+    "reasons": [
+      {
+        "id": "habit",
+        "text_de": "Es geht um eine Gewohnheit oder einen allgemeinen Fakt."
+      },
+      {
+        "id": "now",
+        "text_de": "Die Handlung passiert gerade oder ist vorübergehend."
+      },
+      {
+        "id": "past_finished",
+        "text_de": "Die Handlung ist zu einem bestimmten Zeitpunkt in der Vergangenheit abgeschlossen."
+      }
+    ],
+    "explanation_de": "Der entscheidende Hinweis ist „usually“. Es geht um eine Gewohnheit oder einen allgemeinen Fakt. Deshalb passt „takes“.",
+    "hint_de": "Handelt es sich um eine Gewohnheit, einen Fakt oder etwas Einmaliges?"
+  },
+  {
+    "id": "simple-present-medium-01",
+    "tense": "simple-present",
+    "difficulty": "medium",
+    "mode": "sentence",
+    "segments": [
+      {
+        "text": "On weekends",
+        "clue": "time",
+        "role": "decisive"
+      },
+      {
+        "text": ", we "
+      },
+      {
+        "blank": "meet"
+      },
+      {
+        "text": " at the skatepark."
+      }
+    ],
+    "correctForm": "meet",
+    "choices": [
+      "meet",
+      "are meeting",
+      "met",
+      "have met"
+    ],
+    "reason": "habit",
+    "reasons": [
+      {
+        "id": "habit",
+        "text_de": "Es geht um eine Gewohnheit oder einen allgemeinen Fakt."
+      },
+      {
+        "id": "now",
+        "text_de": "Die Handlung passiert gerade oder ist vorübergehend."
+      },
+      {
+        "id": "past_finished",
+        "text_de": "Die Handlung ist zu einem bestimmten Zeitpunkt in der Vergangenheit abgeschlossen."
+      }
+    ],
+    "explanation_de": "Der entscheidende Hinweis ist „On weekends“. Es geht um eine Gewohnheit oder einen allgemeinen Fakt. Deshalb passt „meet“.",
+    "hint_de": "Handelt es sich um eine Gewohnheit, einen Fakt oder etwas Einmaliges?"
+  },
+  {
+    "id": "simple-present-medium-02",
+    "tense": "simple-present",
+    "difficulty": "medium",
+    "mode": "sentence",
+    "context_de": "Ein naturwissenschaftlicher Fakt wird erklärt.",
+    "segments": [
+      {
+        "text": "Water "
+      },
+      {
+        "blank": "freeze"
+      },
+      {
+        "text": " at zero degrees Celsius."
+      }
+    ],
+    "correctForm": "freezes",
+    "choices": [
+      "freezes",
+      "is freezing",
+      "froze",
+      "has frozen"
+    ],
+    "reason": "habit",
+    "reasons": [
+      {
+        "id": "habit",
+        "text_de": "Es geht um eine Gewohnheit oder einen allgemeinen Fakt."
+      },
+      {
+        "id": "now",
+        "text_de": "Die Handlung passiert gerade oder ist vorübergehend."
+      },
+      {
+        "id": "past_finished",
+        "text_de": "Die Handlung ist zu einem bestimmten Zeitpunkt in der Vergangenheit abgeschlossen."
+      }
+    ],
+    "explanation_de": "Der Kontext entscheidet, nicht ein einzelnes Signalwort. Es geht um eine Gewohnheit oder einen allgemeinen Fakt. Deshalb passt „freezes“.",
+    "hint_de": "Handelt es sich um eine Gewohnheit, einen Fakt oder etwas Einmaliges?"
+  },
+  {
+    "id": "simple-present-hard-01",
+    "tense": "simple-present",
+    "difficulty": "hard",
+    "mode": "story",
+    "segments": [
+      {
+        "text": "Mia loves the library. "
+      },
+      {
+        "text": "Every Friday",
+        "clue": "time",
+        "role": "decisive"
+      },
+      {
+        "text": " she "
+      },
+      {
+        "blank": "borrow"
+      },
+      {
+        "text": " two books and reads them over the weekend."
+      }
+    ],
+    "correctForm": "borrows",
+    "choices": [
+      "borrows",
+      "is borrowing",
+      "borrowed",
+      "has borrowed"
+    ],
+    "reason": "habit",
+    "reasons": [
+      {
+        "id": "habit",
+        "text_de": "Es geht um eine Gewohnheit oder einen allgemeinen Fakt."
+      },
+      {
+        "id": "now",
+        "text_de": "Die Handlung passiert gerade oder ist vorübergehend."
+      },
+      {
+        "id": "past_finished",
+        "text_de": "Die Handlung ist zu einem bestimmten Zeitpunkt in der Vergangenheit abgeschlossen."
+      }
+    ],
+    "explanation_de": "Der entscheidende Hinweis ist „Every Friday“. Es geht um eine Gewohnheit oder einen allgemeinen Fakt. Deshalb passt „borrows“.",
+    "hint_de": "Handelt es sich um eine Gewohnheit, einen Fakt oder etwas Einmaliges?"
+  },
+  {
+    "id": "simple-present-hard-02",
+    "tense": "simple-present",
+    "difficulty": "hard",
+    "mode": "story",
+    "segments": [
+      {
+        "text": "Some children play outside after school. Ben, however, "
+      },
+      {
+        "text": "normally",
+        "clue": "time",
+        "role": "decisive"
+      },
+      {
+        "text": " "
+      },
+      {
+        "blank": "practise"
+      },
+      {
+        "text": " the guitar before dinner."
+      }
+    ],
+    "correctForm": "practises",
+    "choices": [
+      "practises",
+      "is practising",
+      "practised",
+      "has practised"
+    ],
+    "reason": "habit",
+    "reasons": [
+      {
+        "id": "habit",
+        "text_de": "Es geht um eine Gewohnheit oder einen allgemeinen Fakt."
+      },
+      {
+        "id": "now",
+        "text_de": "Die Handlung passiert gerade oder ist vorübergehend."
+      },
+      {
+        "id": "past_finished",
+        "text_de": "Die Handlung ist zu einem bestimmten Zeitpunkt in der Vergangenheit abgeschlossen."
+      }
+    ],
+    "explanation_de": "Der entscheidende Hinweis ist „normally“. Es geht um eine Gewohnheit oder einen allgemeinen Fakt. Deshalb passt „practises“.",
+    "hint_de": "Handelt es sich um eine Gewohnheit, einen Fakt oder etwas Einmaliges?"
+  },
+  {
+    "id": "simple-present-difficult-01",
+    "tense": "simple-present",
+    "difficulty": "difficult",
+    "mode": "story",
+    "segments": [
+      {
+        "text": "The timetable will change next week. For now, our school "
+      },
+      {
+        "text": "still starts every day",
+        "clue": "time",
+        "role": "decisive"
+      },
+      {
+        "text": " at eight, and the bell "
+      },
+      {
+        "blank": "ring"
+      },
+      {
+        "text": " at exactly 8:00."
+      }
+    ],
+    "correctForm": "rings",
+    "choices": [
+      "rings",
+      "is ringing",
+      "rang",
+      "has rung"
+    ],
+    "reason": "habit",
+    "reasons": [
+      {
+        "id": "habit",
+        "text_de": "Es geht um eine Gewohnheit oder einen allgemeinen Fakt."
+      },
+      {
+        "id": "now",
+        "text_de": "Die Handlung passiert gerade oder ist vorübergehend."
+      },
+      {
+        "id": "past_finished",
+        "text_de": "Die Handlung ist zu einem bestimmten Zeitpunkt in der Vergangenheit abgeschlossen."
+      }
+    ],
+    "explanation_de": "Der entscheidende Hinweis ist „still starts every day“. Es geht um eine Gewohnheit oder einen allgemeinen Fakt. Deshalb passt „rings“.",
+    "hint_de": "Handelt es sich um eine Gewohnheit, einen Fakt oder etwas Einmaliges?"
+  },
+  {
+    "id": "simple-present-difficult-02",
+    "tense": "simple-present",
+    "difficulty": "difficult",
+    "mode": "story",
+    "context_de": "Die Person beschreibt eine allgemeine Gewohnheit, nicht den Zustand nur in diesem Moment.",
+    "segments": [
+      {
+        "text": "\"Why is the classroom so cold?\" \"The window "
+      },
+      {
+        "blank": "stay"
+      },
+      {
+        "text": " open during most lessons.\""
+      }
+    ],
+    "correctForm": "stays",
+    "choices": [
+      "stays",
+      "is staying",
+      "stayed",
+      "has stayed"
+    ],
+    "reason": "habit",
+    "reasons": [
+      {
+        "id": "habit",
+        "text_de": "Es geht um eine Gewohnheit oder einen allgemeinen Fakt."
+      },
+      {
+        "id": "now",
+        "text_de": "Die Handlung passiert gerade oder ist vorübergehend."
+      },
+      {
+        "id": "past_finished",
+        "text_de": "Die Handlung ist zu einem bestimmten Zeitpunkt in der Vergangenheit abgeschlossen."
+      }
+    ],
+    "explanation_de": "Der Kontext entscheidet, nicht ein einzelnes Signalwort. Es geht um eine Gewohnheit oder einen allgemeinen Fakt. Deshalb passt „stays“.",
+    "hint_de": "Handelt es sich um eine Gewohnheit, einen Fakt oder etwas Einmaliges?"
+  },
+  {
+    "id": "present-progressive-easy-01",
+    "tense": "present-progressive",
+    "difficulty": "easy",
+    "mode": "sentence",
+    "segments": [
+      {
+        "text": "Look!",
+        "clue": "context",
+        "role": "decisive"
+      },
+      {
+        "text": " The dog "
+      },
+      {
+        "blank": "run"
+      },
+      {
+        "text": " across the garden."
+      }
+    ],
+    "correctForm": "is running",
+    "choices": [
+      "is running",
+      "runs",
+      "ran",
+      "has run"
+    ],
+    "reason": "now",
+    "reasons": [
+      {
+        "id": "now",
+        "text_de": "Die Handlung passiert gerade oder ist vorübergehend."
+      },
+      {
+        "id": "habit",
+        "text_de": "Es geht um eine Gewohnheit oder einen allgemeinen Fakt."
+      },
+      {
+        "id": "present_link",
+        "text_de": "Eine vergangene Handlung ist mit der Gegenwart verbunden oder eine Erfahrung bis jetzt."
+      }
+    ],
+    "explanation_de": "Der entscheidende Hinweis ist „Look!“. Die Handlung passiert gerade oder ist vorübergehend. Deshalb passt „is running“.",
+    "hint_de": "Schau nach, ob etwas jetzt gerade stattfindet oder nur vorübergehend gilt."
+  },
+  {
+    "id": "present-progressive-easy-02",
+    "tense": "present-progressive",
+    "difficulty": "easy",
+    "mode": "sentence",
+    "segments": [
+      {
+        "text": "I "
+      },
+      {
+        "blank": "do"
+      },
+      {
+        "text": " my homework "
+      },
+      {
+        "text": "right now",
+        "clue": "time",
+        "role": "decisive"
+      },
+      {
+        "text": "."
+      }
+    ],
+    "correctForm": "am doing",
+    "choices": [
+      "am doing",
+      "do",
+      "did",
+      "have done"
+    ],
+    "reason": "now",
+    "reasons": [
+      {
+        "id": "now",
+        "text_de": "Die Handlung passiert gerade oder ist vorübergehend."
+      },
+      {
+        "id": "habit",
+        "text_de": "Es geht um eine Gewohnheit oder einen allgemeinen Fakt."
+      },
+      {
+        "id": "present_link",
+        "text_de": "Eine vergangene Handlung ist mit der Gegenwart verbunden oder eine Erfahrung bis jetzt."
+      }
+    ],
+    "explanation_de": "Der entscheidende Hinweis ist „right now“. Die Handlung passiert gerade oder ist vorübergehend. Deshalb passt „am doing“.",
+    "hint_de": "Schau nach, ob etwas jetzt gerade stattfindet oder nur vorübergehend gilt."
+  },
+  {
+    "id": "present-progressive-medium-01",
+    "tense": "present-progressive",
+    "difficulty": "medium",
+    "mode": "sentence",
+    "segments": [
+      {
+        "text": "At the moment",
+        "clue": "time",
+        "role": "decisive"
+      },
+      {
+        "text": ", our class "
+      },
+      {
+        "blank": "work"
+      },
+      {
+        "text": " on a school podcast."
+      }
+    ],
+    "correctForm": "is working",
+    "choices": [
+      "is working",
+      "works",
+      "worked",
+      "has worked"
+    ],
+    "reason": "now",
+    "reasons": [
+      {
+        "id": "now",
+        "text_de": "Die Handlung passiert gerade oder ist vorübergehend."
+      },
+      {
+        "id": "habit",
+        "text_de": "Es geht um eine Gewohnheit oder einen allgemeinen Fakt."
+      },
+      {
+        "id": "present_link",
+        "text_de": "Eine vergangene Handlung ist mit der Gegenwart verbunden oder eine Erfahrung bis jetzt."
+      }
+    ],
+    "explanation_de": "Der entscheidende Hinweis ist „At the moment“. Die Handlung passiert gerade oder ist vorübergehend. Deshalb passt „is working“.",
+    "hint_de": "Schau nach, ob etwas jetzt gerade stattfindet oder nur vorübergehend gilt."
+  },
+  {
+    "id": "present-progressive-medium-02",
+    "tense": "present-progressive",
+    "difficulty": "medium",
+    "mode": "sentence",
+    "context_de": "Du stehst gerade im Haus und hörst das Baby schlafen.",
+    "segments": [
+      {
+        "text": "Please be quiet! The baby "
+      },
+      {
+        "blank": "sleep"
+      },
+      {
+        "text": " "
+      },
+      {
+        "text": "upstairs",
+        "clue": "context",
+        "role": "supporting"
+      },
+      {
+        "text": "."
+      }
+    ],
+    "correctForm": "is sleeping",
+    "choices": [
+      "is sleeping",
+      "sleeps",
+      "slept",
+      "has slept"
+    ],
+    "reason": "now",
+    "reasons": [
+      {
+        "id": "now",
+        "text_de": "Die Handlung passiert gerade oder ist vorübergehend."
+      },
+      {
+        "id": "habit",
+        "text_de": "Es geht um eine Gewohnheit oder einen allgemeinen Fakt."
+      },
+      {
+        "id": "present_link",
+        "text_de": "Eine vergangene Handlung ist mit der Gegenwart verbunden oder eine Erfahrung bis jetzt."
+      }
+    ],
+    "explanation_de": "Der Kontext entscheidet, nicht ein einzelnes Signalwort. Die Handlung passiert gerade oder ist vorübergehend. Deshalb passt „is sleeping“.",
+    "hint_de": "Schau nach, ob etwas jetzt gerade stattfindet oder nur vorübergehend gilt."
+  },
+  {
+    "id": "present-progressive-hard-01",
+    "tense": "present-progressive",
+    "difficulty": "hard",
+    "mode": "story",
+    "segments": [
+      {
+        "text": "Anna usually cycles to school. But "
+      },
+      {
+        "text": "this week",
+        "clue": "time",
+        "role": "decisive"
+      },
+      {
+        "text": " she "
+      },
+      {
+        "blank": "take"
+      },
+      {
+        "text": " the bus because her bike is broken."
+      }
+    ],
+    "correctForm": "is taking",
+    "choices": [
+      "is taking",
+      "takes",
+      "took",
+      "has taken"
+    ],
+    "reason": "now",
+    "reasons": [
+      {
+        "id": "now",
+        "text_de": "Die Handlung passiert gerade oder ist vorübergehend."
+      },
+      {
+        "id": "habit",
+        "text_de": "Es geht um eine Gewohnheit oder einen allgemeinen Fakt."
+      },
+      {
+        "id": "present_link",
+        "text_de": "Eine vergangene Handlung ist mit der Gegenwart verbunden oder eine Erfahrung bis jetzt."
+      }
+    ],
+    "explanation_de": "Der entscheidende Hinweis ist „this week“. Die Handlung passiert gerade oder ist vorübergehend. Deshalb passt „is taking“.",
+    "hint_de": "Schau nach, ob etwas jetzt gerade stattfindet oder nur vorübergehend gilt."
+  },
+  {
+    "id": "present-progressive-hard-02",
+    "tense": "present-progressive",
+    "difficulty": "hard",
+    "mode": "story",
+    "context_de": "Du siehst Max gerade mit Kamera und Mikrofon arbeiten.",
+    "segments": [
+      {
+        "text": "\"Can you call Max?\" \"Not now. He "
+      },
+      {
+        "blank": "record"
+      },
+      {
+        "text": " a video for his project.\""
+      }
+    ],
+    "correctForm": "is recording",
+    "choices": [
+      "is recording",
+      "records",
+      "recorded",
+      "has recorded"
+    ],
+    "reason": "now",
+    "reasons": [
+      {
+        "id": "now",
+        "text_de": "Die Handlung passiert gerade oder ist vorübergehend."
+      },
+      {
+        "id": "habit",
+        "text_de": "Es geht um eine Gewohnheit oder einen allgemeinen Fakt."
+      },
+      {
+        "id": "present_link",
+        "text_de": "Eine vergangene Handlung ist mit der Gegenwart verbunden oder eine Erfahrung bis jetzt."
+      }
+    ],
+    "explanation_de": "Der Kontext entscheidet, nicht ein einzelnes Signalwort. Die Handlung passiert gerade oder ist vorübergehend. Deshalb passt „is recording“.",
+    "hint_de": "Schau nach, ob etwas jetzt gerade stattfindet oder nur vorübergehend gilt."
+  },
+  {
+    "id": "present-progressive-difficult-01",
+    "tense": "present-progressive",
+    "difficulty": "difficult",
+    "mode": "story",
+    "segments": [
+      {
+        "text": "The library opens at nine every day. "
+      },
+      {
+        "text": "Today, however",
+        "clue": "time",
+        "role": "decisive"
+      },
+      {
+        "text": ", the staff "
+      },
+      {
+        "blank": "prepare"
+      },
+      {
+        "text": " for a special event behind closed doors."
+      }
+    ],
+    "correctForm": "are preparing",
+    "choices": [
+      "are preparing",
+      "prepare",
+      "prepared",
+      "have prepared"
+    ],
+    "reason": "now",
+    "reasons": [
+      {
+        "id": "now",
+        "text_de": "Die Handlung passiert gerade oder ist vorübergehend."
+      },
+      {
+        "id": "habit",
+        "text_de": "Es geht um eine Gewohnheit oder einen allgemeinen Fakt."
+      },
+      {
+        "id": "present_link",
+        "text_de": "Eine vergangene Handlung ist mit der Gegenwart verbunden oder eine Erfahrung bis jetzt."
+      }
+    ],
+    "explanation_de": "Der entscheidende Hinweis ist „Today, however“. Die Handlung passiert gerade oder ist vorübergehend. Deshalb passt „are preparing“.",
+    "hint_de": "Schau nach, ob etwas jetzt gerade stattfindet oder nur vorübergehend gilt."
+  },
+  {
+    "id": "present-progressive-difficult-02",
+    "tense": "present-progressive",
+    "difficulty": "difficult",
+    "mode": "story",
+    "segments": [
+      {
+        "text": "Mia normally lives in Hamburg. "
+      },
+      {
+        "text": "For these two months",
+        "clue": "time",
+        "role": "decisive"
+      },
+      {
+        "text": ", she "
+      },
+      {
+        "blank": "stay"
+      },
+      {
+        "text": " with her aunt in Berlin while her room is being renovated."
+      }
+    ],
+    "correctForm": "is staying",
+    "choices": [
+      "is staying",
+      "stays",
+      "stayed",
+      "has stayed"
+    ],
+    "reason": "now",
+    "reasons": [
+      {
+        "id": "now",
+        "text_de": "Die Handlung passiert gerade oder ist vorübergehend."
+      },
+      {
+        "id": "habit",
+        "text_de": "Es geht um eine Gewohnheit oder einen allgemeinen Fakt."
+      },
+      {
+        "id": "present_link",
+        "text_de": "Eine vergangene Handlung ist mit der Gegenwart verbunden oder eine Erfahrung bis jetzt."
+      }
+    ],
+    "explanation_de": "Der entscheidende Hinweis ist „For these two months“. Die Handlung passiert gerade oder ist vorübergehend. Deshalb passt „is staying“.",
+    "hint_de": "Schau nach, ob etwas jetzt gerade stattfindet oder nur vorübergehend gilt."
+  },
+  {
+    "id": "simple-past-easy-01",
+    "tense": "simple-past",
+    "difficulty": "easy",
+    "mode": "sentence",
+    "segments": [
+      {
+        "text": "Yesterday",
+        "clue": "time",
+        "role": "decisive"
+      },
+      {
+        "text": ", Sara "
+      },
+      {
+        "blank": "lose"
+      },
+      {
+        "text": " her key on the way home."
+      }
+    ],
+    "correctForm": "lost",
+    "choices": [
+      "lost",
+      "loses",
+      "is losing",
+      "has lost"
+    ],
+    "reason": "past_finished",
+    "reasons": [
+      {
+        "id": "past_finished",
+        "text_de": "Die Handlung ist zu einem bestimmten Zeitpunkt in der Vergangenheit abgeschlossen."
+      },
+      {
+        "id": "past_ongoing",
+        "text_de": "Eine Handlung war zu einem vergangenen Zeitpunkt gerade im Verlauf."
+      },
+      {
+        "id": "present_link",
+        "text_de": "Eine vergangene Handlung ist mit der Gegenwart verbunden oder eine Erfahrung bis jetzt."
+      }
+    ],
+    "explanation_de": "Der entscheidende Hinweis ist „Yesterday“. Die Handlung ist zu einem bestimmten Zeitpunkt in der Vergangenheit abgeschlossen. Deshalb passt „lost“.",
+    "hint_de": "Ist ein bestimmter vergangener Zeitpunkt gemeint und die Handlung vorbei?"
+  },
+  {
+    "id": "simple-past-easy-02",
+    "tense": "simple-past",
+    "difficulty": "easy",
+    "mode": "sentence",
+    "segments": [
+      {
+        "text": "We "
+      },
+      {
+        "blank": "visit"
+      },
+      {
+        "text": " our cousins "
+      },
+      {
+        "text": "last weekend",
+        "clue": "time",
+        "role": "decisive"
+      },
+      {
+        "text": "."
+      }
+    ],
+    "correctForm": "visited",
+    "choices": [
+      "visited",
+      "visit",
+      "are visiting",
+      "have visited"
+    ],
+    "reason": "past_finished",
+    "reasons": [
+      {
+        "id": "past_finished",
+        "text_de": "Die Handlung ist zu einem bestimmten Zeitpunkt in der Vergangenheit abgeschlossen."
+      },
+      {
+        "id": "past_ongoing",
+        "text_de": "Eine Handlung war zu einem vergangenen Zeitpunkt gerade im Verlauf."
+      },
+      {
+        "id": "present_link",
+        "text_de": "Eine vergangene Handlung ist mit der Gegenwart verbunden oder eine Erfahrung bis jetzt."
+      }
+    ],
+    "explanation_de": "Der entscheidende Hinweis ist „last weekend“. Die Handlung ist zu einem bestimmten Zeitpunkt in der Vergangenheit abgeschlossen. Deshalb passt „visited“.",
+    "hint_de": "Ist ein bestimmter vergangener Zeitpunkt gemeint und die Handlung vorbei?"
+  },
+  {
+    "id": "simple-past-medium-01",
+    "tense": "simple-past",
+    "difficulty": "medium",
+    "mode": "sentence",
+    "segments": [
+      {
+        "text": "Tom "
+      },
+      {
+        "blank": "buy"
+      },
+      {
+        "text": " a new skateboard "
+      },
+      {
+        "text": "three days ago",
+        "clue": "time",
+        "role": "decisive"
+      },
+      {
+        "text": "."
+      }
+    ],
+    "correctForm": "bought",
+    "choices": [
+      "bought",
+      "buys",
+      "has bought",
+      "was buying"
+    ],
+    "reason": "past_finished",
+    "reasons": [
+      {
+        "id": "past_finished",
+        "text_de": "Die Handlung ist zu einem bestimmten Zeitpunkt in der Vergangenheit abgeschlossen."
+      },
+      {
+        "id": "past_ongoing",
+        "text_de": "Eine Handlung war zu einem vergangenen Zeitpunkt gerade im Verlauf."
+      },
+      {
+        "id": "present_link",
+        "text_de": "Eine vergangene Handlung ist mit der Gegenwart verbunden oder eine Erfahrung bis jetzt."
+      }
+    ],
+    "explanation_de": "Der entscheidende Hinweis ist „three days ago“. Die Handlung ist zu einem bestimmten Zeitpunkt in der Vergangenheit abgeschlossen. Deshalb passt „bought“.",
+    "hint_de": "Ist ein bestimmter vergangener Zeitpunkt gemeint und die Handlung vorbei?"
+  },
+  {
+    "id": "simple-past-medium-02",
+    "tense": "simple-past",
+    "difficulty": "medium",
+    "mode": "sentence",
+    "segments": [
+      {
+        "text": "The concert "
+      },
+      {
+        "blank": "start"
+      },
+      {
+        "text": " "
+      },
+      {
+        "text": "at seven last night",
+        "clue": "time",
+        "role": "decisive"
+      },
+      {
+        "text": "."
+      }
+    ],
+    "correctForm": "started",
+    "choices": [
+      "started",
+      "starts",
+      "has started",
+      "was starting"
+    ],
+    "reason": "past_finished",
+    "reasons": [
+      {
+        "id": "past_finished",
+        "text_de": "Die Handlung ist zu einem bestimmten Zeitpunkt in der Vergangenheit abgeschlossen."
+      },
+      {
+        "id": "past_ongoing",
+        "text_de": "Eine Handlung war zu einem vergangenen Zeitpunkt gerade im Verlauf."
+      },
+      {
+        "id": "present_link",
+        "text_de": "Eine vergangene Handlung ist mit der Gegenwart verbunden oder eine Erfahrung bis jetzt."
+      }
+    ],
+    "explanation_de": "Der entscheidende Hinweis ist „at seven last night“. Die Handlung ist zu einem bestimmten Zeitpunkt in der Vergangenheit abgeschlossen. Deshalb passt „started“.",
+    "hint_de": "Ist ein bestimmter vergangener Zeitpunkt gemeint und die Handlung vorbei?"
+  },
+  {
+    "id": "simple-past-hard-01",
+    "tense": "simple-past",
+    "difficulty": "hard",
+    "mode": "story",
+    "context_de": "Du erzählst die abgeschlossenen Ereignisse einer Geschichte.",
+    "segments": [
+      {
+        "text": "It was raining when we reached the stadium. We "
+      },
+      {
+        "blank": "find"
+      },
+      {
+        "text": " our seats and watched the entire match."
+      }
+    ],
+    "correctForm": "found",
+    "choices": [
+      "found",
+      "find",
+      "were finding",
+      "have found"
+    ],
+    "reason": "past_finished",
+    "reasons": [
+      {
+        "id": "past_finished",
+        "text_de": "Die Handlung ist zu einem bestimmten Zeitpunkt in der Vergangenheit abgeschlossen."
+      },
+      {
+        "id": "past_ongoing",
+        "text_de": "Eine Handlung war zu einem vergangenen Zeitpunkt gerade im Verlauf."
+      },
+      {
+        "id": "present_link",
+        "text_de": "Eine vergangene Handlung ist mit der Gegenwart verbunden oder eine Erfahrung bis jetzt."
+      }
+    ],
+    "explanation_de": "Der Kontext entscheidet, nicht ein einzelnes Signalwort. Die Handlung ist zu einem bestimmten Zeitpunkt in der Vergangenheit abgeschlossen. Deshalb passt „found“.",
+    "hint_de": "Ist ein bestimmter vergangener Zeitpunkt gemeint und die Handlung vorbei?"
+  },
+  {
+    "id": "simple-past-hard-02",
+    "tense": "simple-past",
+    "difficulty": "hard",
+    "mode": "story",
+    "context_de": "Der letzte Schritt ist ein abgeschlossenes Ereignis der Erzählung.",
+    "segments": [
+      {
+        "text": "Mira was reading while her brother cooked dinner. After dinner, she "
+      },
+      {
+        "blank": "send"
+      },
+      {
+        "text": " him a funny message."
+      }
+    ],
+    "correctForm": "sent",
+    "choices": [
+      "sent",
+      "sends",
+      "was sending",
+      "has sent"
+    ],
+    "reason": "past_finished",
+    "reasons": [
+      {
+        "id": "past_finished",
+        "text_de": "Die Handlung ist zu einem bestimmten Zeitpunkt in der Vergangenheit abgeschlossen."
+      },
+      {
+        "id": "past_ongoing",
+        "text_de": "Eine Handlung war zu einem vergangenen Zeitpunkt gerade im Verlauf."
+      },
+      {
+        "id": "present_link",
+        "text_de": "Eine vergangene Handlung ist mit der Gegenwart verbunden oder eine Erfahrung bis jetzt."
+      }
+    ],
+    "explanation_de": "Der Kontext entscheidet, nicht ein einzelnes Signalwort. Die Handlung ist zu einem bestimmten Zeitpunkt in der Vergangenheit abgeschlossen. Deshalb passt „sent“.",
+    "hint_de": "Ist ein bestimmter vergangener Zeitpunkt gemeint und die Handlung vorbei?"
+  },
+  {
+    "id": "simple-past-difficult-01",
+    "tense": "simple-past",
+    "difficulty": "difficult",
+    "mode": "story",
+    "context_de": "Du erzählst eine abgeschlossene Begebenheit aus dem vergangenen Sommer.",
+    "segments": [
+      {
+        "text": "There were no trains after midnight. So we "
+      },
+      {
+        "blank": "walk"
+      },
+      {
+        "text": " all the way home, even though we were exhausted."
+      }
+    ],
+    "correctForm": "walked",
+    "choices": [
+      "walked",
+      "walk",
+      "were walking",
+      "have walked"
+    ],
+    "reason": "past_finished",
+    "reasons": [
+      {
+        "id": "past_finished",
+        "text_de": "Die Handlung ist zu einem bestimmten Zeitpunkt in der Vergangenheit abgeschlossen."
+      },
+      {
+        "id": "past_ongoing",
+        "text_de": "Eine Handlung war zu einem vergangenen Zeitpunkt gerade im Verlauf."
+      },
+      {
+        "id": "present_link",
+        "text_de": "Eine vergangene Handlung ist mit der Gegenwart verbunden oder eine Erfahrung bis jetzt."
+      }
+    ],
+    "explanation_de": "Der Kontext entscheidet, nicht ein einzelnes Signalwort. Die Handlung ist zu einem bestimmten Zeitpunkt in der Vergangenheit abgeschlossen. Deshalb passt „walked“.",
+    "hint_de": "Ist ein bestimmter vergangener Zeitpunkt gemeint und die Handlung vorbei?"
+  },
+  {
+    "id": "simple-past-difficult-02",
+    "tense": "simple-past",
+    "difficulty": "difficult",
+    "mode": "story",
+    "segments": [
+      {
+        "text": "\"Did you meet the new student?\" \"Yes. I "
+      },
+      {
+        "blank": "speak"
+      },
+      {
+        "text": " to her "
+      },
+      {
+        "text": "yesterday after lunch",
+        "clue": "time",
+        "role": "decisive"
+      },
+      {
+        "text": " in the playground.\""
+      }
+    ],
+    "correctForm": "spoke",
+    "choices": [
+      "spoke",
+      "speak",
+      "was speaking",
+      "have spoken"
+    ],
+    "reason": "past_finished",
+    "reasons": [
+      {
+        "id": "past_finished",
+        "text_de": "Die Handlung ist zu einem bestimmten Zeitpunkt in der Vergangenheit abgeschlossen."
+      },
+      {
+        "id": "past_ongoing",
+        "text_de": "Eine Handlung war zu einem vergangenen Zeitpunkt gerade im Verlauf."
+      },
+      {
+        "id": "present_link",
+        "text_de": "Eine vergangene Handlung ist mit der Gegenwart verbunden oder eine Erfahrung bis jetzt."
+      }
+    ],
+    "explanation_de": "Der entscheidende Hinweis ist „yesterday after lunch“. Die Handlung ist zu einem bestimmten Zeitpunkt in der Vergangenheit abgeschlossen. Deshalb passt „spoke“.",
+    "hint_de": "Ist ein bestimmter vergangener Zeitpunkt gemeint und die Handlung vorbei?"
+  },
+  {
+    "id": "past-progressive-easy-01",
+    "tense": "past-progressive",
+    "difficulty": "easy",
+    "mode": "sentence",
+    "segments": [
+      {
+        "text": "At eight yesterday evening",
+        "clue": "time",
+        "role": "decisive"
+      },
+      {
+        "text": ", I "
+      },
+      {
+        "blank": "watch"
+      },
+      {
+        "text": " a film."
+      }
+    ],
+    "correctForm": "was watching",
+    "choices": [
+      "was watching",
+      "watched",
+      "am watching",
+      "have watched"
+    ],
+    "reason": "past_ongoing",
+    "reasons": [
+      {
+        "id": "past_ongoing",
+        "text_de": "Eine Handlung war zu einem vergangenen Zeitpunkt gerade im Verlauf."
+      },
+      {
+        "id": "past_finished",
+        "text_de": "Die Handlung ist zu einem bestimmten Zeitpunkt in der Vergangenheit abgeschlossen."
+      },
+      {
+        "id": "past_before",
+        "text_de": "Die Handlung war schon vor einem anderen Ereignis in der Vergangenheit abgeschlossen."
+      }
+    ],
+    "explanation_de": "Der entscheidende Hinweis ist „At eight yesterday evening“. Eine Handlung war zu einem vergangenen Zeitpunkt gerade im Verlauf. Deshalb passt „was watching“.",
+    "hint_de": "Welche Handlung war bereits im Gange, als etwas anderes geschah?"
+  },
+  {
+    "id": "past-progressive-easy-02",
+    "tense": "past-progressive",
+    "difficulty": "easy",
+    "mode": "sentence",
+    "segments": [
+      {
+        "text": "While",
+        "clue": "context",
+        "role": "decisive"
+      },
+      {
+        "text": " Mum was cooking, we "
+      },
+      {
+        "blank": "set"
+      },
+      {
+        "text": " the table."
+      }
+    ],
+    "correctForm": "were setting",
+    "choices": [
+      "were setting",
+      "set",
+      "are setting",
+      "have set"
+    ],
+    "reason": "past_ongoing",
+    "reasons": [
+      {
+        "id": "past_ongoing",
+        "text_de": "Eine Handlung war zu einem vergangenen Zeitpunkt gerade im Verlauf."
+      },
+      {
+        "id": "past_finished",
+        "text_de": "Die Handlung ist zu einem bestimmten Zeitpunkt in der Vergangenheit abgeschlossen."
+      },
+      {
+        "id": "past_before",
+        "text_de": "Die Handlung war schon vor einem anderen Ereignis in der Vergangenheit abgeschlossen."
+      }
+    ],
+    "explanation_de": "Der entscheidende Hinweis ist „While“. Eine Handlung war zu einem vergangenen Zeitpunkt gerade im Verlauf. Deshalb passt „were setting“.",
+    "hint_de": "Welche Handlung war bereits im Gange, als etwas anderes geschah?"
+  },
+  {
+    "id": "past-progressive-medium-01",
+    "tense": "past-progressive",
+    "difficulty": "medium",
+    "mode": "sentence",
+    "context_de": "Die Schüler waren gerade mitten im Schreiben, als plötzlich das Licht ausging.",
+    "segments": [
+      {
+        "text": "When the lights went out, the students "
+      },
+      {
+        "blank": "write"
+      },
+      {
+        "text": " their test."
+      }
+    ],
+    "correctForm": "were writing",
+    "choices": [
+      "were writing",
+      "wrote",
+      "are writing",
+      "had written"
+    ],
+    "reason": "past_ongoing",
+    "reasons": [
+      {
+        "id": "past_ongoing",
+        "text_de": "Eine Handlung war zu einem vergangenen Zeitpunkt gerade im Verlauf."
+      },
+      {
+        "id": "past_finished",
+        "text_de": "Die Handlung ist zu einem bestimmten Zeitpunkt in der Vergangenheit abgeschlossen."
+      },
+      {
+        "id": "past_before",
+        "text_de": "Die Handlung war schon vor einem anderen Ereignis in der Vergangenheit abgeschlossen."
+      }
+    ],
+    "explanation_de": "Der Kontext entscheidet, nicht ein einzelnes Signalwort. Eine Handlung war zu einem vergangenen Zeitpunkt gerade im Verlauf. Deshalb passt „were writing“.",
+    "hint_de": "Welche Handlung war bereits im Gange, als etwas anderes geschah?"
+  },
+  {
+    "id": "past-progressive-medium-02",
+    "tense": "past-progressive",
+    "difficulty": "medium",
+    "mode": "sentence",
+    "context_de": "Diese Szene spielt gestern Nachmittag.",
+    "segments": [
+      {
+        "text": "At that moment",
+        "clue": "time",
+        "role": "decisive"
+      },
+      {
+        "text": ", I "
+      },
+      {
+        "blank": "wait"
+      },
+      {
+        "text": " for the bus in the rain."
+      }
+    ],
+    "correctForm": "was waiting",
+    "choices": [
+      "was waiting",
+      "waited",
+      "am waiting",
+      "have waited"
+    ],
+    "reason": "past_ongoing",
+    "reasons": [
+      {
+        "id": "past_ongoing",
+        "text_de": "Eine Handlung war zu einem vergangenen Zeitpunkt gerade im Verlauf."
+      },
+      {
+        "id": "past_finished",
+        "text_de": "Die Handlung ist zu einem bestimmten Zeitpunkt in der Vergangenheit abgeschlossen."
+      },
+      {
+        "id": "past_before",
+        "text_de": "Die Handlung war schon vor einem anderen Ereignis in der Vergangenheit abgeschlossen."
+      }
+    ],
+    "explanation_de": "Der entscheidende Hinweis ist „At that moment“. Eine Handlung war zu einem vergangenen Zeitpunkt gerade im Verlauf. Deshalb passt „was waiting“.",
+    "hint_de": "Welche Handlung war bereits im Gange, als etwas anderes geschah?"
+  },
+  {
+    "id": "past-progressive-hard-01",
+    "tense": "past-progressive",
+    "difficulty": "hard",
+    "mode": "story",
+    "context_de": "Das Musikhören lief bereits, als das Telefon klingelte.",
+    "segments": [
+      {
+        "text": "The phone rang at 7:30. I did not hear it because I "
+      },
+      {
+        "blank": "listen"
+      },
+      {
+        "text": " to music with headphones."
+      }
+    ],
+    "correctForm": "was listening",
+    "choices": [
+      "was listening",
+      "listened",
+      "had listened",
+      "have listened"
+    ],
+    "reason": "past_ongoing",
+    "reasons": [
+      {
+        "id": "past_ongoing",
+        "text_de": "Eine Handlung war zu einem vergangenen Zeitpunkt gerade im Verlauf."
+      },
+      {
+        "id": "past_finished",
+        "text_de": "Die Handlung ist zu einem bestimmten Zeitpunkt in der Vergangenheit abgeschlossen."
+      },
+      {
+        "id": "past_before",
+        "text_de": "Die Handlung war schon vor einem anderen Ereignis in der Vergangenheit abgeschlossen."
+      }
+    ],
+    "explanation_de": "Der Kontext entscheidet, nicht ein einzelnes Signalwort. Eine Handlung war zu einem vergangenen Zeitpunkt gerade im Verlauf. Deshalb passt „was listening“.",
+    "hint_de": "Welche Handlung war bereits im Gange, als etwas anderes geschah?"
+  },
+  {
+    "id": "past-progressive-hard-02",
+    "tense": "past-progressive",
+    "difficulty": "hard",
+    "mode": "story",
+    "segments": [
+      {
+        "text": "While",
+        "clue": "context",
+        "role": "decisive"
+      },
+      {
+        "text": " the teacher was explaining the task, two pupils "
+      },
+      {
+        "blank": "whisper"
+      },
+      {
+        "text": " at the back of the room."
+      }
+    ],
+    "correctForm": "were whispering",
+    "choices": [
+      "were whispering",
+      "whispered",
+      "have whispered",
+      "had whispered"
+    ],
+    "reason": "past_ongoing",
+    "reasons": [
+      {
+        "id": "past_ongoing",
+        "text_de": "Eine Handlung war zu einem vergangenen Zeitpunkt gerade im Verlauf."
+      },
+      {
+        "id": "past_finished",
+        "text_de": "Die Handlung ist zu einem bestimmten Zeitpunkt in der Vergangenheit abgeschlossen."
+      },
+      {
+        "id": "past_before",
+        "text_de": "Die Handlung war schon vor einem anderen Ereignis in der Vergangenheit abgeschlossen."
+      }
+    ],
+    "explanation_de": "Der entscheidende Hinweis ist „While“. Eine Handlung war zu einem vergangenen Zeitpunkt gerade im Verlauf. Deshalb passt „were whispering“.",
+    "hint_de": "Welche Handlung war bereits im Gange, als etwas anderes geschah?"
+  },
+  {
+    "id": "past-progressive-difficult-01",
+    "tense": "past-progressive",
+    "difficulty": "difficult",
+    "mode": "story",
+    "context_de": "Das Überqueren war noch nicht beendet, als der Donner zu hören war.",
+    "segments": [
+      {
+        "text": "The storm began during our hike. We "
+      },
+      {
+        "blank": "cross"
+      },
+      {
+        "text": " a narrow bridge when the first thunder sounded."
+      }
+    ],
+    "correctForm": "were crossing",
+    "choices": [
+      "were crossing",
+      "crossed",
+      "had crossed",
+      "have crossed"
+    ],
+    "reason": "past_ongoing",
+    "reasons": [
+      {
+        "id": "past_ongoing",
+        "text_de": "Eine Handlung war zu einem vergangenen Zeitpunkt gerade im Verlauf."
+      },
+      {
+        "id": "past_finished",
+        "text_de": "Die Handlung ist zu einem bestimmten Zeitpunkt in der Vergangenheit abgeschlossen."
+      },
+      {
+        "id": "past_before",
+        "text_de": "Die Handlung war schon vor einem anderen Ereignis in der Vergangenheit abgeschlossen."
+      }
+    ],
+    "explanation_de": "Der Kontext entscheidet, nicht ein einzelnes Signalwort. Eine Handlung war zu einem vergangenen Zeitpunkt gerade im Verlauf. Deshalb passt „were crossing“.",
+    "hint_de": "Welche Handlung war bereits im Gange, als etwas anderes geschah?"
+  },
+  {
+    "id": "past-progressive-difficult-02",
+    "tense": "past-progressive",
+    "difficulty": "difficult",
+    "mode": "story",
+    "segments": [
+      {
+        "text": "The café was almost empty. "
+      },
+      {
+        "text": "At that exact moment",
+        "clue": "time",
+        "role": "decisive"
+      },
+      {
+        "text": ", a waiter "
+      },
+      {
+        "blank": "clean"
+      },
+      {
+        "text": " the tables when someone knocked on the door."
+      }
+    ],
+    "correctForm": "was cleaning",
+    "choices": [
+      "was cleaning",
+      "cleaned",
+      "had cleaned",
+      "has cleaned"
+    ],
+    "reason": "past_ongoing",
+    "reasons": [
+      {
+        "id": "past_ongoing",
+        "text_de": "Eine Handlung war zu einem vergangenen Zeitpunkt gerade im Verlauf."
+      },
+      {
+        "id": "past_finished",
+        "text_de": "Die Handlung ist zu einem bestimmten Zeitpunkt in der Vergangenheit abgeschlossen."
+      },
+      {
+        "id": "past_before",
+        "text_de": "Die Handlung war schon vor einem anderen Ereignis in der Vergangenheit abgeschlossen."
+      }
+    ],
+    "explanation_de": "Der entscheidende Hinweis ist „At that exact moment“. Eine Handlung war zu einem vergangenen Zeitpunkt gerade im Verlauf. Deshalb passt „was cleaning“.",
+    "hint_de": "Welche Handlung war bereits im Gange, als etwas anderes geschah?"
+  },
+  {
+    "id": "present-perfect-easy-01",
+    "tense": "present-perfect",
+    "difficulty": "easy",
+    "mode": "sentence",
+    "segments": [
+      {
+        "text": "I "
+      },
+      {
+        "blank": "visit"
+      },
+      {
+        "text": " Berlin "
+      },
+      {
+        "text": "three times so far",
+        "clue": "time",
+        "role": "decisive"
+      },
+      {
+        "text": "."
+      }
+    ],
+    "correctForm": "have visited",
+    "choices": [
+      "have visited",
+      "visited",
+      "visit",
+      "am visiting"
+    ],
+    "reason": "present_link",
+    "reasons": [
+      {
+        "id": "present_link",
+        "text_de": "Eine vergangene Handlung ist mit der Gegenwart verbunden oder eine Erfahrung bis jetzt."
+      },
+      {
+        "id": "past_finished",
+        "text_de": "Die Handlung ist zu einem bestimmten Zeitpunkt in der Vergangenheit abgeschlossen."
+      },
+      {
+        "id": "duration_now",
+        "text_de": "Eine Handlung begann in der Vergangenheit und läuft noch; die Dauer ist wichtig."
+      }
+    ],
+    "explanation_de": "Der entscheidende Hinweis ist „three times so far“. Eine vergangene Handlung ist mit der Gegenwart verbunden oder eine Erfahrung bis jetzt. Deshalb passt „have visited“.",
+    "hint_de": "Geht es um ein Ergebnis oder eine Erfahrung, die bis jetzt wichtig ist?"
+  },
+  {
+    "id": "present-perfect-easy-02",
+    "tense": "present-perfect",
+    "difficulty": "easy",
+    "mode": "sentence",
+    "segments": [
+      {
+        "text": "She "
+      },
+      {
+        "blank": "finish"
+      },
+      {
+        "text": " her homework "
+      },
+      {
+        "text": "already",
+        "clue": "time",
+        "role": "decisive"
+      },
+      {
+        "text": "."
+      }
+    ],
+    "correctForm": "has finished",
+    "choices": [
+      "has finished",
+      "finished",
+      "finishes",
+      "is finishing"
+    ],
+    "reason": "present_link",
+    "reasons": [
+      {
+        "id": "present_link",
+        "text_de": "Eine vergangene Handlung ist mit der Gegenwart verbunden oder eine Erfahrung bis jetzt."
+      },
+      {
+        "id": "past_finished",
+        "text_de": "Die Handlung ist zu einem bestimmten Zeitpunkt in der Vergangenheit abgeschlossen."
+      },
+      {
+        "id": "duration_now",
+        "text_de": "Eine Handlung begann in der Vergangenheit und läuft noch; die Dauer ist wichtig."
+      }
+    ],
+    "explanation_de": "Der entscheidende Hinweis ist „already“. Eine vergangene Handlung ist mit der Gegenwart verbunden oder eine Erfahrung bis jetzt. Deshalb passt „has finished“.",
+    "hint_de": "Geht es um ein Ergebnis oder eine Erfahrung, die bis jetzt wichtig ist?"
+  },
+  {
+    "id": "present-perfect-medium-01",
+    "tense": "present-perfect",
+    "difficulty": "medium",
+    "mode": "sentence",
+    "segments": [
+      {
+        "text": "Have you ever",
+        "clue": "time",
+        "role": "decisive"
+      },
+      {
+        "text": " "
+      },
+      {
+        "blank": "try"
+      },
+      {
+        "text": " sushi?"
+      }
+    ],
+    "correctForm": "tried",
+    "choices": [
+      "tried",
+      "try",
+      "trying",
+      "tries"
+    ],
+    "reason": "present_link",
+    "reasons": [
+      {
+        "id": "present_link",
+        "text_de": "Eine vergangene Handlung ist mit der Gegenwart verbunden oder eine Erfahrung bis jetzt."
+      },
+      {
+        "id": "past_finished",
+        "text_de": "Die Handlung ist zu einem bestimmten Zeitpunkt in der Vergangenheit abgeschlossen."
+      },
+      {
+        "id": "duration_now",
+        "text_de": "Eine Handlung begann in der Vergangenheit und läuft noch; die Dauer ist wichtig."
+      }
+    ],
+    "explanation_de": "„Have you ever“ fragt nach einer Erfahrung bis heute. Das fehlende Verb steht als Past Participle: „tried“.",
+    "hint_de": "Geht es um ein Ergebnis oder eine Erfahrung, die bis jetzt wichtig ist?"
+  },
+  {
+    "id": "present-perfect-medium-02",
+    "tense": "present-perfect",
+    "difficulty": "medium",
+    "mode": "sentence",
+    "segments": [
+      {
+        "text": "We "
+      },
+      {
+        "blank": "not see"
+      },
+      {
+        "text": " that film "
+      },
+      {
+        "text": "yet",
+        "clue": "time",
+        "role": "decisive"
+      },
+      {
+        "text": "."
+      }
+    ],
+    "correctForm": "have not seen",
+    "choices": [
+      "have not seen",
+      "did not see",
+      "do not see",
+      "were not seeing"
+    ],
+    "reason": "present_link",
+    "reasons": [
+      {
+        "id": "present_link",
+        "text_de": "Eine vergangene Handlung ist mit der Gegenwart verbunden oder eine Erfahrung bis jetzt."
+      },
+      {
+        "id": "past_finished",
+        "text_de": "Die Handlung ist zu einem bestimmten Zeitpunkt in der Vergangenheit abgeschlossen."
+      },
+      {
+        "id": "duration_now",
+        "text_de": "Eine Handlung begann in der Vergangenheit und läuft noch; die Dauer ist wichtig."
+      }
+    ],
+    "explanation_de": "Der entscheidende Hinweis ist „yet“. Eine vergangene Handlung ist mit der Gegenwart verbunden oder eine Erfahrung bis jetzt. Deshalb passt „have not seen“.",
+    "hint_de": "Geht es um ein Ergebnis oder eine Erfahrung, die bis jetzt wichtig ist?"
+  },
+  {
+    "id": "present-perfect-hard-01",
+    "tense": "present-perfect",
+    "difficulty": "hard",
+    "mode": "story",
+    "context_de": "Der Verlust hat eine direkte Folge für die Gegenwart.",
+    "segments": [
+      {
+        "text": "I cannot find my keys. I "
+      },
+      {
+        "blank": "lose"
+      },
+      {
+        "text": " them, so I cannot unlock the bike."
+      }
+    ],
+    "correctForm": "have lost",
+    "choices": [
+      "have lost",
+      "lost",
+      "was losing",
+      "lose"
+    ],
+    "reason": "present_link",
+    "reasons": [
+      {
+        "id": "present_link",
+        "text_de": "Eine vergangene Handlung ist mit der Gegenwart verbunden oder eine Erfahrung bis jetzt."
+      },
+      {
+        "id": "past_finished",
+        "text_de": "Die Handlung ist zu einem bestimmten Zeitpunkt in der Vergangenheit abgeschlossen."
+      },
+      {
+        "id": "duration_now",
+        "text_de": "Eine Handlung begann in der Vergangenheit und läuft noch; die Dauer ist wichtig."
+      }
+    ],
+    "explanation_de": "Der Kontext entscheidet, nicht ein einzelnes Signalwort. Eine vergangene Handlung ist mit der Gegenwart verbunden oder eine Erfahrung bis jetzt. Deshalb passt „have lost“.",
+    "hint_de": "Geht es um ein Ergebnis oder eine Erfahrung, die bis jetzt wichtig ist?"
+  },
+  {
+    "id": "present-perfect-hard-02",
+    "tense": "present-perfect",
+    "difficulty": "hard",
+    "mode": "story",
+    "context_de": "Es geht um eine Erfahrung bis jetzt, nicht um einen fest datierten Zeitpunkt.",
+    "segments": [
+      {
+        "text": "\"Do you know this app?\" \"Yes, I "
+      },
+      {
+        "blank": "use"
+      },
+      {
+        "text": " it before, but I cannot remember the password.\""
+      }
+    ],
+    "correctForm": "have used",
+    "choices": [
+      "have used",
+      "used",
+      "use",
+      "was using"
+    ],
+    "reason": "present_link",
+    "reasons": [
+      {
+        "id": "present_link",
+        "text_de": "Eine vergangene Handlung ist mit der Gegenwart verbunden oder eine Erfahrung bis jetzt."
+      },
+      {
+        "id": "past_finished",
+        "text_de": "Die Handlung ist zu einem bestimmten Zeitpunkt in der Vergangenheit abgeschlossen."
+      },
+      {
+        "id": "duration_now",
+        "text_de": "Eine Handlung begann in der Vergangenheit und läuft noch; die Dauer ist wichtig."
+      }
+    ],
+    "explanation_de": "Der Kontext entscheidet, nicht ein einzelnes Signalwort. Eine vergangene Handlung ist mit der Gegenwart verbunden oder eine Erfahrung bis jetzt. Deshalb passt „have used“.",
+    "hint_de": "Geht es um ein Ergebnis oder eine Erfahrung, die bis jetzt wichtig ist?"
+  },
+  {
+    "id": "present-perfect-difficult-01",
+    "tense": "present-perfect",
+    "difficulty": "difficult",
+    "mode": "story",
+    "segments": [
+      {
+        "text": "Our class started a recycling project in September. We "
+      },
+      {
+        "blank": "collect"
+      },
+      {
+        "text": " over 200 bottles "
+      },
+      {
+        "text": "so far",
+        "clue": "time",
+        "role": "decisive"
+      },
+      {
+        "text": ", and the project is still running."
+      }
+    ],
+    "correctForm": "have collected",
+    "choices": [
+      "have collected",
+      "collected",
+      "were collecting",
+      "had collected"
+    ],
+    "reason": "present_link",
+    "reasons": [
+      {
+        "id": "present_link",
+        "text_de": "Eine vergangene Handlung ist mit der Gegenwart verbunden oder eine Erfahrung bis jetzt."
+      },
+      {
+        "id": "past_finished",
+        "text_de": "Die Handlung ist zu einem bestimmten Zeitpunkt in der Vergangenheit abgeschlossen."
+      },
+      {
+        "id": "duration_now",
+        "text_de": "Eine Handlung begann in der Vergangenheit und läuft noch; die Dauer ist wichtig."
+      }
+    ],
+    "explanation_de": "Der entscheidende Hinweis ist „so far“. Eine vergangene Handlung ist mit der Gegenwart verbunden oder eine Erfahrung bis jetzt. Deshalb passt „have collected“.",
+    "hint_de": "Geht es um ein Ergebnis oder eine Erfahrung, die bis jetzt wichtig ist?"
+  },
+  {
+    "id": "present-perfect-difficult-02",
+    "tense": "present-perfect",
+    "difficulty": "difficult",
+    "mode": "story",
+    "context_de": "Eine Nachricht ist ganz frisch eingetroffen und wirkt sich auf den jetzigen Moment aus.",
+    "segments": [
+      {
+        "text": "\"Why are you smiling?\" \"I "
+      },
+      {
+        "blank": "just receive"
+      },
+      {
+        "text": " an email telling me that my drawing won a prize.\""
+      }
+    ],
+    "correctForm": "have just received",
+    "choices": [
+      "have just received",
+      "just received",
+      "had just received",
+      "am just receiving"
+    ],
+    "reason": "present_link",
+    "reasons": [
+      {
+        "id": "present_link",
+        "text_de": "Eine vergangene Handlung ist mit der Gegenwart verbunden oder eine Erfahrung bis jetzt."
+      },
+      {
+        "id": "past_finished",
+        "text_de": "Die Handlung ist zu einem bestimmten Zeitpunkt in der Vergangenheit abgeschlossen."
+      },
+      {
+        "id": "duration_now",
+        "text_de": "Eine Handlung begann in der Vergangenheit und läuft noch; die Dauer ist wichtig."
+      }
+    ],
+    "explanation_de": "Der Kontext entscheidet, nicht ein einzelnes Signalwort. Eine vergangene Handlung ist mit der Gegenwart verbunden oder eine Erfahrung bis jetzt. Deshalb passt „have just received“.",
+    "hint_de": "Geht es um ein Ergebnis oder eine Erfahrung, die bis jetzt wichtig ist?"
+  },
+  {
+    "id": "going-to-future-easy-01",
+    "tense": "going-to-future",
+    "difficulty": "easy",
+    "mode": "sentence",
+    "segments": [
+      {
+        "text": "Look at those dark clouds!",
+        "clue": "context",
+        "role": "decisive"
+      },
+      {
+        "text": " It "
+      },
+      {
+        "blank": "rain"
+      },
+      {
+        "text": " "
+      },
+      {
+        "text": "in a minute",
+        "clue": "time",
+        "role": "supporting"
+      },
+      {
+        "text": "."
+      }
+    ],
+    "correctForm": "is going to rain",
+    "choices": [
+      "is going to rain",
+      "will rain",
+      "rains",
+      "is raining"
+    ],
+    "reason": "evidence",
+    "reasons": [
+      {
+        "id": "evidence",
+        "text_de": "Eine Vorhersage beruht auf Hinweisen, die man jetzt sehen kann."
+      },
+      {
+        "id": "will_guess",
+        "text_de": "Es ist eine persönliche Vermutung über die Zukunft, ohne sichtbaren Beleg."
+      },
+      {
+        "id": "plan",
+        "text_de": "Es geht um einen vorher gefassten Plan für die Zukunft."
+      }
+    ],
+    "explanation_de": "Der entscheidende Hinweis ist „Look at those dark clouds!“. Eine Vorhersage beruht auf Hinweisen, die man jetzt sehen kann. Deshalb passt „is going to rain“.",
+    "hint_de": "Siehst du jetzt einen Hinweis auf das, was gleich passieren wird?"
+  },
+  {
+    "id": "going-to-future-easy-02",
+    "tense": "going-to-future",
+    "difficulty": "easy",
+    "mode": "sentence",
+    "context_de": "Der Besuch ist bereits organisiert.",
+    "segments": [
+      {
+        "text": "We bought cinema tickets yesterday. We "
+      },
+      {
+        "blank": "watch"
+      },
+      {
+        "text": " the new film "
+      },
+      {
+        "text": "tonight",
+        "clue": "time",
+        "role": "supporting"
+      },
+      {
+        "text": "."
+      }
+    ],
+    "correctForm": "are going to watch",
+    "choices": [
+      "are going to watch",
+      "will watch",
+      "watch",
+      "watched"
+    ],
+    "reason": "plan",
+    "reasons": [
+      {
+        "id": "plan",
+        "text_de": "Es geht um einen vorher gefassten Plan für die Zukunft."
+      },
+      {
+        "id": "will_spontaneous",
+        "text_de": "Eine spontane Entscheidung oder ein Versprechen wird ausgedrückt."
+      },
+      {
+        "id": "evidence",
+        "text_de": "Eine Vorhersage beruht auf Hinweisen, die man jetzt sehen kann."
+      }
+    ],
+    "explanation_de": "Der Kontext entscheidet, nicht ein einzelnes Signalwort. Es geht um einen vorher gefassten Plan für die Zukunft. Deshalb passt „are going to watch“.",
+    "hint_de": "War das Vorhaben schon vor dem Sprechen entschieden?"
+  },
+  {
+    "id": "going-to-future-medium-01",
+    "tense": "going-to-future",
+    "difficulty": "medium",
+    "mode": "sentence",
+    "segments": [
+      {
+        "text": "Watch out! "
+      },
+      {
+        "text": "That glass is wobbling!",
+        "clue": "context",
+        "role": "decisive"
+      },
+      {
+        "text": " It "
+      },
+      {
+        "blank": "fall"
+      },
+      {
+        "text": "."
+      }
+    ],
+    "correctForm": "is going to fall",
+    "choices": [
+      "is going to fall",
+      "will fall",
+      "falls",
+      "has fallen"
+    ],
+    "reason": "evidence",
+    "reasons": [
+      {
+        "id": "evidence",
+        "text_de": "Eine Vorhersage beruht auf Hinweisen, die man jetzt sehen kann."
+      },
+      {
+        "id": "will_guess",
+        "text_de": "Es ist eine persönliche Vermutung über die Zukunft, ohne sichtbaren Beleg."
+      },
+      {
+        "id": "plan",
+        "text_de": "Es geht um einen vorher gefassten Plan für die Zukunft."
+      }
+    ],
+    "explanation_de": "Der entscheidende Hinweis ist „That glass is wobbling!“. Eine Vorhersage beruht auf Hinweisen, die man jetzt sehen kann. Deshalb passt „is going to fall“.",
+    "hint_de": "Siehst du jetzt einen Hinweis auf das, was gleich passieren wird?"
+  },
+  {
+    "id": "going-to-future-medium-02",
+    "tense": "going-to-future",
+    "difficulty": "medium",
+    "mode": "sentence",
+    "context_de": "Der Kauf ist schon fest beschlossen.",
+    "segments": [
+      {
+        "text": "I have saved enough money for a bicycle. I "
+      },
+      {
+        "blank": "buy"
+      },
+      {
+        "text": " one "
+      },
+      {
+        "text": "next month",
+        "clue": "time",
+        "role": "supporting"
+      },
+      {
+        "text": "."
+      }
+    ],
+    "correctForm": "am going to buy",
+    "choices": [
+      "am going to buy",
+      "will buy",
+      "buy",
+      "have bought"
+    ],
+    "reason": "plan",
+    "reasons": [
+      {
+        "id": "plan",
+        "text_de": "Es geht um einen vorher gefassten Plan für die Zukunft."
+      },
+      {
+        "id": "will_spontaneous",
+        "text_de": "Eine spontane Entscheidung oder ein Versprechen wird ausgedrückt."
+      },
+      {
+        "id": "evidence",
+        "text_de": "Eine Vorhersage beruht auf Hinweisen, die man jetzt sehen kann."
+      }
+    ],
+    "explanation_de": "Der Kontext entscheidet, nicht ein einzelnes Signalwort. Es geht um einen vorher gefassten Plan für die Zukunft. Deshalb passt „am going to buy“.",
+    "hint_de": "War das Vorhaben schon vor dem Sprechen entschieden?"
+  },
+  {
+    "id": "going-to-future-hard-01",
+    "tense": "going-to-future",
+    "difficulty": "hard",
+    "mode": "story",
+    "context_de": "Der Plan steht bereits und die Unterkunft ist gebucht.",
+    "segments": [
+      {
+        "text": "Emma and her friends discussed the trip for weeks. They have now booked a hostel. They "
+      },
+      {
+        "blank": "travel"
+      },
+      {
+        "text": " to London during the holidays."
+      }
+    ],
+    "correctForm": "are going to travel",
+    "choices": [
+      "are going to travel",
+      "will travel",
+      "travel",
+      "have travelled"
+    ],
+    "reason": "plan",
+    "reasons": [
+      {
+        "id": "plan",
+        "text_de": "Es geht um einen vorher gefassten Plan für die Zukunft."
+      },
+      {
+        "id": "will_spontaneous",
+        "text_de": "Eine spontane Entscheidung oder ein Versprechen wird ausgedrückt."
+      },
+      {
+        "id": "evidence",
+        "text_de": "Eine Vorhersage beruht auf Hinweisen, die man jetzt sehen kann."
+      }
+    ],
+    "explanation_de": "Der Kontext entscheidet, nicht ein einzelnes Signalwort. Es geht um einen vorher gefassten Plan für die Zukunft. Deshalb passt „are going to travel“.",
+    "hint_de": "War das Vorhaben schon vor dem Sprechen entschieden?"
+  },
+  {
+    "id": "going-to-future-hard-02",
+    "tense": "going-to-future",
+    "difficulty": "hard",
+    "mode": "story",
+    "segments": [
+      {
+        "text": "The sky is clear, but "
+      },
+      {
+        "text": "that dark cloud is moving quickly towards us",
+        "clue": "context",
+        "role": "decisive"
+      },
+      {
+        "text": ". It "
+      },
+      {
+        "blank": "start"
+      },
+      {
+        "text": " raining very soon."
+      }
+    ],
+    "correctForm": "is going to start",
+    "choices": [
+      "is going to start",
+      "will start",
+      "starts",
+      "has started"
+    ],
+    "reason": "evidence",
+    "reasons": [
+      {
+        "id": "evidence",
+        "text_de": "Eine Vorhersage beruht auf Hinweisen, die man jetzt sehen kann."
+      },
+      {
+        "id": "will_guess",
+        "text_de": "Es ist eine persönliche Vermutung über die Zukunft, ohne sichtbaren Beleg."
+      },
+      {
+        "id": "plan",
+        "text_de": "Es geht um einen vorher gefassten Plan für die Zukunft."
+      }
+    ],
+    "explanation_de": "Der entscheidende Hinweis ist „that dark cloud is moving quickly towards us“. Eine Vorhersage beruht auf Hinweisen, die man jetzt sehen kann. Deshalb passt „is going to start“.",
+    "hint_de": "Siehst du jetzt einen Hinweis auf das, was gleich passieren wird?"
+  },
+  {
+    "id": "going-to-future-difficult-01",
+    "tense": "going-to-future",
+    "difficulty": "difficult",
+    "mode": "story",
+    "context_de": "Die Entscheidung wurde bereits getroffen und Vorbereitungen sind sichtbar.",
+    "segments": [
+      {
+        "text": "\"Why have you cleared the garage?\" \"I "
+      },
+      {
+        "blank": "turn"
+      },
+      {
+        "text": " it into a small music room. I have already bought the equipment.\""
+      }
+    ],
+    "correctForm": "am going to turn",
+    "choices": [
+      "am going to turn",
+      "will turn",
+      "turn",
+      "have turned"
+    ],
+    "reason": "plan",
+    "reasons": [
+      {
+        "id": "plan",
+        "text_de": "Es geht um einen vorher gefassten Plan für die Zukunft."
+      },
+      {
+        "id": "will_spontaneous",
+        "text_de": "Eine spontane Entscheidung oder ein Versprechen wird ausgedrückt."
+      },
+      {
+        "id": "evidence",
+        "text_de": "Eine Vorhersage beruht auf Hinweisen, die man jetzt sehen kann."
+      }
+    ],
+    "explanation_de": "Der Kontext entscheidet, nicht ein einzelnes Signalwort. Es geht um einen vorher gefassten Plan für die Zukunft. Deshalb passt „am going to turn“.",
+    "hint_de": "War das Vorhaben schon vor dem Sprechen entschieden?"
+  },
+  {
+    "id": "going-to-future-difficult-02",
+    "tense": "going-to-future",
+    "difficulty": "difficult",
+    "mode": "story",
+    "segments": [
+      {
+        "text": "The cyclist is riding too fast on the wet road. "
+      },
+      {
+        "text": "His front wheel is slipping",
+        "clue": "context",
+        "role": "decisive"
+      },
+      {
+        "text": ". He "
+      },
+      {
+        "blank": "crash"
+      },
+      {
+        "text": " if he does not slow down."
+      }
+    ],
+    "correctForm": "is going to crash",
+    "choices": [
+      "is going to crash",
+      "will crash",
+      "crashes",
+      "has crashed"
+    ],
+    "reason": "evidence",
+    "reasons": [
+      {
+        "id": "evidence",
+        "text_de": "Eine Vorhersage beruht auf Hinweisen, die man jetzt sehen kann."
+      },
+      {
+        "id": "will_guess",
+        "text_de": "Es ist eine persönliche Vermutung über die Zukunft, ohne sichtbaren Beleg."
+      },
+      {
+        "id": "plan",
+        "text_de": "Es geht um einen vorher gefassten Plan für die Zukunft."
+      }
+    ],
+    "explanation_de": "Der entscheidende Hinweis ist „His front wheel is slipping“. Eine Vorhersage beruht auf Hinweisen, die man jetzt sehen kann. Deshalb passt „is going to crash“.",
+    "hint_de": "Siehst du jetzt einen Hinweis auf das, was gleich passieren wird?"
+  },
+  {
+    "id": "will-future-easy-01",
+    "tense": "will-future",
+    "difficulty": "easy",
+    "mode": "sentence",
+    "context_de": "Du entscheidest dich genau jetzt, ans Telefon zu gehen.",
+    "segments": [
+      {
+        "text": "The phone is ringing. \"I "
+      },
+      {
+        "blank": "answer"
+      },
+      {
+        "text": " it!\""
+      }
+    ],
+    "correctForm": "will answer",
+    "choices": [
+      "will answer",
+      "am going to answer",
+      "answer",
+      "answered"
+    ],
+    "reason": "will_spontaneous",
+    "reasons": [
+      {
+        "id": "will_spontaneous",
+        "text_de": "Eine spontane Entscheidung oder ein Versprechen wird ausgedrückt."
+      },
+      {
+        "id": "plan",
+        "text_de": "Es geht um einen vorher gefassten Plan für die Zukunft."
+      },
+      {
+        "id": "will_guess",
+        "text_de": "Es ist eine persönliche Vermutung über die Zukunft, ohne sichtbaren Beleg."
+      }
+    ],
+    "explanation_de": "Der Kontext entscheidet, nicht ein einzelnes Signalwort. Eine spontane Entscheidung oder ein Versprechen wird ausgedrückt. Deshalb passt „will answer“.",
+    "hint_de": "Passiert die Entscheidung erst jetzt oder wird gerade etwas versprochen?"
+  },
+  {
+    "id": "will-future-easy-02",
+    "tense": "will-future",
+    "difficulty": "easy",
+    "mode": "sentence",
+    "segments": [
+      {
+        "text": "I "
+      },
+      {
+        "text": "think",
+        "clue": "context",
+        "role": "decisive"
+      },
+      {
+        "text": " our team "
+      },
+      {
+        "blank": "win"
+      },
+      {
+        "text": " the match tomorrow."
+      }
+    ],
+    "correctForm": "will win",
+    "choices": [
+      "will win",
+      "is going to win",
+      "wins",
+      "won"
+    ],
+    "reason": "will_guess",
+    "reasons": [
+      {
+        "id": "will_guess",
+        "text_de": "Es ist eine persönliche Vermutung über die Zukunft, ohne sichtbaren Beleg."
+      },
+      {
+        "id": "evidence",
+        "text_de": "Eine Vorhersage beruht auf Hinweisen, die man jetzt sehen kann."
+      },
+      {
+        "id": "will_spontaneous",
+        "text_de": "Eine spontane Entscheidung oder ein Versprechen wird ausgedrückt."
+      }
+    ],
+    "explanation_de": "Der entscheidende Hinweis ist „think“. Es ist eine persönliche Vermutung über die Zukunft, ohne sichtbaren Beleg. Deshalb passt „will win“.",
+    "hint_de": "Ist es eine persönliche Meinung oder Vermutung, statt einer sichtbaren Tatsache?"
+  },
+  {
+    "id": "will-future-medium-01",
+    "tense": "will-future",
+    "difficulty": "medium",
+    "mode": "sentence",
+    "segments": [
+      {
+        "text": "\"This bag is too heavy!\" \""
+      },
+      {
+        "text": "Don’t worry",
+        "clue": "context",
+        "role": "decisive"
+      },
+      {
+        "text": ", I "
+      },
+      {
+        "blank": "carry"
+      },
+      {
+        "text": " it for you.\""
+      }
+    ],
+    "correctForm": "will carry",
+    "choices": [
+      "will carry",
+      "am carrying",
+      "carried",
+      "have carried"
+    ],
+    "reason": "will_spontaneous",
+    "reasons": [
+      {
+        "id": "will_spontaneous",
+        "text_de": "Eine spontane Entscheidung oder ein Versprechen wird ausgedrückt."
+      },
+      {
+        "id": "plan",
+        "text_de": "Es geht um einen vorher gefassten Plan für die Zukunft."
+      },
+      {
+        "id": "will_guess",
+        "text_de": "Es ist eine persönliche Vermutung über die Zukunft, ohne sichtbaren Beleg."
+      }
+    ],
+    "explanation_de": "Der entscheidende Hinweis ist „Don’t worry“. Eine spontane Entscheidung oder ein Versprechen wird ausgedrückt. Deshalb passt „will carry“.",
+    "hint_de": "Passiert die Entscheidung erst jetzt oder wird gerade etwas versprochen?"
+  },
+  {
+    "id": "will-future-medium-02",
+    "tense": "will-future",
+    "difficulty": "medium",
+    "mode": "sentence",
+    "segments": [
+      {
+        "text": "I am "
+      },
+      {
+        "text": "sure",
+        "clue": "context",
+        "role": "decisive"
+      },
+      {
+        "text": " you "
+      },
+      {
+        "blank": "enjoy"
+      },
+      {
+        "text": " your trip to Scotland."
+      }
+    ],
+    "correctForm": "will enjoy",
+    "choices": [
+      "will enjoy",
+      "are enjoying",
+      "enjoyed",
+      "have enjoyed"
+    ],
+    "reason": "will_guess",
+    "reasons": [
+      {
+        "id": "will_guess",
+        "text_de": "Es ist eine persönliche Vermutung über die Zukunft, ohne sichtbaren Beleg."
+      },
+      {
+        "id": "evidence",
+        "text_de": "Eine Vorhersage beruht auf Hinweisen, die man jetzt sehen kann."
+      },
+      {
+        "id": "will_spontaneous",
+        "text_de": "Eine spontane Entscheidung oder ein Versprechen wird ausgedrückt."
+      }
+    ],
+    "explanation_de": "Der entscheidende Hinweis ist „sure“. Es ist eine persönliche Vermutung über die Zukunft, ohne sichtbaren Beleg. Deshalb passt „will enjoy“.",
+    "hint_de": "Ist es eine persönliche Meinung oder Vermutung, statt einer sichtbaren Tatsache?"
+  },
+  {
+    "id": "will-future-hard-01",
+    "tense": "will-future",
+    "difficulty": "hard",
+    "mode": "story",
+    "context_de": "Die Sprecherin stellt eine Vorhersage ohne Belege auf.",
+    "segments": [
+      {
+        "text": "Nobody knows who will win next year’s championship. "
+      },
+      {
+        "text": "I think",
+        "clue": "context",
+        "role": "decisive"
+      },
+      {
+        "text": " our school team "
+      },
+      {
+        "blank": "reach"
+      },
+      {
+        "text": " the final, although I have no proof."
+      }
+    ],
+    "correctForm": "will reach",
+    "choices": [
+      "will reach",
+      "is going to reach",
+      "reaches",
+      "has reached"
+    ],
+    "reason": "will_guess",
+    "reasons": [
+      {
+        "id": "will_guess",
+        "text_de": "Es ist eine persönliche Vermutung über die Zukunft, ohne sichtbaren Beleg."
+      },
+      {
+        "id": "evidence",
+        "text_de": "Eine Vorhersage beruht auf Hinweisen, die man jetzt sehen kann."
+      },
+      {
+        "id": "will_spontaneous",
+        "text_de": "Eine spontane Entscheidung oder ein Versprechen wird ausgedrückt."
+      }
+    ],
+    "explanation_de": "Der entscheidende Hinweis ist „I think“. Es ist eine persönliche Vermutung über die Zukunft, ohne sichtbaren Beleg. Deshalb passt „will reach“.",
+    "hint_de": "Ist es eine persönliche Meinung oder Vermutung, statt einer sichtbaren Tatsache?"
+  },
+  {
+    "id": "will-future-hard-02",
+    "tense": "will-future",
+    "difficulty": "hard",
+    "mode": "story",
+    "segments": [
+      {
+        "text": "\"I have forgotten my lunch.\" \""
+      },
+      {
+        "text": "Okay",
+        "clue": "context",
+        "role": "decisive"
+      },
+      {
+        "text": ", I "
+      },
+      {
+        "blank": "share"
+      },
+      {
+        "text": " my sandwich with you.\""
+      }
+    ],
+    "correctForm": "will share",
+    "choices": [
+      "will share",
+      "am going to share",
+      "shared",
+      "have shared"
+    ],
+    "reason": "will_spontaneous",
+    "reasons": [
+      {
+        "id": "will_spontaneous",
+        "text_de": "Eine spontane Entscheidung oder ein Versprechen wird ausgedrückt."
+      },
+      {
+        "id": "plan",
+        "text_de": "Es geht um einen vorher gefassten Plan für die Zukunft."
+      },
+      {
+        "id": "will_guess",
+        "text_de": "Es ist eine persönliche Vermutung über die Zukunft, ohne sichtbaren Beleg."
+      }
+    ],
+    "explanation_de": "Der entscheidende Hinweis ist „Okay“. Eine spontane Entscheidung oder ein Versprechen wird ausgedrückt. Deshalb passt „will share“.",
+    "hint_de": "Passiert die Entscheidung erst jetzt oder wird gerade etwas versprochen?"
+  },
+  {
+    "id": "will-future-difficult-01",
+    "tense": "will-future",
+    "difficulty": "difficult",
+    "mode": "story",
+    "segments": [
+      {
+        "text": "Everyone is arguing about the competition. \""
+      },
+      {
+        "text": "My prediction is",
+        "clue": "context",
+        "role": "decisive"
+      },
+      {
+        "text": " that Lara "
+      },
+      {
+        "blank": "get"
+      },
+      {
+        "text": " first place, but I cannot be sure.\""
+      }
+    ],
+    "correctForm": "will get",
+    "choices": [
+      "will get",
+      "is going to get",
+      "gets",
+      "has got"
+    ],
+    "reason": "will_guess",
+    "reasons": [
+      {
+        "id": "will_guess",
+        "text_de": "Es ist eine persönliche Vermutung über die Zukunft, ohne sichtbaren Beleg."
+      },
+      {
+        "id": "evidence",
+        "text_de": "Eine Vorhersage beruht auf Hinweisen, die man jetzt sehen kann."
+      },
+      {
+        "id": "will_spontaneous",
+        "text_de": "Eine spontane Entscheidung oder ein Versprechen wird ausgedrückt."
+      }
+    ],
+    "explanation_de": "Der entscheidende Hinweis ist „My prediction is“. Es ist eine persönliche Vermutung über die Zukunft, ohne sichtbaren Beleg. Deshalb passt „will get“.",
+    "hint_de": "Ist es eine persönliche Meinung oder Vermutung, statt einer sichtbaren Tatsache?"
+  },
+  {
+    "id": "will-future-difficult-02",
+    "tense": "will-future",
+    "difficulty": "difficult",
+    "mode": "story",
+    "context_de": "Du bestellst spontan beim Kellner.",
+    "segments": [
+      {
+        "text": "The waiter asks if we need anything else. \"Actually, yes. I "
+      },
+      {
+        "blank": "have"
+      },
+      {
+        "text": " a glass of water, please.\""
+      }
+    ],
+    "correctForm": "will have",
+    "choices": [
+      "will have",
+      "am going to have",
+      "have",
+      "had"
+    ],
+    "reason": "will_spontaneous",
+    "reasons": [
+      {
+        "id": "will_spontaneous",
+        "text_de": "Eine spontane Entscheidung oder ein Versprechen wird ausgedrückt."
+      },
+      {
+        "id": "plan",
+        "text_de": "Es geht um einen vorher gefassten Plan für die Zukunft."
+      },
+      {
+        "id": "will_guess",
+        "text_de": "Es ist eine persönliche Vermutung über die Zukunft, ohne sichtbaren Beleg."
+      }
+    ],
+    "explanation_de": "Der Kontext entscheidet, nicht ein einzelnes Signalwort. Eine spontane Entscheidung oder ein Versprechen wird ausgedrückt. Deshalb passt „will have“.",
+    "hint_de": "Passiert die Entscheidung erst jetzt oder wird gerade etwas versprochen?"
+  },
+  {
+    "id": "present-perfect-progressive-easy-01",
+    "tense": "present-perfect-progressive",
+    "difficulty": "easy",
+    "mode": "sentence",
+    "segments": [
+      {
+        "text": "I "
+      },
+      {
+        "blank": "learn"
+      },
+      {
+        "text": " English "
+      },
+      {
+        "text": "for three years now",
+        "clue": "time",
+        "role": "decisive"
+      },
+      {
+        "text": "."
+      }
+    ],
+    "correctForm": "have been learning",
+    "choices": [
+      "have been learning",
+      "have learned",
+      "learned",
+      "am learning"
+    ],
+    "reason": "duration_now",
+    "reasons": [
+      {
+        "id": "duration_now",
+        "text_de": "Eine Handlung begann in der Vergangenheit und läuft noch; die Dauer ist wichtig."
+      },
+      {
+        "id": "present_link",
+        "text_de": "Eine vergangene Handlung ist mit der Gegenwart verbunden oder eine Erfahrung bis jetzt."
+      },
+      {
+        "id": "past_ongoing",
+        "text_de": "Eine Handlung war zu einem vergangenen Zeitpunkt gerade im Verlauf."
+      }
+    ],
+    "explanation_de": "Der entscheidende Hinweis ist „for three years now“. Eine Handlung begann in der Vergangenheit und läuft noch; die Dauer ist wichtig. Deshalb passt „have been learning“.",
+    "hint_de": "Hat die Handlung früher angefangen und dauert bis jetzt an?"
+  },
+  {
+    "id": "present-perfect-progressive-easy-02",
+    "tense": "present-perfect-progressive",
+    "difficulty": "easy",
+    "mode": "sentence",
+    "segments": [
+      {
+        "text": "She "
+      },
+      {
+        "blank": "wait"
+      },
+      {
+        "text": " for the bus "
+      },
+      {
+        "text": "since eight o’clock",
+        "clue": "time",
+        "role": "decisive"
+      },
+      {
+        "text": "."
+      }
+    ],
+    "correctForm": "has been waiting",
+    "choices": [
+      "has been waiting",
+      "has waited",
+      "waited",
+      "is waiting"
+    ],
+    "reason": "duration_now",
+    "reasons": [
+      {
+        "id": "duration_now",
+        "text_de": "Eine Handlung begann in der Vergangenheit und läuft noch; die Dauer ist wichtig."
+      },
+      {
+        "id": "present_link",
+        "text_de": "Eine vergangene Handlung ist mit der Gegenwart verbunden oder eine Erfahrung bis jetzt."
+      },
+      {
+        "id": "past_ongoing",
+        "text_de": "Eine Handlung war zu einem vergangenen Zeitpunkt gerade im Verlauf."
+      }
+    ],
+    "explanation_de": "Der entscheidende Hinweis ist „since eight o’clock“. Eine Handlung begann in der Vergangenheit und läuft noch; die Dauer ist wichtig. Deshalb passt „has been waiting“.",
+    "hint_de": "Hat die Handlung früher angefangen und dauert bis jetzt an?"
+  },
+  {
+    "id": "present-perfect-progressive-medium-01",
+    "tense": "present-perfect-progressive",
+    "difficulty": "medium",
+    "mode": "sentence",
+    "segments": [
+      {
+        "text": "They "
+      },
+      {
+        "blank": "play"
+      },
+      {
+        "text": " football "
+      },
+      {
+        "text": "all afternoon",
+        "clue": "time",
+        "role": "decisive"
+      },
+      {
+        "text": ", and they are still on the field."
+      }
+    ],
+    "correctForm": "have been playing",
+    "choices": [
+      "have been playing",
+      "have played",
+      "played",
+      "are playing"
+    ],
+    "reason": "duration_now",
+    "reasons": [
+      {
+        "id": "duration_now",
+        "text_de": "Eine Handlung begann in der Vergangenheit und läuft noch; die Dauer ist wichtig."
+      },
+      {
+        "id": "present_link",
+        "text_de": "Eine vergangene Handlung ist mit der Gegenwart verbunden oder eine Erfahrung bis jetzt."
+      },
+      {
+        "id": "past_ongoing",
+        "text_de": "Eine Handlung war zu einem vergangenen Zeitpunkt gerade im Verlauf."
+      }
+    ],
+    "explanation_de": "Der entscheidende Hinweis ist „all afternoon“. Eine Handlung begann in der Vergangenheit und läuft noch; die Dauer ist wichtig. Deshalb passt „have been playing“.",
+    "hint_de": "Hat die Handlung früher angefangen und dauert bis jetzt an?"
+  },
+  {
+    "id": "present-perfect-progressive-medium-02",
+    "tense": "present-perfect-progressive",
+    "difficulty": "medium",
+    "mode": "sentence",
+    "context_de": "Die sichtbaren Spuren zeigen eine gerade andauernde oder eben beendete Tätigkeit.",
+    "segments": [
+      {
+        "text": "Why are your shoes so muddy? You "
+      },
+      {
+        "blank": "walk"
+      },
+      {
+        "text": " through the forest, haven’t you?"
+      }
+    ],
+    "correctForm": "have been walking",
+    "choices": [
+      "have been walking",
+      "have walked",
+      "walked",
+      "are walking"
+    ],
+    "reason": "duration_now",
+    "reasons": [
+      {
+        "id": "duration_now",
+        "text_de": "Eine Handlung begann in der Vergangenheit und läuft noch; die Dauer ist wichtig."
+      },
+      {
+        "id": "present_link",
+        "text_de": "Eine vergangene Handlung ist mit der Gegenwart verbunden oder eine Erfahrung bis jetzt."
+      },
+      {
+        "id": "past_ongoing",
+        "text_de": "Eine Handlung war zu einem vergangenen Zeitpunkt gerade im Verlauf."
+      }
+    ],
+    "explanation_de": "Der Kontext entscheidet, nicht ein einzelnes Signalwort. Eine Handlung begann in der Vergangenheit und läuft noch; die Dauer ist wichtig. Deshalb passt „have been walking“.",
+    "hint_de": "Hat die Handlung früher angefangen und dauert bis jetzt an?"
+  },
+  {
+    "id": "present-perfect-progressive-hard-01",
+    "tense": "present-perfect-progressive",
+    "difficulty": "hard",
+    "mode": "story",
+    "segments": [
+      {
+        "text": "Noah is exhausted. He "
+      },
+      {
+        "blank": "study"
+      },
+      {
+        "text": " "
+      },
+      {
+        "text": "since breakfast",
+        "clue": "time",
+        "role": "decisive"
+      },
+      {
+        "text": " and he still has two chapters left."
+      }
+    ],
+    "correctForm": "has been studying",
+    "choices": [
+      "has been studying",
+      "has studied",
+      "studied",
+      "is studying"
+    ],
+    "reason": "duration_now",
+    "reasons": [
+      {
+        "id": "duration_now",
+        "text_de": "Eine Handlung begann in der Vergangenheit und läuft noch; die Dauer ist wichtig."
+      },
+      {
+        "id": "present_link",
+        "text_de": "Eine vergangene Handlung ist mit der Gegenwart verbunden oder eine Erfahrung bis jetzt."
+      },
+      {
+        "id": "past_ongoing",
+        "text_de": "Eine Handlung war zu einem vergangenen Zeitpunkt gerade im Verlauf."
+      }
+    ],
+    "explanation_de": "Der entscheidende Hinweis ist „since breakfast“. Eine Handlung begann in der Vergangenheit und läuft noch; die Dauer ist wichtig. Deshalb passt „has been studying“.",
+    "hint_de": "Hat die Handlung früher angefangen und dauert bis jetzt an?"
+  },
+  {
+    "id": "present-perfect-progressive-hard-02",
+    "tense": "present-perfect-progressive",
+    "difficulty": "hard",
+    "mode": "story",
+    "segments": [
+      {
+        "text": "I started building this model last Saturday. I "
+      },
+      {
+        "blank": "work"
+      },
+      {
+        "text": " on it "
+      },
+      {
+        "text": "for six days",
+        "clue": "time",
+        "role": "decisive"
+      },
+      {
+        "text": ", and it is not finished yet."
+      }
+    ],
+    "correctForm": "have been working",
+    "choices": [
+      "have been working",
+      "have worked",
+      "worked",
+      "am working"
+    ],
+    "reason": "duration_now",
+    "reasons": [
+      {
+        "id": "duration_now",
+        "text_de": "Eine Handlung begann in der Vergangenheit und läuft noch; die Dauer ist wichtig."
+      },
+      {
+        "id": "present_link",
+        "text_de": "Eine vergangene Handlung ist mit der Gegenwart verbunden oder eine Erfahrung bis jetzt."
+      },
+      {
+        "id": "past_ongoing",
+        "text_de": "Eine Handlung war zu einem vergangenen Zeitpunkt gerade im Verlauf."
+      }
+    ],
+    "explanation_de": "Der entscheidende Hinweis ist „for six days“. Eine Handlung begann in der Vergangenheit und läuft noch; die Dauer ist wichtig. Deshalb passt „have been working“.",
+    "hint_de": "Hat die Handlung früher angefangen und dauert bis jetzt an?"
+  },
+  {
+    "id": "present-perfect-progressive-difficult-01",
+    "tense": "present-perfect-progressive",
+    "difficulty": "difficult",
+    "mode": "story",
+    "segments": [
+      {
+        "text": "The ground is wet and Ellie is covered in mud. She "
+      },
+      {
+        "blank": "dig"
+      },
+      {
+        "text": " in the garden "
+      },
+      {
+        "text": "all morning",
+        "clue": "time",
+        "role": "decisive"
+      },
+      {
+        "text": " and has only just come inside."
+      }
+    ],
+    "correctForm": "has been digging",
+    "choices": [
+      "has been digging",
+      "has dug",
+      "dug",
+      "is digging"
+    ],
+    "reason": "duration_now",
+    "reasons": [
+      {
+        "id": "duration_now",
+        "text_de": "Eine Handlung begann in der Vergangenheit und läuft noch; die Dauer ist wichtig."
+      },
+      {
+        "id": "present_link",
+        "text_de": "Eine vergangene Handlung ist mit der Gegenwart verbunden oder eine Erfahrung bis jetzt."
+      },
+      {
+        "id": "past_ongoing",
+        "text_de": "Eine Handlung war zu einem vergangenen Zeitpunkt gerade im Verlauf."
+      }
+    ],
+    "explanation_de": "Der entscheidende Hinweis ist „all morning“. Eine Handlung begann in der Vergangenheit und läuft noch; die Dauer ist wichtig. Deshalb passt „has been digging“.",
+    "hint_de": "Hat die Handlung früher angefangen und dauert bis jetzt an?"
+  },
+  {
+    "id": "present-perfect-progressive-difficult-02",
+    "tense": "present-perfect-progressive",
+    "difficulty": "difficult",
+    "mode": "story",
+    "segments": [
+      {
+        "text": "Our class started collecting old batteries in September. We "
+      },
+      {
+        "blank": "collect"
+      },
+      {
+        "text": " them "
+      },
+      {
+        "text": "for months",
+        "clue": "time",
+        "role": "decisive"
+      },
+      {
+        "text": ", and the campaign is still running."
+      }
+    ],
+    "correctForm": "have been collecting",
+    "choices": [
+      "have been collecting",
+      "have collected",
+      "collected",
+      "are collecting"
+    ],
+    "reason": "duration_now",
+    "reasons": [
+      {
+        "id": "duration_now",
+        "text_de": "Eine Handlung begann in der Vergangenheit und läuft noch; die Dauer ist wichtig."
+      },
+      {
+        "id": "present_link",
+        "text_de": "Eine vergangene Handlung ist mit der Gegenwart verbunden oder eine Erfahrung bis jetzt."
+      },
+      {
+        "id": "past_ongoing",
+        "text_de": "Eine Handlung war zu einem vergangenen Zeitpunkt gerade im Verlauf."
+      }
+    ],
+    "explanation_de": "Der entscheidende Hinweis ist „for months“. Eine Handlung begann in der Vergangenheit und läuft noch; die Dauer ist wichtig. Deshalb passt „have been collecting“.",
+    "hint_de": "Hat die Handlung früher angefangen und dauert bis jetzt an?"
+  },
+  {
+    "id": "past-perfect-easy-01",
+    "tense": "past-perfect",
+    "difficulty": "easy",
+    "mode": "sentence",
+    "segments": [
+      {
+        "text": "Before the film started",
+        "clue": "context",
+        "role": "decisive"
+      },
+      {
+        "text": ", we "
+      },
+      {
+        "blank": "buy"
+      },
+      {
+        "text": " popcorn."
+      }
+    ],
+    "correctForm": "had bought",
+    "choices": [
+      "had bought",
+      "bought",
+      "have bought",
+      "were buying"
+    ],
+    "reason": "past_before",
+    "reasons": [
+      {
+        "id": "past_before",
+        "text_de": "Die Handlung war schon vor einem anderen Ereignis in der Vergangenheit abgeschlossen."
+      },
+      {
+        "id": "past_finished",
+        "text_de": "Die Handlung ist zu einem bestimmten Zeitpunkt in der Vergangenheit abgeschlossen."
+      },
+      {
+        "id": "past_ongoing",
+        "text_de": "Eine Handlung war zu einem vergangenen Zeitpunkt gerade im Verlauf."
+      }
+    ],
+    "explanation_de": "Der entscheidende Hinweis ist „Before the film started“. Die Handlung war schon vor einem anderen Ereignis in der Vergangenheit abgeschlossen. Deshalb passt „had bought“.",
+    "hint_de": "Welche von zwei vergangenen Handlungen geschah zuerst?"
+  },
+  {
+    "id": "past-perfect-easy-02",
+    "tense": "past-perfect",
+    "difficulty": "easy",
+    "mode": "sentence",
+    "context_de": "Der Bus war schon weg, als ich ankam.",
+    "segments": [
+      {
+        "text": "When I arrived, the bus "
+      },
+      {
+        "blank": "already leave"
+      },
+      {
+        "text": "."
+      }
+    ],
+    "correctForm": "had already left",
+    "choices": [
+      "had already left",
+      "already left",
+      "has already left",
+      "was already leaving"
+    ],
+    "reason": "past_before",
+    "reasons": [
+      {
+        "id": "past_before",
+        "text_de": "Die Handlung war schon vor einem anderen Ereignis in der Vergangenheit abgeschlossen."
+      },
+      {
+        "id": "past_finished",
+        "text_de": "Die Handlung ist zu einem bestimmten Zeitpunkt in der Vergangenheit abgeschlossen."
+      },
+      {
+        "id": "past_ongoing",
+        "text_de": "Eine Handlung war zu einem vergangenen Zeitpunkt gerade im Verlauf."
+      }
+    ],
+    "explanation_de": "Der Kontext entscheidet, nicht ein einzelnes Signalwort. Die Handlung war schon vor einem anderen Ereignis in der Vergangenheit abgeschlossen. Deshalb passt „had already left“.",
+    "hint_de": "Welche von zwei vergangenen Handlungen geschah zuerst?"
+  },
+  {
+    "id": "past-perfect-medium-01",
+    "tense": "past-perfect",
+    "difficulty": "medium",
+    "mode": "sentence",
+    "context_de": "Das Vergessen geschah vor dem Versuch, ins Zimmer zu kommen.",
+    "segments": [
+      {
+        "text": "She could not enter her room because she "
+      },
+      {
+        "blank": "forget"
+      },
+      {
+        "text": " the key at school."
+      }
+    ],
+    "correctForm": "had forgotten",
+    "choices": [
+      "had forgotten",
+      "forgot",
+      "has forgotten",
+      "was forgetting"
+    ],
+    "reason": "past_before",
+    "reasons": [
+      {
+        "id": "past_before",
+        "text_de": "Die Handlung war schon vor einem anderen Ereignis in der Vergangenheit abgeschlossen."
+      },
+      {
+        "id": "past_finished",
+        "text_de": "Die Handlung ist zu einem bestimmten Zeitpunkt in der Vergangenheit abgeschlossen."
+      },
+      {
+        "id": "past_ongoing",
+        "text_de": "Eine Handlung war zu einem vergangenen Zeitpunkt gerade im Verlauf."
+      }
+    ],
+    "explanation_de": "Der Kontext entscheidet, nicht ein einzelnes Signalwort. Die Handlung war schon vor einem anderen Ereignis in der Vergangenheit abgeschlossen. Deshalb passt „had forgotten“.",
+    "hint_de": "Welche von zwei vergangenen Handlungen geschah zuerst?"
+  },
+  {
+    "id": "past-perfect-medium-02",
+    "tense": "past-perfect",
+    "difficulty": "medium",
+    "mode": "sentence",
+    "segments": [
+      {
+        "text": "By the time we reached the station",
+        "clue": "context",
+        "role": "decisive"
+      },
+      {
+        "text": ", the train "
+      },
+      {
+        "blank": "depart"
+      },
+      {
+        "text": "."
+      }
+    ],
+    "correctForm": "had departed",
+    "choices": [
+      "had departed",
+      "departed",
+      "has departed",
+      "was departing"
+    ],
+    "reason": "past_before",
+    "reasons": [
+      {
+        "id": "past_before",
+        "text_de": "Die Handlung war schon vor einem anderen Ereignis in der Vergangenheit abgeschlossen."
+      },
+      {
+        "id": "past_finished",
+        "text_de": "Die Handlung ist zu einem bestimmten Zeitpunkt in der Vergangenheit abgeschlossen."
+      },
+      {
+        "id": "past_ongoing",
+        "text_de": "Eine Handlung war zu einem vergangenen Zeitpunkt gerade im Verlauf."
+      }
+    ],
+    "explanation_de": "Der entscheidende Hinweis ist „By the time we reached the station“. Die Handlung war schon vor einem anderen Ereignis in der Vergangenheit abgeschlossen. Deshalb passt „had departed“.",
+    "hint_de": "Welche von zwei vergangenen Handlungen geschah zuerst?"
+  },
+  {
+    "id": "past-perfect-hard-01",
+    "tense": "past-perfect",
+    "difficulty": "hard",
+    "mode": "story",
+    "context_de": "Das Bild blieb zuerst zu Hause; erst später bemerkte sie das.",
+    "segments": [
+      {
+        "text": "Mia wanted to show me her drawing, but she discovered that she "
+      },
+      {
+        "blank": "leave"
+      },
+      {
+        "text": " it on the kitchen table."
+      }
+    ],
+    "correctForm": "had left",
+    "choices": [
+      "had left",
+      "left",
+      "has left",
+      "was leaving"
+    ],
+    "reason": "past_before",
+    "reasons": [
+      {
+        "id": "past_before",
+        "text_de": "Die Handlung war schon vor einem anderen Ereignis in der Vergangenheit abgeschlossen."
+      },
+      {
+        "id": "past_finished",
+        "text_de": "Die Handlung ist zu einem bestimmten Zeitpunkt in der Vergangenheit abgeschlossen."
+      },
+      {
+        "id": "past_ongoing",
+        "text_de": "Eine Handlung war zu einem vergangenen Zeitpunkt gerade im Verlauf."
+      }
+    ],
+    "explanation_de": "Der Kontext entscheidet, nicht ein einzelnes Signalwort. Die Handlung war schon vor einem anderen Ereignis in der Vergangenheit abgeschlossen. Deshalb passt „had left“.",
+    "hint_de": "Welche von zwei vergangenen Handlungen geschah zuerst?"
+  },
+  {
+    "id": "past-perfect-hard-02",
+    "tense": "past-perfect",
+    "difficulty": "hard",
+    "mode": "story",
+    "context_de": "Ein früherer Zustand erklärt seine Sorge in der späteren Vergangenheit.",
+    "segments": [
+      {
+        "text": "When the teacher asked for the projects, Leo felt worried. He "
+      },
+      {
+        "blank": "not finish"
+      },
+      {
+        "text": " his model the night before."
+      }
+    ],
+    "correctForm": "had not finished",
+    "choices": [
+      "had not finished",
+      "did not finish",
+      "has not finished",
+      "was not finishing"
+    ],
+    "reason": "past_before",
+    "reasons": [
+      {
+        "id": "past_before",
+        "text_de": "Die Handlung war schon vor einem anderen Ereignis in der Vergangenheit abgeschlossen."
+      },
+      {
+        "id": "past_finished",
+        "text_de": "Die Handlung ist zu einem bestimmten Zeitpunkt in der Vergangenheit abgeschlossen."
+      },
+      {
+        "id": "past_ongoing",
+        "text_de": "Eine Handlung war zu einem vergangenen Zeitpunkt gerade im Verlauf."
+      }
+    ],
+    "explanation_de": "Der Kontext entscheidet, nicht ein einzelnes Signalwort. Die Handlung war schon vor einem anderen Ereignis in der Vergangenheit abgeschlossen. Deshalb passt „had not finished“.",
+    "hint_de": "Welche von zwei vergangenen Handlungen geschah zuerst?"
+  },
+  {
+    "id": "past-perfect-difficult-01",
+    "tense": "past-perfect",
+    "difficulty": "difficult",
+    "mode": "story",
+    "segments": [
+      {
+        "text": "The hotel looked familiar. Our family "
+      },
+      {
+        "blank": "stay"
+      },
+      {
+        "text": " there "
+      },
+      {
+        "text": "once before",
+        "clue": "context",
+        "role": "decisive"
+      },
+      {
+        "text": ", long before I moved to Berlin."
+      }
+    ],
+    "correctForm": "had stayed",
+    "choices": [
+      "had stayed",
+      "stayed",
+      "has stayed",
+      "was staying"
+    ],
+    "reason": "past_before",
+    "reasons": [
+      {
+        "id": "past_before",
+        "text_de": "Die Handlung war schon vor einem anderen Ereignis in der Vergangenheit abgeschlossen."
+      },
+      {
+        "id": "past_finished",
+        "text_de": "Die Handlung ist zu einem bestimmten Zeitpunkt in der Vergangenheit abgeschlossen."
+      },
+      {
+        "id": "past_ongoing",
+        "text_de": "Eine Handlung war zu einem vergangenen Zeitpunkt gerade im Verlauf."
+      }
+    ],
+    "explanation_de": "Der entscheidende Hinweis ist „once before“. Die Handlung war schon vor einem anderen Ereignis in der Vergangenheit abgeschlossen. Deshalb passt „had stayed“.",
+    "hint_de": "Welche von zwei vergangenen Handlungen geschah zuerst?"
+  },
+  {
+    "id": "past-perfect-difficult-02",
+    "tense": "past-perfect",
+    "difficulty": "difficult",
+    "mode": "story",
+    "context_de": "Der Schaden war vor der Absage bereits entstanden.",
+    "segments": [
+      {
+        "text": "The match was cancelled because heavy rain "
+      },
+      {
+        "blank": "damage"
+      },
+      {
+        "text": " the pitch overnight."
+      }
+    ],
+    "correctForm": "had damaged",
+    "choices": [
+      "had damaged",
+      "damaged",
+      "has damaged",
+      "was damaging"
+    ],
+    "reason": "past_before",
+    "reasons": [
+      {
+        "id": "past_before",
+        "text_de": "Die Handlung war schon vor einem anderen Ereignis in der Vergangenheit abgeschlossen."
+      },
+      {
+        "id": "past_finished",
+        "text_de": "Die Handlung ist zu einem bestimmten Zeitpunkt in der Vergangenheit abgeschlossen."
+      },
+      {
+        "id": "past_ongoing",
+        "text_de": "Eine Handlung war zu einem vergangenen Zeitpunkt gerade im Verlauf."
+      }
+    ],
+    "explanation_de": "Der Kontext entscheidet, nicht ein einzelnes Signalwort. Die Handlung war schon vor einem anderen Ereignis in der Vergangenheit abgeschlossen. Deshalb passt „had damaged“.",
+    "hint_de": "Welche von zwei vergangenen Handlungen geschah zuerst?"
+  },
+  {
+    "id": "past-perfect-progressive-easy-01",
+    "tense": "past-perfect-progressive",
+    "difficulty": "easy",
+    "mode": "sentence",
+    "segments": [
+      {
+        "text": "She was tired because she "
+      },
+      {
+        "blank": "run"
+      },
+      {
+        "text": " "
+      },
+      {
+        "text": "for an hour",
+        "clue": "time",
+        "role": "decisive"
+      },
+      {
+        "text": " before lunch."
+      }
+    ],
+    "correctForm": "had been running",
+    "choices": [
+      "had been running",
+      "was running",
+      "had run",
+      "has been running"
+    ],
+    "reason": "duration_before_past",
+    "reasons": [
+      {
+        "id": "duration_before_past",
+        "text_de": "Eine Handlung lief bereits eine Weile, bevor ein vergangenes Ereignis eintrat."
+      },
+      {
+        "id": "past_ongoing",
+        "text_de": "Eine Handlung war zu einem vergangenen Zeitpunkt gerade im Verlauf."
+      },
+      {
+        "id": "past_before",
+        "text_de": "Die Handlung war schon vor einem anderen Ereignis in der Vergangenheit abgeschlossen."
+      }
+    ],
+    "explanation_de": "Der entscheidende Hinweis ist „for an hour“. Eine Handlung lief bereits eine Weile, bevor ein vergangenes Ereignis eintrat. Deshalb passt „had been running“.",
+    "hint_de": "Wie lange lief die Handlung, bevor in der Vergangenheit etwas passierte?"
+  },
+  {
+    "id": "past-perfect-progressive-easy-02",
+    "tense": "past-perfect-progressive",
+    "difficulty": "easy",
+    "mode": "sentence",
+    "segments": [
+      {
+        "text": "Before the bus finally came",
+        "clue": "context",
+        "role": "decisive"
+      },
+      {
+        "text": ", we "
+      },
+      {
+        "blank": "wait"
+      },
+      {
+        "text": " for forty minutes."
+      }
+    ],
+    "correctForm": "had been waiting",
+    "choices": [
+      "had been waiting",
+      "waited",
+      "were waiting",
+      "have waited"
+    ],
+    "reason": "duration_before_past",
+    "reasons": [
+      {
+        "id": "duration_before_past",
+        "text_de": "Eine Handlung lief bereits eine Weile, bevor ein vergangenes Ereignis eintrat."
+      },
+      {
+        "id": "past_ongoing",
+        "text_de": "Eine Handlung war zu einem vergangenen Zeitpunkt gerade im Verlauf."
+      },
+      {
+        "id": "past_before",
+        "text_de": "Die Handlung war schon vor einem anderen Ereignis in der Vergangenheit abgeschlossen."
+      }
+    ],
+    "explanation_de": "Der entscheidende Hinweis ist „Before the bus finally came“. Eine Handlung lief bereits eine Weile, bevor ein vergangenes Ereignis eintrat. Deshalb passt „had been waiting“.",
+    "hint_de": "Wie lange lief die Handlung, bevor in der Vergangenheit etwas passierte?"
+  },
+  {
+    "id": "past-perfect-progressive-medium-01",
+    "tense": "past-perfect-progressive",
+    "difficulty": "medium",
+    "mode": "sentence",
+    "segments": [
+      {
+        "text": "Noah "
+      },
+      {
+        "blank": "practise"
+      },
+      {
+        "text": " the piano "
+      },
+      {
+        "text": "for months",
+        "clue": "time",
+        "role": "decisive"
+      },
+      {
+        "text": " before his first concert began."
+      }
+    ],
+    "correctForm": "had been practising",
+    "choices": [
+      "had been practising",
+      "was practising",
+      "had practised",
+      "has been practising"
+    ],
+    "reason": "duration_before_past",
+    "reasons": [
+      {
+        "id": "duration_before_past",
+        "text_de": "Eine Handlung lief bereits eine Weile, bevor ein vergangenes Ereignis eintrat."
+      },
+      {
+        "id": "past_ongoing",
+        "text_de": "Eine Handlung war zu einem vergangenen Zeitpunkt gerade im Verlauf."
+      },
+      {
+        "id": "past_before",
+        "text_de": "Die Handlung war schon vor einem anderen Ereignis in der Vergangenheit abgeschlossen."
+      }
+    ],
+    "explanation_de": "Der entscheidende Hinweis ist „for months“. Eine Handlung lief bereits eine Weile, bevor ein vergangenes Ereignis eintrat. Deshalb passt „had been practising“.",
+    "hint_de": "Wie lange lief die Handlung, bevor in der Vergangenheit etwas passierte?"
+  },
+  {
+    "id": "past-perfect-progressive-medium-02",
+    "tense": "past-perfect-progressive",
+    "difficulty": "medium",
+    "mode": "sentence",
+    "context_de": "Das Radfahren dauerte schon länger an und endete vor dem Öffnen der Tür.",
+    "segments": [
+      {
+        "text": "When Mum opened the door, I was out of breath. I "
+      },
+      {
+        "blank": "cycle"
+      },
+      {
+        "text": " for nearly an hour."
+      }
+    ],
+    "correctForm": "had been cycling",
+    "choices": [
+      "had been cycling",
+      "cycled",
+      "was cycling",
+      "have been cycling"
+    ],
+    "reason": "duration_before_past",
+    "reasons": [
+      {
+        "id": "duration_before_past",
+        "text_de": "Eine Handlung lief bereits eine Weile, bevor ein vergangenes Ereignis eintrat."
+      },
+      {
+        "id": "past_ongoing",
+        "text_de": "Eine Handlung war zu einem vergangenen Zeitpunkt gerade im Verlauf."
+      },
+      {
+        "id": "past_before",
+        "text_de": "Die Handlung war schon vor einem anderen Ereignis in der Vergangenheit abgeschlossen."
+      }
+    ],
+    "explanation_de": "Der Kontext entscheidet, nicht ein einzelnes Signalwort. Eine Handlung lief bereits eine Weile, bevor ein vergangenes Ereignis eintrat. Deshalb passt „had been cycling“.",
+    "hint_de": "Wie lange lief die Handlung, bevor in der Vergangenheit etwas passierte?"
+  },
+  {
+    "id": "past-perfect-progressive-hard-01",
+    "tense": "past-perfect-progressive",
+    "difficulty": "hard",
+    "mode": "story",
+    "segments": [
+      {
+        "text": "The players were exhausted after the match. They "
+      },
+      {
+        "blank": "train"
+      },
+      {
+        "text": " "
+      },
+      {
+        "text": "for weeks",
+        "clue": "time",
+        "role": "decisive"
+      },
+      {
+        "text": " before the tournament started."
+      }
+    ],
+    "correctForm": "had been training",
+    "choices": [
+      "had been training",
+      "trained",
+      "had trained",
+      "have been training"
+    ],
+    "reason": "duration_before_past",
+    "reasons": [
+      {
+        "id": "duration_before_past",
+        "text_de": "Eine Handlung lief bereits eine Weile, bevor ein vergangenes Ereignis eintrat."
+      },
+      {
+        "id": "past_ongoing",
+        "text_de": "Eine Handlung war zu einem vergangenen Zeitpunkt gerade im Verlauf."
+      },
+      {
+        "id": "past_before",
+        "text_de": "Die Handlung war schon vor einem anderen Ereignis in der Vergangenheit abgeschlossen."
+      }
+    ],
+    "explanation_de": "Der entscheidende Hinweis ist „for weeks“. Eine Handlung lief bereits eine Weile, bevor ein vergangenes Ereignis eintrat. Deshalb passt „had been training“.",
+    "hint_de": "Wie lange lief die Handlung, bevor in der Vergangenheit etwas passierte?"
+  },
+  {
+    "id": "past-perfect-progressive-hard-02",
+    "tense": "past-perfect-progressive",
+    "difficulty": "hard",
+    "mode": "story",
+    "segments": [
+      {
+        "text": "By the time we found the correct path, we "
+      },
+      {
+        "blank": "walk"
+      },
+      {
+        "text": " "
+      },
+      {
+        "text": "for more than three hours",
+        "clue": "time",
+        "role": "decisive"
+      },
+      {
+        "text": " in the rain."
+      }
+    ],
+    "correctForm": "had been walking",
+    "choices": [
+      "had been walking",
+      "were walking",
+      "had walked",
+      "have been walking"
+    ],
+    "reason": "duration_before_past",
+    "reasons": [
+      {
+        "id": "duration_before_past",
+        "text_de": "Eine Handlung lief bereits eine Weile, bevor ein vergangenes Ereignis eintrat."
+      },
+      {
+        "id": "past_ongoing",
+        "text_de": "Eine Handlung war zu einem vergangenen Zeitpunkt gerade im Verlauf."
+      },
+      {
+        "id": "past_before",
+        "text_de": "Die Handlung war schon vor einem anderen Ereignis in der Vergangenheit abgeschlossen."
+      }
+    ],
+    "explanation_de": "Der entscheidende Hinweis ist „for more than three hours“. Eine Handlung lief bereits eine Weile, bevor ein vergangenes Ereignis eintrat. Deshalb passt „had been walking“.",
+    "hint_de": "Wie lange lief die Handlung, bevor in der Vergangenheit etwas passierte?"
+  },
+  {
+    "id": "past-perfect-progressive-difficult-01",
+    "tense": "past-perfect-progressive",
+    "difficulty": "difficult",
+    "mode": "story",
+    "segments": [
+      {
+        "text": "The ground was soaked when the campers woke up. It "
+      },
+      {
+        "blank": "rain"
+      },
+      {
+        "text": " "
+      },
+      {
+        "text": "throughout the night",
+        "clue": "time",
+        "role": "decisive"
+      },
+      {
+        "text": " before they opened their tents."
+      }
+    ],
+    "correctForm": "had been raining",
+    "choices": [
+      "had been raining",
+      "was raining",
+      "had rained",
+      "has been raining"
+    ],
+    "reason": "duration_before_past",
+    "reasons": [
+      {
+        "id": "duration_before_past",
+        "text_de": "Eine Handlung lief bereits eine Weile, bevor ein vergangenes Ereignis eintrat."
+      },
+      {
+        "id": "past_ongoing",
+        "text_de": "Eine Handlung war zu einem vergangenen Zeitpunkt gerade im Verlauf."
+      },
+      {
+        "id": "past_before",
+        "text_de": "Die Handlung war schon vor einem anderen Ereignis in der Vergangenheit abgeschlossen."
+      }
+    ],
+    "explanation_de": "Der entscheidende Hinweis ist „throughout the night“. Eine Handlung lief bereits eine Weile, bevor ein vergangenes Ereignis eintrat. Deshalb passt „had been raining“.",
+    "hint_de": "Wie lange lief die Handlung, bevor in der Vergangenheit etwas passierte?"
+  },
+  {
+    "id": "past-perfect-progressive-difficult-02",
+    "tense": "past-perfect-progressive",
+    "difficulty": "difficult",
+    "mode": "story",
+    "segments": [
+      {
+        "text": "When the coach finally called a break, the athletes "
+      },
+      {
+        "blank": "exercise"
+      },
+      {
+        "text": " "
+      },
+      {
+        "text": "since early morning",
+        "clue": "time",
+        "role": "decisive"
+      },
+      {
+        "text": "."
+      }
+    ],
+    "correctForm": "had been exercising",
+    "choices": [
+      "had been exercising",
+      "were exercising",
+      "had exercised",
+      "have been exercising"
+    ],
+    "reason": "duration_before_past",
+    "reasons": [
+      {
+        "id": "duration_before_past",
+        "text_de": "Eine Handlung lief bereits eine Weile, bevor ein vergangenes Ereignis eintrat."
+      },
+      {
+        "id": "past_ongoing",
+        "text_de": "Eine Handlung war zu einem vergangenen Zeitpunkt gerade im Verlauf."
+      },
+      {
+        "id": "past_before",
+        "text_de": "Die Handlung war schon vor einem anderen Ereignis in der Vergangenheit abgeschlossen."
+      }
+    ],
+    "explanation_de": "Der entscheidende Hinweis ist „since early morning“. Eine Handlung lief bereits eine Weile, bevor ein vergangenes Ereignis eintrat. Deshalb passt „had been exercising“.",
+    "hint_de": "Wie lange lief die Handlung, bevor in der Vergangenheit etwas passierte?"
+  },
+  {
+    "id": "future-progressive-easy-01",
+    "tense": "future-progressive",
+    "difficulty": "easy",
+    "mode": "sentence",
+    "segments": [
+      {
+        "text": "At eight tomorrow evening",
+        "clue": "time",
+        "role": "decisive"
+      },
+      {
+        "text": ", I "
+      },
+      {
+        "blank": "watch"
+      },
+      {
+        "text": " the football final."
+      }
+    ],
+    "correctForm": "will be watching",
+    "choices": [
+      "will be watching",
+      "will watch",
+      "am watching",
+      "have watched"
+    ],
+    "reason": "future_ongoing",
+    "reasons": [
+      {
+        "id": "future_ongoing",
+        "text_de": "Die Handlung wird zu einem bestimmten zukünftigen Zeitpunkt gerade laufen."
+      },
+      {
+        "id": "will_guess",
+        "text_de": "Es ist eine persönliche Vermutung über die Zukunft, ohne sichtbaren Beleg."
+      },
+      {
+        "id": "future_before",
+        "text_de": "Die Handlung wird bis zu einem zukünftigen Zeitpunkt abgeschlossen sein."
+      }
+    ],
+    "explanation_de": "Der entscheidende Hinweis ist „At eight tomorrow evening“. Die Handlung wird zu einem bestimmten zukünftigen Zeitpunkt gerade laufen. Deshalb passt „will be watching“.",
+    "hint_de": "Was wird zu diesem zukünftigen Zeitpunkt gerade im Gange sein?"
+  },
+  {
+    "id": "future-progressive-easy-02",
+    "tense": "future-progressive",
+    "difficulty": "easy",
+    "mode": "sentence",
+    "segments": [
+      {
+        "text": "This time next week",
+        "clue": "time",
+        "role": "decisive"
+      },
+      {
+        "text": ", we "
+      },
+      {
+        "blank": "sit"
+      },
+      {
+        "text": " on a beach in Italy."
+      }
+    ],
+    "correctForm": "will be sitting",
+    "choices": [
+      "will be sitting",
+      "will sit",
+      "sit",
+      "have sat"
+    ],
+    "reason": "future_ongoing",
+    "reasons": [
+      {
+        "id": "future_ongoing",
+        "text_de": "Die Handlung wird zu einem bestimmten zukünftigen Zeitpunkt gerade laufen."
+      },
+      {
+        "id": "will_guess",
+        "text_de": "Es ist eine persönliche Vermutung über die Zukunft, ohne sichtbaren Beleg."
+      },
+      {
+        "id": "future_before",
+        "text_de": "Die Handlung wird bis zu einem zukünftigen Zeitpunkt abgeschlossen sein."
+      }
+    ],
+    "explanation_de": "Der entscheidende Hinweis ist „This time next week“. Die Handlung wird zu einem bestimmten zukünftigen Zeitpunkt gerade laufen. Deshalb passt „will be sitting“.",
+    "hint_de": "Was wird zu diesem zukünftigen Zeitpunkt gerade im Gange sein?"
+  },
+  {
+    "id": "future-progressive-medium-01",
+    "tense": "future-progressive",
+    "difficulty": "medium",
+    "mode": "sentence",
+    "segments": [
+      {
+        "text": "Please do not call "
+      },
+      {
+        "text": "at 10 tomorrow morning",
+        "clue": "time",
+        "role": "decisive"
+      },
+      {
+        "text": "; I "
+      },
+      {
+        "blank": "take"
+      },
+      {
+        "text": " an important test."
+      }
+    ],
+    "correctForm": "will be taking",
+    "choices": [
+      "will be taking",
+      "will take",
+      "am taking",
+      "have taken"
+    ],
+    "reason": "future_ongoing",
+    "reasons": [
+      {
+        "id": "future_ongoing",
+        "text_de": "Die Handlung wird zu einem bestimmten zukünftigen Zeitpunkt gerade laufen."
+      },
+      {
+        "id": "will_guess",
+        "text_de": "Es ist eine persönliche Vermutung über die Zukunft, ohne sichtbaren Beleg."
+      },
+      {
+        "id": "future_before",
+        "text_de": "Die Handlung wird bis zu einem zukünftigen Zeitpunkt abgeschlossen sein."
+      }
+    ],
+    "explanation_de": "Der entscheidende Hinweis ist „at 10 tomorrow morning“. Die Handlung wird zu einem bestimmten zukünftigen Zeitpunkt gerade laufen. Deshalb passt „will be taking“.",
+    "hint_de": "Was wird zu diesem zukünftigen Zeitpunkt gerade im Gange sein?"
+  },
+  {
+    "id": "future-progressive-medium-02",
+    "tense": "future-progressive",
+    "difficulty": "medium",
+    "mode": "sentence",
+    "segments": [
+      {
+        "text": "This time tomorrow",
+        "clue": "time",
+        "role": "decisive"
+      },
+      {
+        "text": ", the band "
+      },
+      {
+        "blank": "perform"
+      },
+      {
+        "text": " on stage."
+      }
+    ],
+    "correctForm": "will be performing",
+    "choices": [
+      "will be performing",
+      "will perform",
+      "performs",
+      "has performed"
+    ],
+    "reason": "future_ongoing",
+    "reasons": [
+      {
+        "id": "future_ongoing",
+        "text_de": "Die Handlung wird zu einem bestimmten zukünftigen Zeitpunkt gerade laufen."
+      },
+      {
+        "id": "will_guess",
+        "text_de": "Es ist eine persönliche Vermutung über die Zukunft, ohne sichtbaren Beleg."
+      },
+      {
+        "id": "future_before",
+        "text_de": "Die Handlung wird bis zu einem zukünftigen Zeitpunkt abgeschlossen sein."
+      }
+    ],
+    "explanation_de": "Der entscheidende Hinweis ist „This time tomorrow“. Die Handlung wird zu einem bestimmten zukünftigen Zeitpunkt gerade laufen. Deshalb passt „will be performing“.",
+    "hint_de": "Was wird zu diesem zukünftigen Zeitpunkt gerade im Gange sein?"
+  },
+  {
+    "id": "future-progressive-hard-01",
+    "tense": "future-progressive",
+    "difficulty": "hard",
+    "mode": "story",
+    "segments": [
+      {
+        "text": "Our flight leaves at six. "
+      },
+      {
+        "text": "At seven tomorrow morning",
+        "clue": "time",
+        "role": "decisive"
+      },
+      {
+        "text": ", we "
+      },
+      {
+        "blank": "fly"
+      },
+      {
+        "text": " above the Alps while the sun rises."
+      }
+    ],
+    "correctForm": "will be flying",
+    "choices": [
+      "will be flying",
+      "will fly",
+      "are flying",
+      "have flown"
+    ],
+    "reason": "future_ongoing",
+    "reasons": [
+      {
+        "id": "future_ongoing",
+        "text_de": "Die Handlung wird zu einem bestimmten zukünftigen Zeitpunkt gerade laufen."
+      },
+      {
+        "id": "will_guess",
+        "text_de": "Es ist eine persönliche Vermutung über die Zukunft, ohne sichtbaren Beleg."
+      },
+      {
+        "id": "future_before",
+        "text_de": "Die Handlung wird bis zu einem zukünftigen Zeitpunkt abgeschlossen sein."
+      }
+    ],
+    "explanation_de": "Der entscheidende Hinweis ist „At seven tomorrow morning“. Die Handlung wird zu einem bestimmten zukünftigen Zeitpunkt gerade laufen. Deshalb passt „will be flying“.",
+    "hint_de": "Was wird zu diesem zukünftigen Zeitpunkt gerade im Gange sein?"
+  },
+  {
+    "id": "future-progressive-hard-02",
+    "tense": "future-progressive",
+    "difficulty": "hard",
+    "mode": "story",
+    "context_de": "Der künftige Zeitpunkt liegt mitten in einer längeren Fahrt.",
+    "segments": [
+      {
+        "text": "Dad has planned the road trip carefully. Do not ring him at noon; he "
+      },
+      {
+        "blank": "drive"
+      },
+      {
+        "text": " through the mountains then."
+      }
+    ],
+    "correctForm": "will be driving",
+    "choices": [
+      "will be driving",
+      "will drive",
+      "drives",
+      "has driven"
+    ],
+    "reason": "future_ongoing",
+    "reasons": [
+      {
+        "id": "future_ongoing",
+        "text_de": "Die Handlung wird zu einem bestimmten zukünftigen Zeitpunkt gerade laufen."
+      },
+      {
+        "id": "will_guess",
+        "text_de": "Es ist eine persönliche Vermutung über die Zukunft, ohne sichtbaren Beleg."
+      },
+      {
+        "id": "future_before",
+        "text_de": "Die Handlung wird bis zu einem zukünftigen Zeitpunkt abgeschlossen sein."
+      }
+    ],
+    "explanation_de": "Der Kontext entscheidet, nicht ein einzelnes Signalwort. Die Handlung wird zu einem bestimmten zukünftigen Zeitpunkt gerade laufen. Deshalb passt „will be driving“.",
+    "hint_de": "Was wird zu diesem zukünftigen Zeitpunkt gerade im Gange sein?"
+  },
+  {
+    "id": "future-progressive-difficult-01",
+    "tense": "future-progressive",
+    "difficulty": "difficult",
+    "mode": "story",
+    "segments": [
+      {
+        "text": "The museum is closing early for repairs. "
+      },
+      {
+        "text": "At this exact time next Friday",
+        "clue": "time",
+        "role": "decisive"
+      },
+      {
+        "text": ", the builders "
+      },
+      {
+        "blank": "replace"
+      },
+      {
+        "text": " the old windows."
+      }
+    ],
+    "correctForm": "will be replacing",
+    "choices": [
+      "will be replacing",
+      "will replace",
+      "replace",
+      "have replaced"
+    ],
+    "reason": "future_ongoing",
+    "reasons": [
+      {
+        "id": "future_ongoing",
+        "text_de": "Die Handlung wird zu einem bestimmten zukünftigen Zeitpunkt gerade laufen."
+      },
+      {
+        "id": "will_guess",
+        "text_de": "Es ist eine persönliche Vermutung über die Zukunft, ohne sichtbaren Beleg."
+      },
+      {
+        "id": "future_before",
+        "text_de": "Die Handlung wird bis zu einem zukünftigen Zeitpunkt abgeschlossen sein."
+      }
+    ],
+    "explanation_de": "Der entscheidende Hinweis ist „At this exact time next Friday“. Die Handlung wird zu einem bestimmten zukünftigen Zeitpunkt gerade laufen. Deshalb passt „will be replacing“.",
+    "hint_de": "Was wird zu diesem zukünftigen Zeitpunkt gerade im Gange sein?"
+  },
+  {
+    "id": "future-progressive-difficult-02",
+    "tense": "future-progressive",
+    "difficulty": "difficult",
+    "mode": "story",
+    "context_de": "Die Tests werden zum Zeitpunkt deines Besuchs gerade laufen.",
+    "segments": [
+      {
+        "text": "Next summer, the project will still be running. When you visit in July, we "
+      },
+      {
+        "blank": "test"
+      },
+      {
+        "text": " the new robot in our workshop."
+      }
+    ],
+    "correctForm": "will be testing",
+    "choices": [
+      "will be testing",
+      "will test",
+      "test",
+      "have tested"
+    ],
+    "reason": "future_ongoing",
+    "reasons": [
+      {
+        "id": "future_ongoing",
+        "text_de": "Die Handlung wird zu einem bestimmten zukünftigen Zeitpunkt gerade laufen."
+      },
+      {
+        "id": "will_guess",
+        "text_de": "Es ist eine persönliche Vermutung über die Zukunft, ohne sichtbaren Beleg."
+      },
+      {
+        "id": "future_before",
+        "text_de": "Die Handlung wird bis zu einem zukünftigen Zeitpunkt abgeschlossen sein."
+      }
+    ],
+    "explanation_de": "Der Kontext entscheidet, nicht ein einzelnes Signalwort. Die Handlung wird zu einem bestimmten zukünftigen Zeitpunkt gerade laufen. Deshalb passt „will be testing“.",
+    "hint_de": "Was wird zu diesem zukünftigen Zeitpunkt gerade im Gange sein?"
+  },
+  {
+    "id": "future-perfect-easy-01",
+    "tense": "future-perfect",
+    "difficulty": "easy",
+    "mode": "sentence",
+    "segments": [
+      {
+        "text": "By Friday",
+        "clue": "time",
+        "role": "decisive"
+      },
+      {
+        "text": ", I "
+      },
+      {
+        "blank": "finish"
+      },
+      {
+        "text": " my book report."
+      }
+    ],
+    "correctForm": "will have finished",
+    "choices": [
+      "will have finished",
+      "will finish",
+      "have finished",
+      "will be finishing"
+    ],
+    "reason": "future_before",
+    "reasons": [
+      {
+        "id": "future_before",
+        "text_de": "Die Handlung wird bis zu einem zukünftigen Zeitpunkt abgeschlossen sein."
+      },
+      {
+        "id": "future_ongoing",
+        "text_de": "Die Handlung wird zu einem bestimmten zukünftigen Zeitpunkt gerade laufen."
+      },
+      {
+        "id": "past_before",
+        "text_de": "Die Handlung war schon vor einem anderen Ereignis in der Vergangenheit abgeschlossen."
+      }
+    ],
+    "explanation_de": "Der entscheidende Hinweis ist „By Friday“. Die Handlung wird bis zu einem zukünftigen Zeitpunkt abgeschlossen sein. Deshalb passt „will have finished“.",
+    "hint_de": "Was wird bis zu der genannten Zeit bereits fertig sein?"
+  },
+  {
+    "id": "future-perfect-easy-02",
+    "tense": "future-perfect",
+    "difficulty": "easy",
+    "mode": "sentence",
+    "segments": [
+      {
+        "text": "She "
+      },
+      {
+        "blank": "complete"
+      },
+      {
+        "text": " the puzzle "
+      },
+      {
+        "text": "before dinner tomorrow",
+        "clue": "time",
+        "role": "decisive"
+      },
+      {
+        "text": "."
+      }
+    ],
+    "correctForm": "will have completed",
+    "choices": [
+      "will have completed",
+      "will complete",
+      "has completed",
+      "will be completing"
+    ],
+    "reason": "future_before",
+    "reasons": [
+      {
+        "id": "future_before",
+        "text_de": "Die Handlung wird bis zu einem zukünftigen Zeitpunkt abgeschlossen sein."
+      },
+      {
+        "id": "future_ongoing",
+        "text_de": "Die Handlung wird zu einem bestimmten zukünftigen Zeitpunkt gerade laufen."
+      },
+      {
+        "id": "past_before",
+        "text_de": "Die Handlung war schon vor einem anderen Ereignis in der Vergangenheit abgeschlossen."
+      }
+    ],
+    "explanation_de": "Der entscheidende Hinweis ist „before dinner tomorrow“. Die Handlung wird bis zu einem zukünftigen Zeitpunkt abgeschlossen sein. Deshalb passt „will have completed“.",
+    "hint_de": "Was wird bis zu der genannten Zeit bereits fertig sein?"
+  },
+  {
+    "id": "future-perfect-medium-01",
+    "tense": "future-perfect",
+    "difficulty": "medium",
+    "mode": "sentence",
+    "segments": [
+      {
+        "text": "By the end of the month",
+        "clue": "time",
+        "role": "decisive"
+      },
+      {
+        "text": ", our class "
+      },
+      {
+        "blank": "collect"
+      },
+      {
+        "text": " 500 bottle caps."
+      }
+    ],
+    "correctForm": "will have collected",
+    "choices": [
+      "will have collected",
+      "will collect",
+      "has collected",
+      "will be collecting"
+    ],
+    "reason": "future_before",
+    "reasons": [
+      {
+        "id": "future_before",
+        "text_de": "Die Handlung wird bis zu einem zukünftigen Zeitpunkt abgeschlossen sein."
+      },
+      {
+        "id": "future_ongoing",
+        "text_de": "Die Handlung wird zu einem bestimmten zukünftigen Zeitpunkt gerade laufen."
+      },
+      {
+        "id": "past_before",
+        "text_de": "Die Handlung war schon vor einem anderen Ereignis in der Vergangenheit abgeschlossen."
+      }
+    ],
+    "explanation_de": "Der entscheidende Hinweis ist „By the end of the month“. Die Handlung wird bis zu einem zukünftigen Zeitpunkt abgeschlossen sein. Deshalb passt „will have collected“.",
+    "hint_de": "Was wird bis zu der genannten Zeit bereits fertig sein?"
+  },
+  {
+    "id": "future-perfect-medium-02",
+    "tense": "future-perfect",
+    "difficulty": "medium",
+    "mode": "sentence",
+    "context_de": "Du versprichst, dass die Arbeit bei der Rückkehr bereits fertig sein wird.",
+    "segments": [
+      {
+        "text": "Before you return",
+        "clue": "context",
+        "role": "decisive"
+      },
+      {
+        "text": ", I "
+      },
+      {
+        "blank": "clean"
+      },
+      {
+        "text": " the kitchen."
+      }
+    ],
+    "correctForm": "will have cleaned",
+    "choices": [
+      "will have cleaned",
+      "will clean",
+      "have cleaned",
+      "will be cleaning"
+    ],
+    "reason": "future_before",
+    "reasons": [
+      {
+        "id": "future_before",
+        "text_de": "Die Handlung wird bis zu einem zukünftigen Zeitpunkt abgeschlossen sein."
+      },
+      {
+        "id": "future_ongoing",
+        "text_de": "Die Handlung wird zu einem bestimmten zukünftigen Zeitpunkt gerade laufen."
+      },
+      {
+        "id": "past_before",
+        "text_de": "Die Handlung war schon vor einem anderen Ereignis in der Vergangenheit abgeschlossen."
+      }
+    ],
+    "explanation_de": "Der entscheidende Hinweis ist „Before you return“. Die Handlung wird bis zu einem zukünftigen Zeitpunkt abgeschlossen sein. Deshalb passt „will have cleaned“.",
+    "hint_de": "Was wird bis zu der genannten Zeit bereits fertig sein?"
+  },
+  {
+    "id": "future-perfect-hard-01",
+    "tense": "future-perfect",
+    "difficulty": "hard",
+    "mode": "story",
+    "segments": [
+      {
+        "text": "Mila is training for a race. "
+      },
+      {
+        "text": "By the time the competition starts",
+        "clue": "context",
+        "role": "decisive"
+      },
+      {
+        "text": ", she "
+      },
+      {
+        "blank": "run"
+      },
+      {
+        "text": " hundreds of kilometres in preparation."
+      }
+    ],
+    "correctForm": "will have run",
+    "choices": [
+      "will have run",
+      "will run",
+      "has run",
+      "will be running"
+    ],
+    "reason": "future_before",
+    "reasons": [
+      {
+        "id": "future_before",
+        "text_de": "Die Handlung wird bis zu einem zukünftigen Zeitpunkt abgeschlossen sein."
+      },
+      {
+        "id": "future_ongoing",
+        "text_de": "Die Handlung wird zu einem bestimmten zukünftigen Zeitpunkt gerade laufen."
+      },
+      {
+        "id": "past_before",
+        "text_de": "Die Handlung war schon vor einem anderen Ereignis in der Vergangenheit abgeschlossen."
+      }
+    ],
+    "explanation_de": "Der entscheidende Hinweis ist „By the time the competition starts“. Die Handlung wird bis zu einem zukünftigen Zeitpunkt abgeschlossen sein. Deshalb passt „will have run“.",
+    "hint_de": "Was wird bis zu der genannten Zeit bereits fertig sein?"
+  },
+  {
+    "id": "future-perfect-hard-02",
+    "tense": "future-perfect",
+    "difficulty": "hard",
+    "mode": "story",
+    "segments": [
+      {
+        "text": "Our school website is being redesigned. "
+      },
+      {
+        "text": "Before the new term begins",
+        "clue": "context",
+        "role": "decisive"
+      },
+      {
+        "text": ", the team "
+      },
+      {
+        "blank": "publish"
+      },
+      {
+        "text": " the new version."
+      }
+    ],
+    "correctForm": "will have published",
+    "choices": [
+      "will have published",
+      "will publish",
+      "has published",
+      "will be publishing"
+    ],
+    "reason": "future_before",
+    "reasons": [
+      {
+        "id": "future_before",
+        "text_de": "Die Handlung wird bis zu einem zukünftigen Zeitpunkt abgeschlossen sein."
+      },
+      {
+        "id": "future_ongoing",
+        "text_de": "Die Handlung wird zu einem bestimmten zukünftigen Zeitpunkt gerade laufen."
+      },
+      {
+        "id": "past_before",
+        "text_de": "Die Handlung war schon vor einem anderen Ereignis in der Vergangenheit abgeschlossen."
+      }
+    ],
+    "explanation_de": "Der entscheidende Hinweis ist „Before the new term begins“. Die Handlung wird bis zu einem zukünftigen Zeitpunkt abgeschlossen sein. Deshalb passt „will have published“.",
+    "hint_de": "Was wird bis zu der genannten Zeit bereits fertig sein?"
+  },
+  {
+    "id": "future-perfect-difficult-01",
+    "tense": "future-perfect",
+    "difficulty": "difficult",
+    "mode": "story",
+    "segments": [
+      {
+        "text": "The scientists are observing the moon every evening. "
+      },
+      {
+        "text": "By the end of this year",
+        "clue": "time",
+        "role": "decisive"
+      },
+      {
+        "text": ", they "
+      },
+      {
+        "blank": "record"
+      },
+      {
+        "text": " more than a thousand images."
+      }
+    ],
+    "correctForm": "will have recorded",
+    "choices": [
+      "will have recorded",
+      "will record",
+      "have recorded",
+      "will be recording"
+    ],
+    "reason": "future_before",
+    "reasons": [
+      {
+        "id": "future_before",
+        "text_de": "Die Handlung wird bis zu einem zukünftigen Zeitpunkt abgeschlossen sein."
+      },
+      {
+        "id": "future_ongoing",
+        "text_de": "Die Handlung wird zu einem bestimmten zukünftigen Zeitpunkt gerade laufen."
+      },
+      {
+        "id": "past_before",
+        "text_de": "Die Handlung war schon vor einem anderen Ereignis in der Vergangenheit abgeschlossen."
+      }
+    ],
+    "explanation_de": "Der entscheidende Hinweis ist „By the end of this year“. Die Handlung wird bis zu einem zukünftigen Zeitpunkt abgeschlossen sein. Deshalb passt „will have recorded“.",
+    "hint_de": "Was wird bis zu der genannten Zeit bereits fertig sein?"
+  },
+  {
+    "id": "future-perfect-difficult-02",
+    "tense": "future-perfect",
+    "difficulty": "difficult",
+    "mode": "story",
+    "context_de": "Die Abfahrt wird zum Zeitpunkt unseres Ankommens in der Zukunft schon vorbei sein.",
+    "segments": [
+      {
+        "text": "The train leaves at 18:00. If we arrive at 18:30, it "
+      },
+      {
+        "blank": "already depart"
+      },
+      {
+        "text": "."
+      }
+    ],
+    "correctForm": "will already have departed",
+    "choices": [
+      "will already have departed",
+      "will already depart",
+      "has already departed",
+      "will already be departing"
+    ],
+    "reason": "future_before",
+    "reasons": [
+      {
+        "id": "future_before",
+        "text_de": "Die Handlung wird bis zu einem zukünftigen Zeitpunkt abgeschlossen sein."
+      },
+      {
+        "id": "future_ongoing",
+        "text_de": "Die Handlung wird zu einem bestimmten zukünftigen Zeitpunkt gerade laufen."
+      },
+      {
+        "id": "past_before",
+        "text_de": "Die Handlung war schon vor einem anderen Ereignis in der Vergangenheit abgeschlossen."
+      }
+    ],
+    "explanation_de": "Der Kontext entscheidet, nicht ein einzelnes Signalwort. Die Handlung wird bis zu einem zukünftigen Zeitpunkt abgeschlossen sein. Deshalb passt „will already have departed“.",
+    "hint_de": "Was wird bis zu der genannten Zeit bereits fertig sein?"
+  },
+  {
+    "id": "future-perfect-progressive-easy-01",
+    "tense": "future-perfect-progressive",
+    "difficulty": "easy",
+    "mode": "sentence",
+    "segments": [
+      {
+        "text": "By June",
+        "clue": "time",
+        "role": "decisive"
+      },
+      {
+        "text": ", I "
+      },
+      {
+        "blank": "learn"
+      },
+      {
+        "text": " English for five years."
+      }
+    ],
+    "correctForm": "will have been learning",
+    "choices": [
+      "will have been learning",
+      "will learn",
+      "have been learning",
+      "will have learned"
+    ],
+    "reason": "duration_until_future",
+    "reasons": [
+      {
+        "id": "duration_until_future",
+        "text_de": "Bis zu einem zukünftigen Zeitpunkt wird eine Handlung bereits eine bestimmte Zeit andauern."
+      },
+      {
+        "id": "future_before",
+        "text_de": "Die Handlung wird bis zu einem zukünftigen Zeitpunkt abgeschlossen sein."
+      },
+      {
+        "id": "duration_now",
+        "text_de": "Eine Handlung begann in der Vergangenheit und läuft noch; die Dauer ist wichtig."
+      }
+    ],
+    "explanation_de": "Der entscheidende Hinweis ist „By June“. Bis zu einem zukünftigen Zeitpunkt wird eine Handlung bereits eine bestimmte Zeit andauern. Deshalb passt „will have been learning“.",
+    "hint_de": "Seit wie langer Zeit wird die Handlung bis zu dem Zukunftspunkt laufen?"
+  },
+  {
+    "id": "future-perfect-progressive-easy-02",
+    "tense": "future-perfect-progressive",
+    "difficulty": "easy",
+    "mode": "sentence",
+    "segments": [
+      {
+        "text": "By next Friday",
+        "clue": "time",
+        "role": "decisive"
+      },
+      {
+        "text": ", she "
+      },
+      {
+        "blank": "work"
+      },
+      {
+        "text": " on the mural for three weeks."
+      }
+    ],
+    "correctForm": "will have been working",
+    "choices": [
+      "will have been working",
+      "will be working",
+      "has been working",
+      "will have worked"
+    ],
+    "reason": "duration_until_future",
+    "reasons": [
+      {
+        "id": "duration_until_future",
+        "text_de": "Bis zu einem zukünftigen Zeitpunkt wird eine Handlung bereits eine bestimmte Zeit andauern."
+      },
+      {
+        "id": "future_before",
+        "text_de": "Die Handlung wird bis zu einem zukünftigen Zeitpunkt abgeschlossen sein."
+      },
+      {
+        "id": "duration_now",
+        "text_de": "Eine Handlung begann in der Vergangenheit und läuft noch; die Dauer ist wichtig."
+      }
+    ],
+    "explanation_de": "Der entscheidende Hinweis ist „By next Friday“. Bis zu einem zukünftigen Zeitpunkt wird eine Handlung bereits eine bestimmte Zeit andauern. Deshalb passt „will have been working“.",
+    "hint_de": "Seit wie langer Zeit wird die Handlung bis zu dem Zukunftspunkt laufen?"
+  },
+  {
+    "id": "future-perfect-progressive-medium-01",
+    "tense": "future-perfect-progressive",
+    "difficulty": "medium",
+    "mode": "sentence",
+    "segments": [
+      {
+        "text": "By the time school ends",
+        "clue": "context",
+        "role": "decisive"
+      },
+      {
+        "text": ", we "
+      },
+      {
+        "blank": "study"
+      },
+      {
+        "text": " for six hours."
+      }
+    ],
+    "correctForm": "will have been studying",
+    "choices": [
+      "will have been studying",
+      "will be studying",
+      "have been studying",
+      "will have studied"
+    ],
+    "reason": "duration_until_future",
+    "reasons": [
+      {
+        "id": "duration_until_future",
+        "text_de": "Bis zu einem zukünftigen Zeitpunkt wird eine Handlung bereits eine bestimmte Zeit andauern."
+      },
+      {
+        "id": "future_before",
+        "text_de": "Die Handlung wird bis zu einem zukünftigen Zeitpunkt abgeschlossen sein."
+      },
+      {
+        "id": "duration_now",
+        "text_de": "Eine Handlung begann in der Vergangenheit und läuft noch; die Dauer ist wichtig."
+      }
+    ],
+    "explanation_de": "Der entscheidende Hinweis ist „By the time school ends“. Bis zu einem zukünftigen Zeitpunkt wird eine Handlung bereits eine bestimmte Zeit andauern. Deshalb passt „will have been studying“.",
+    "hint_de": "Seit wie langer Zeit wird die Handlung bis zu dem Zukunftspunkt laufen?"
+  },
+  {
+    "id": "future-perfect-progressive-medium-02",
+    "tense": "future-perfect-progressive",
+    "difficulty": "medium",
+    "mode": "sentence",
+    "segments": [
+      {
+        "text": "By December",
+        "clue": "time",
+        "role": "decisive"
+      },
+      {
+        "text": ", they "
+      },
+      {
+        "blank": "live"
+      },
+      {
+        "text": " in this town for ten years."
+      }
+    ],
+    "correctForm": "will have been living",
+    "choices": [
+      "will have been living",
+      "will be living",
+      "have been living",
+      "will have lived"
+    ],
+    "reason": "duration_until_future",
+    "reasons": [
+      {
+        "id": "duration_until_future",
+        "text_de": "Bis zu einem zukünftigen Zeitpunkt wird eine Handlung bereits eine bestimmte Zeit andauern."
+      },
+      {
+        "id": "future_before",
+        "text_de": "Die Handlung wird bis zu einem zukünftigen Zeitpunkt abgeschlossen sein."
+      },
+      {
+        "id": "duration_now",
+        "text_de": "Eine Handlung begann in der Vergangenheit und läuft noch; die Dauer ist wichtig."
+      }
+    ],
+    "explanation_de": "Der entscheidende Hinweis ist „By December“. Bis zu einem zukünftigen Zeitpunkt wird eine Handlung bereits eine bestimmte Zeit andauern. Deshalb passt „will have been living“.",
+    "hint_de": "Seit wie langer Zeit wird die Handlung bis zu dem Zukunftspunkt laufen?"
+  },
+  {
+    "id": "future-perfect-progressive-hard-01",
+    "tense": "future-perfect-progressive",
+    "difficulty": "hard",
+    "mode": "story",
+    "segments": [
+      {
+        "text": "Leo started teaching himself guitar last year. "
+      },
+      {
+        "text": "By the school concert next spring",
+        "clue": "time",
+        "role": "decisive"
+      },
+      {
+        "text": ", he "
+      },
+      {
+        "blank": "practise"
+      },
+      {
+        "text": " for almost two years."
+      }
+    ],
+    "correctForm": "will have been practising",
+    "choices": [
+      "will have been practising",
+      "will be practising",
+      "has been practising",
+      "will have practised"
+    ],
+    "reason": "duration_until_future",
+    "reasons": [
+      {
+        "id": "duration_until_future",
+        "text_de": "Bis zu einem zukünftigen Zeitpunkt wird eine Handlung bereits eine bestimmte Zeit andauern."
+      },
+      {
+        "id": "future_before",
+        "text_de": "Die Handlung wird bis zu einem zukünftigen Zeitpunkt abgeschlossen sein."
+      },
+      {
+        "id": "duration_now",
+        "text_de": "Eine Handlung begann in der Vergangenheit und läuft noch; die Dauer ist wichtig."
+      }
+    ],
+    "explanation_de": "Der entscheidende Hinweis ist „By the school concert next spring“. Bis zu einem zukünftigen Zeitpunkt wird eine Handlung bereits eine bestimmte Zeit andauern. Deshalb passt „will have been practising“.",
+    "hint_de": "Seit wie langer Zeit wird die Handlung bis zu dem Zukunftspunkt laufen?"
+  },
+  {
+    "id": "future-perfect-progressive-hard-02",
+    "tense": "future-perfect-progressive",
+    "difficulty": "hard",
+    "mode": "story",
+    "segments": [
+      {
+        "text": "The engineers began testing in January. "
+      },
+      {
+        "text": "By the time the satellite launches next January",
+        "clue": "context",
+        "role": "decisive"
+      },
+      {
+        "text": ", they "
+      },
+      {
+        "blank": "test"
+      },
+      {
+        "text": " the equipment for twelve months."
+      }
+    ],
+    "correctForm": "will have been testing",
+    "choices": [
+      "will have been testing",
+      "will be testing",
+      "have been testing",
+      "will have tested"
+    ],
+    "reason": "duration_until_future",
+    "reasons": [
+      {
+        "id": "duration_until_future",
+        "text_de": "Bis zu einem zukünftigen Zeitpunkt wird eine Handlung bereits eine bestimmte Zeit andauern."
+      },
+      {
+        "id": "future_before",
+        "text_de": "Die Handlung wird bis zu einem zukünftigen Zeitpunkt abgeschlossen sein."
+      },
+      {
+        "id": "duration_now",
+        "text_de": "Eine Handlung begann in der Vergangenheit und läuft noch; die Dauer ist wichtig."
+      }
+    ],
+    "explanation_de": "Der entscheidende Hinweis ist „By the time the satellite launches next January“. Bis zu einem zukünftigen Zeitpunkt wird eine Handlung bereits eine bestimmte Zeit andauern. Deshalb passt „will have been testing“.",
+    "hint_de": "Seit wie langer Zeit wird die Handlung bis zu dem Zukunftspunkt laufen?"
+  },
+  {
+    "id": "future-perfect-progressive-difficult-01",
+    "tense": "future-perfect-progressive",
+    "difficulty": "difficult",
+    "mode": "story",
+    "segments": [
+      {
+        "text": "Maya began her internship in July. "
+      },
+      {
+        "text": "When she finishes it next July",
+        "clue": "context",
+        "role": "decisive"
+      },
+      {
+        "text": ", she "
+      },
+      {
+        "blank": "work"
+      },
+      {
+        "text": " in the lab for a full year."
+      }
+    ],
+    "correctForm": "will have been working",
+    "choices": [
+      "will have been working",
+      "will be working",
+      "has been working",
+      "will have worked"
+    ],
+    "reason": "duration_until_future",
+    "reasons": [
+      {
+        "id": "duration_until_future",
+        "text_de": "Bis zu einem zukünftigen Zeitpunkt wird eine Handlung bereits eine bestimmte Zeit andauern."
+      },
+      {
+        "id": "future_before",
+        "text_de": "Die Handlung wird bis zu einem zukünftigen Zeitpunkt abgeschlossen sein."
+      },
+      {
+        "id": "duration_now",
+        "text_de": "Eine Handlung begann in der Vergangenheit und läuft noch; die Dauer ist wichtig."
+      }
+    ],
+    "explanation_de": "Der entscheidende Hinweis ist „When she finishes it next July“. Bis zu einem zukünftigen Zeitpunkt wird eine Handlung bereits eine bestimmte Zeit andauern. Deshalb passt „will have been working“.",
+    "hint_de": "Seit wie langer Zeit wird die Handlung bis zu dem Zukunftspunkt laufen?"
+  },
+  {
+    "id": "future-perfect-progressive-difficult-02",
+    "tense": "future-perfect-progressive",
+    "difficulty": "difficult",
+    "mode": "story",
+    "segments": [
+      {
+        "text": "The charity team started its campaign three years ago. "
+      },
+      {
+        "text": "By the end of the next school year",
+        "clue": "time",
+        "role": "decisive"
+      },
+      {
+        "text": ", it "
+      },
+      {
+        "blank": "raise"
+      },
+      {
+        "text": " awareness for four full years."
+      }
+    ],
+    "correctForm": "will have been raising",
+    "choices": [
+      "will have been raising",
+      "will be raising",
+      "has been raising",
+      "will have raised"
+    ],
+    "reason": "duration_until_future",
+    "reasons": [
+      {
+        "id": "duration_until_future",
+        "text_de": "Bis zu einem zukünftigen Zeitpunkt wird eine Handlung bereits eine bestimmte Zeit andauern."
+      },
+      {
+        "id": "future_before",
+        "text_de": "Die Handlung wird bis zu einem zukünftigen Zeitpunkt abgeschlossen sein."
+      },
+      {
+        "id": "duration_now",
+        "text_de": "Eine Handlung begann in der Vergangenheit und läuft noch; die Dauer ist wichtig."
+      }
+    ],
+    "explanation_de": "Der entscheidende Hinweis ist „By the end of the next school year“. Bis zu einem zukünftigen Zeitpunkt wird eine Handlung bereits eine bestimmte Zeit andauern. Deshalb passt „will have been raising“.",
+    "hint_de": "Seit wie langer Zeit wird die Handlung bis zu dem Zukunftspunkt laufen?"
+  }
+]

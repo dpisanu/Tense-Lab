@@ -21,6 +21,7 @@
         <button class="tab is-active" type="button" data-tab="overview" aria-current="page">01 <span>Überblick</span></button>
         <button class="tab" type="button" data-tab="practice">02 <span>Test me</span></button>
         <button class="tab" type="button" data-tab="checkin">03 <span>Lernstand</span></button>
+        <button class="tab" type="button" data-tab="lab">04 <span>Satzlabor</span></button>
       </nav>
       <div class="topbar-side"><span class="status-dot"></span> ENGLISCH <span class="topbar-grade">/ KLASSE 7</span></div>
     </header>
@@ -103,6 +104,31 @@
           <div class="checkin-table" id="checkinTable"><p class="loading">Lade Lern-Matrix…</p></div>
         </div>
         <div class="checkin-insights"><div class="checkin-insights-title"><div><p class="section-kicker">DEIN NÄCHSTER SCHRITT</p><h2>Woran kannst du arbeiten<span class="period">?</span></h2></div><span class="insight-mark" aria-hidden="true">↗</span></div><div id="checkinFocus" class="checkin-focus">Setze ein paar Markierungen, um deinen Lernfokus zu sehen.</div></div>
+      </section>
+      <section class="page" id="page-lab" aria-labelledby="lab-title" hidden>
+        <div class="lab-hero">
+          <div class="eyebrow"><span class="eyebrow-index">04 / INVESTIGATE</span><span class="eyebrow-line"></span> SENTENCE LAB</div>
+          <div class="lab-hero-main"><div><h1 id="lab-title">Find the <span class="heading-outline">clue.</span></h1>
+          <p class="hero-intro">Ein Satz, drei Entscheidungen: <strong>Zeitform und Verb</strong>, <strong>Hinweise im Text</strong>, <strong>Begründung</strong>. Nicht raten – nachvollziehen.</p></div><div class="lab-hero-sign" aria-hidden="true"><span>CASE FILE</span><strong>?</strong><small>READ / MARK / SOLVE</small></div></div>
+        </div>
+        <div class="lab-setup" id="labSetup">
+          <div class="lab-panel-head"><div><p class="section-kicker">MISSION SETUP</p><h2>Dein nächster Fall<span class="period">.</span></h2></div><span class="settings-tag">ONE ROUND / NO PRESSURE</span></div>
+          <div class="lab-setting-row"><strong>01 / Zeitformen</strong><div class="lab-batch"><button type="button" data-lab-preset="school">Schulstoff</button><button type="button" data-lab-preset="all">Alle 13</button><button type="button" data-lab-preset="none">Keine</button></div></div>
+          <div class="lab-tense-choices" id="labTenseChoices" aria-label="Zeitformen im Satzlabor auswählen"></div>
+          <div class="lab-setting-footer"><fieldset><legend>02 / Schwierigkeit</legend><div class="lab-levels" id="labLevels">
+            <label><input type="radio" name="labLevel" value="easy" checked><span>Easy <small>1 Satz</small></span></label>
+            <label><input type="radio" name="labLevel" value="medium"><span>Medium <small>Mehr Kontext</small></span></label>
+            <label><input type="radio" name="labLevel" value="hard"><span>Hard <small>Kurzgeschichten</small></span></label>
+            <label><input type="radio" name="labLevel" value="difficult"><span>Difficult <small>Freie Verbform</small></span></label>
+          </div></fieldset><button type="button" class="btn btn-accent" id="labStart">Clue Hunt starten ↗</button></div>
+          <p class="lab-error" id="labError" role="alert" hidden></p>
+          <p class="lab-setup-note">Die Fragen kommen aus <code>data/sentence-lab.json</code>. Alles läuft nur in dieser Sitzung. Mit <strong>Difficult</strong> gibst du die Verbform selbst ein.</p>
+        </div>
+        <div id="labStage" class="lab-stage" hidden>
+          <div class="lab-statusbar"><div><span class="lab-label">CASE FILE</span><strong id="labCounter">01 / 10</strong></div><div class="lab-stage-progress"><div id="labProgressFill"></div></div><div class="lab-points"><span id="labPoints">0</span> <small>PTS</small></div></div>
+          <div id="labCase" aria-live="polite"></div>
+        </div>
+        <div class="lab-educational-note"><span aria-hidden="true">✳</span> <p><strong>Wichtig:</strong> Ein Signalwort ist ein Hinweis, kein automatischer Beweis. Manchmal entscheidet der Zusammenhang – und gelegentlich sind mehrere Formulierungen grammatisch möglich. Hier übst du die <em>am besten passende</em> Form.</p></div>
       </section>
     </main>
     <footer class="footer"><div class="footer-brand">TENSE<span>LAB</span><b>.</b></div><p>Made for curious minds. Deutsch erklärt, Englisch geübt.</p><span><span class="status-dot"></span> KEIN ACCOUNT · KEIN TRACKING · KEIN SPEICHERN</span></footer>

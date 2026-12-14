@@ -12,8 +12,9 @@ Eine **fertige, statische Web-App** für deutschsprachige Schülerinnen und Sch�
 - **Ergebnisse:** Jedes Feld zeigt richtige/falsche Zuordnungen; **Show me** öffnet einen Bericht inklusive der falschen Sätze, der korrekten Zeitform und einer Begründung.
 - **Lernstand (03 / Self-Check):** Interaktive Lern-Matrix für **alle 13 Zeitformen** mit fünf Kompetenzen pro Zeitform: Anwendung, Signalwörter, bejahte Sätze, verneinte Sätze, Fragen und Kurzantworten. Jede Kombination kann als **Kann ich** oder **Noch üben** markiert werden; unmarkierte bleiben **Noch offen**. Unter **?** wartet ein Mini-Check mit verdeckter Musterantwort. Die Übersicht zeigt Zähler und Übungsschwerpunkte.
 - **Lernstand-Filter:** Standardmäßig **alle 13 Zeitformen** (65 Kompetenzfelder); optional auf die **7 aktuellen Schulformen** reduzieren (35 Felder). Die Markierungen bleiben beim Umschalten erhalten.
+- **Satzlabor (04 / Clue Hunt):** Ausgewählte Zeitformen, vier Schwierigkeitsgrade, echte Satz- und Story-Fälle. Für jeden Fall Zeitform und Verbform wählen, Hinweise im Text antippen und die passende deutsche Begründung auswählen; bei Difficult die Verbform selbst eintippen. Hilfen, Teilpunkte, direktes Feedback und Fehlerwiederholung.
 - **Keine Speicherung:** Fortschritt existiert nur in der gerade geöffneten Browserseite. Ein Neuladen beginnt von vorne.
-- **Inhalte:** 13 Zeitformen, 156 Übungssätze (je 3 Sätze je Zeitform und Schwierigkeitsstufe) in zwei editierbaren JSON-Dateien.
+- **Inhalte:** 13 Zeitformen, 156 Zuordnungskarten und 104 Satzlabor-Fälle in drei editierbaren JSON-Dateien.
 
 ---
 
@@ -41,6 +42,50 @@ Im Repository `data/cards.json` öffnen und auf das **Stift-Symbol** (Edit) klic
 Danach unten auf **Commit changes** klicken, am besten direkt auf `main`. GitHub Actions prüft alle Daten und veröffentlicht die Änderung automatisch. Wenn die Datei ungültig ist, schlägt die Validierung fehl und die bisherige veröffentlichte Version bleibt erhalten.
 
 **Anmerkung zur Kartenauswahl:** Pro ausgewählter Zeitform werden **maximal drei Karten der gewählten Schwierigkeitsstufe** zufällig in eine Runde genommen. Wenn du mehr Sätze hinzufügst, werden unterschiedliche Sätze zufällig ausgewählt. Für die nächste Runde neu starten oder **Noch eine Runde** klicken.
+
+### Neue Fälle für das Satzlabor hinzufügen
+
+Das Satzlabor lädt beim Start `data/sentence-lab.json`. Die Datei enthält ein JSON-Array mit **104 Fällen**, jeweils zwei pro Zeitform und Schwierigkeitsgrad. Anders als bei `data/cards.json` wird hier auch die **Verbform**, die **Begründung** und die **Textstelle mit dem Hinweis** gepflegt. Beispiel:
+
+```json
+{
+  "id": "going-to-future-easy-03",
+  "tense": "going-to-future",
+  "difficulty": "easy",
+  "mode": "sentence",
+  "segments": [
+    {"text": "Look at those dark clouds!", "clue": "context", "role": "decisive"},
+    {"text": " It "},
+    {"blank": "rain"},
+    {"text": " in a minute.", "clue": "time", "role": "supporting"}
+  ],
+  "correctForm": "is going to rain",
+  "choices": ["will rain", "is going to rain", "rains", "is raining"],
+  "reason": "evidence",
+  "reasons": [
+    {"id": "evidence", "text_de": "Eine Vorhersage beruht auf Hinweisen, die man jetzt sehen kann."},
+    {"id": "will_guess", "text_de": "Es ist eine persönliche Vermutung über die Zukunft, ohne sichtbaren Beleg."},
+    {"id": "plan", "text_de": "Es geht um einen vorher gefassten Plan für die Zukunft."}
+  ],
+  "explanation_de": "Die dunklen Wolken liefern sichtbare Hinweise. 'In a minute' zeigt nur einen Zukunftsbezug.",
+  "hint_de": "Gibt es Hinweise, die du jetzt sehen kannst?"
+}
+```
+
+**Schema und Regeln:**
+
+- `id` ist eindeutig; `tense` muss eine bestehende Zeitform-ID sein; `difficulty` ist `easy`, `medium`, `hard` oder `difficult`.
+- `mode` ist `sentence` oder `story`. Beide haben im ersten Release **eine auszufüllende Verb-Lücke**; Stories sind längere zusammenhängende Texte. Bei `difficult` wird die Form ohne Antwortvorschläge eingetippt.
+- `segments` zerlegt den sichtbaren englischen Text in Textstücke und **genau eine** Lücke (`blank` = Grundform, die der Schüler sieht). Alle Textstücke sind antippbar, damit niemand schon durch die Darstellung erfährt, welche Wörter Hinweise sind.
+- Ein Hinweis hat `clue: "time"`, `"context"` oder `"form"` und `role: "decisive"` (entscheidend) oder `"supporting"` (zusätzlich hilfreich). Entscheidende Hinweise müssen markiert werden; zusätzliche sind optional. Wer ohne eindeutiges Signalwort arbeitet, ergänzt `context_de` für den situativen Zusammenhang und lässt `decisive` weg.
+- `correctForm` enthält die vollständige erwartete Verbform inklusive Hilfsverben. Die vier `choices` müssen diese Form enthalten; die App mischt sie vor jeder Runde.
+- `reason` ist die ID der richtigen Begründung; `reasons` enthält genau drei Optionen mit `id` und `text_de`.
+- `explanation_de` und `hint_de` müssen enthalten sein; `context_de` ist sonst optional. Kontext soll beim Verstehen helfen, **nicht schon die Lösung aussprechen**.
+- Unter Umständen sind mehrere englische Formen grammatisch möglich. Die Beispiele sollen so geschrieben sein, dass für den dargestellten Zusammenhang eine Form **am besten passt**. Echte Mehrdeutigkeiten bitte vermeiden und den Fall vor Veröffentlichung fachlich prüfen.
+
+Die GitHub-Action führt `python3 scripts/validate_cards.py` aus. Sie prüft die Struktur und Vollständigkeit von `sentence-lab.json`, zusätzlich zu den bisherigen zwei JSON-Dateien. Die **grammatische Qualität und Eindeutigkeit** muss trotzdem ein Mensch prüfen.
+
+Die App speichert weder Antworten noch Punkte: Beim Neuladen ist die Runde weg. Das Satzlabor bewertet drei Bereiche je Fall: (1) **Zeitform und vollständige Verbform**, (2) **Hinweise im Text**, (3) **Erklärung**. In der Zusammenfassung kann man unvollständige Fälle erneut lösen.
 
 ### Unterstützte Tense-IDs
 
@@ -109,13 +154,14 @@ python3 scripts/validate_cards.py
 
 ```text
 tense-lab/
-├── index.html                 # Navigation, Überblick, Test me und Lernstand
+├── index.html                 # Navigation, Überblick, Test me, Lernstand, Satzlabor
 ├── assets/
-│   ├── app.js                # Matrix, Karten, Drag & Drop, Reports, Lernstand
+│   ├── app.js                # Matrix, Spiele, Satzlabor, Reports, Lernstand
 │   └── style.css             # Responsives Design
 ├── data/
 │   ├── cards.json            # Alle Übungssätze — hier leicht ergänzen
-│   └── tenses.json           # Regeln, Beispiele, Formeln und Erklärungen
+│   ├── tenses.json           # Regeln, Beispiele, Formeln und Erklärungen
+│   └── sentence-lab.json     # 104 Satzlabor-Fälle: Lösungen, Hinweise, Erklärungen
 ├── scripts/
 │   └── validate_cards.py     # Content-Prüfung vor dem Deployment
 ├── .github/
@@ -130,16 +176,20 @@ tense-lab/
 
 **In Actions erscheint ein rotes ❌:** Der `build`-Job prüft JSON-Daten. Auf den fehlgeschlagenen Job klicken: dort steht die konkrete Fehlermeldung. Für die erstmalige Einrichtung auch die GitHub Pages-Einstellung kontrollieren.
 
-**Der Satzstapel bleibt leer:** JSON-Syntax kontrollieren, im Browser die Developer Tools (F12) und die Console ansehen; wenn lokal geöffnet, unbedingt den lokalen Webserver verwenden.
+**Der Satzstapel oder das Satzlabor bleibt leer:** JSON-Syntax kontrollieren, im Browser die Developer Tools (F12) und die Console ansehen; wenn lokal geöffnet, unbedingt den lokalen Webserver verwenden.
 
 **Neue Sätze fehlen:** GitHub Actions muss nach dem Commit erfolgreich beendet sein, danach die Seite neu laden. Der Browser lädt die JSON-Dateien mit `cache: 'no-store'`.
 
 **Der Drag-Vorgang klappt auf dem Handy nicht gut:** Immer alternativ die Zielkarte **antippen**. Das funktioniert auch mit Tastatur (Tab und Enter).
 
+## Lizenzhinweis
+
+Die Bildungsinhalte in `data/cards.json`, `data/tenses.json` und `data/sentence-lab.json` sind zur Veröffentlichung unter **CC BY-SA 4.0** vorgesehen (siehe deine bestehende `data/LICENSE` im GitHub-Repository). Der Anwendungscode und die übrigen App-Assets bleiben **proprietär / All Rights Reserved**, solange keine andere Lizenz veröffentlicht wird. Dieses Update **verändert oder ersetzt keine LICENSE-Dateien**. Beim Übernehmen der Projektdateien die vorhandenen Lizenzdateien im Repository unbedingt beibehalten.
+
 ## Datenschutz und Grenzen
 
 - Es gibt **keine Nutzerprofile, Accounts, Cookies, Datenbank, Local Storage, Session Storage, Service Worker oder Analytics** im Anwendungscode.
-- Spielstand, Auswahl, Fehlerberichte und **alle Lernstand-Einschätzungen** liegen ausschließlich im Arbeitsspeicher der geladenen Webseite; Browser-Neuladen/Tab-Schließen setzt sie zurück.
+- Spielstand, Auswahl, Satzlabor-Punkte und Fehlerberichte sowie **alle Lernstand-Einschätzungen** liegen ausschließlich im Arbeitsspeicher der geladenen Webseite; Browser-Neuladen/Tab-Schließen setzt sie zurück.
 - Keine externen Skripte, Fonts oder API-Requests. Der Browser lädt nur Dateien aus dem eigenen GitHub-Pages-Projekt.
 - **Hosting-Hinweis:** GitHub als Hosting-Anbieter kann unabhängig davon technische Verbindungsdaten wie IP-Adressen in Serverlogs verarbeiten. Das ist nicht gleichbedeutend mit einer in der App gespeicherten Lernsitzung.
 - Alle im öffentlichen GitHub-Repository abgelegten Sätze und Regeln sind öffentlich sichtbar; bitte keine Namen oder persönlichen Angaben ergänzen.
