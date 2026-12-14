@@ -1,7 +1,7 @@
 # Lab App — Shared Product, Design & Engineering Specification
 
 > **Reusable reference for building a family of learning Labs**  
-> Version: **1.2** · Reference application: **Tense Lab** (December 2026)
+> Version: **1.3** · Reference application: **Tense Lab** (December 2026)
 > Status: **Implementation contract and one-prompt repository-generation blueprint** (not an already-built starter repository)
 > Primary audience: developers, designers and AI coding assistants building the next Lab
 
@@ -54,8 +54,8 @@ The **subject matter, sample questions, correct answers, skills, scoring rules a
 
 | Element | Same for all Labs | Per-Lab configuration |
 | --- | --- | --- |
-| Name and wordmark | Wordmark structure, typography, mark treatment | `Tense Lab`, `Geo Lab`, `Math Lab`, etc.; initial/lettermark |
-| Layout and visual system | Shell, whitespace, color tokens, components, navigation behavior | Hero illustration/text; subject accent use |
+| Name and wordmark | Editorial Lab geometric/typographic mark, dark + blue `LAB` structure, small warm accent | `Tense Lab`, `Geo Lab`, `Math Lab`, etc.; subject initial/letterform |
+| Layout and visual system | **Editorial Lab** positioning, shell, whitespace, tokens, geometric illustration style, components and navigation behavior | Subject-specific abstract hero symbol and restrained accent use |
 | Main navigation | Four **conceptual roles**, button/tabs, mobile behavior, selected state | Fourth tab label and optionally explanatory page headings |
 | Learning flow | Overview → recognition practice → self-check → contextual Lab | The subject's teaching rules and exercise mechanics |
 | Topic selector | Same preset/button styling and active-state behavior | `Basis (N)`/`Schulstoff (N)`, `Alle (M)`, `Reset`; actual counts/topics |
@@ -106,7 +106,45 @@ Other Labs may call the fourth tab **Kartenlabor**, **Formellabor**, **Quellenla
 
 ## 4. Visual design system
 
-**Design direction:** lightweight editorial study journal × clean contemporary web app. Subtle paper/off-white background, bold display typography, tidy bordered panels, purposeful subject colors and restrained highlights. Do not copy the subject-specific teacher handout literally; adapt its *information clarity*.
+**Design direction:** **Editorial Lab** — a modern learning workbench: an editorial study journal × contemporary web app, with subtle scientific/field-note cues and interactive game mechanics. A Lab looks **structured and intelligent**, feels **energetic when used**, and teaches **clearly**. Subtle paper/off-white background, bold display typography, tidy bordered panels, purposeful subject colors and restrained highlights. Do not copy the subject-specific teacher handout literally; adapt its *information clarity*.
+
+### 4.0 Brand identity contract — Editorial Lab (MUST)
+
+**One-sentence positioning:** *A modern learning laboratory with the visual confidence of a design studio and the engaging interactions of a game.*
+
+**Three-layer rule:** **The interface looks like a lab. The activities feel like a game. The content teaches like a good tutor.** This is the defining cross-Lab identity. The word “lab” means exploring, testing ideas and discovering patterns — **not** literal beakers, microscopes or cartoon scientists on every screen.
+
+**Reference evidence from Tense Lab:** The current identity is a compact typographic wordmark with a slightly tilted, near-black square initial mark; a blue `LAB` accent and small warm punctuation; very large black-and-blue editorial headings; an off-white canvas with fine gray dividers; restrained pastel content tiles; and one geometric hero composition (grid paper, dashed circle, oversized verb letterform and time labels). The games use cards, case files, progress and active selections. This is intentionally not an illustrated-character game. **Treat these as intentional reference traits**, not as subject matter to copy into every Lab.
+
+| Brand dimension | Family-wide visual rule | Do **not** do |
+| --- | --- | --- |
+| Personality | Curious, confident, smart, approachable, independent; suitable for 12–13-year-olds | Babyish, excessively goofy, corporate/sterile or intimidating |
+| Logo | **Typographic/geometric mark**, compact initial or letterform within a simple shape; consistent wordmark proportions and accent placement | Animal/character mascot logo, unrelated per-Lab brand systems, stock education icons |
+| Wordmark | Strong dark subject name + recognizable blue `LAB` treatment and small warm-color punctuation; scale responsively | Different font systems, decorative script, playful bubble lettering |
+| Canvas | Warm off-white, white panels, thin neutral borders, room to breathe | Full-screen saturated gradients, dark gaming UI as the default, loud decorative backgrounds |
+| Color | Shared action blue and semantic tokens; restrained pastel accents for topics and learning states | Every module using unrelated random colors; color without meaning |
+| Typography | Bold editorial headings, small tracked uppercase labels, readable German explanations | Comic fonts, excessive all-caps body text, visual noise that competes with reading |
+| Graphics | **Abstract, subject-relevant geometric/schematic illustration**: grids, lines, circles, arrows, type, coordinates or shapes | Stock photos, cartoons, emoji-led interface, illustrated avatars or literal lab equipment by default |
+| Components | Crisp rectangular cards and panels, purposeful hierarchy, consistent buttons and active states | Inflated pill UI everywhere, heavy skeuomorphism, noisy shadows |
+| Gamification | Challenges, selection, progress, evidence, discovery, retry, meaningful feedback | Confetti, coins, treasure chests, forced streaks, childish trophies and pressure tactics |
+| Tone | Brief, capable and encouraging, with German learning support | Forced youth slang, infantilizing praise, long English instructions before the student understands them |
+
+**Subject-specific hero artwork:** Each Lab SHOULD have **one** coherent graphic motif built primarily from CSS/SVG and typography, using the same spatial grammar: an ordered grid or geometric field, one oversized topic symbol, and 1–3 small labels/callouts. For example:
+
+- **Tense Lab:** large letterform / verb suffix, time axis, graph-paper background.
+- **Math Lab:** fraction blocks, equation fragments, coordinate grid or geometric construction.
+- **Geo Lab:** simplified contour lines, compass bearings, coordinates or a schematic map grid.
+- **Physics Lab:** force arrows, motion path, vectors or measurement ticks.
+
+These are **motif suggestions**, not required feature or curriculum content. New graphics MAY be simpler on mobile. Do not depend on remotely hosted imagery, and provide appropriate accessible text or mark decorative art as hidden from assistive technology.
+
+**Rules for expressive details:** A slight tilt on a geometric mark, a thin accent underline, small corner labels, gentle card-lift on hover and a restrained highlight can make the interface feel alive. They must not reduce readability or become mandatory for understanding. Prefer purposeful color and subtle motion to whimsical illustration.
+
+**Cross-Lab invariants:** The global wordmark construction, heading typographic scale, semantic color tokens, background/surface style, card geometry, navigation placement, mobile 2×2 tabs, preset and difficulty controls, focus styling, feedback conventions and motion language MUST remain recognizable. **Only** the Lab name, subject motif, conceptual data map, card content, applied-game mechanics and restrained subject accent emphasis vary.
+
+**Acceptance check (MUST):** Put screenshots of two different Labs side by side, with the names temporarily obscured. They should still look like siblings. A learner moving between them should recognize the header, visual hierarchy, buttons, settings and feedback immediately. Equally, a new Lab must not look like a literal clone of the Tense Lab grammar matrix or its verb graphic: the *design grammar* is reused, not the teaching content.
+
+**Do not solve visual identity by adding characters.** If the interface seems dull, improve the quality of the challenge, the clarity of the content, the typographic hierarchy or the subtle interaction feedback before adding decoration.
 
 ### 4.1 Canonical tokens (from the current Tense Lab stylesheet)
 
@@ -661,7 +699,9 @@ A new Lab is ready to ship when these acceptance checks pass:
 
 ### 12.1 Design and responsive
 
-- [ ] Wordmark + topbar matches Lab family design tokens.
+- [ ] Wordmark + topbar matches **Editorial Lab** wordmark geometry and family design tokens (§4.0).
+- [ ] Hero graphic uses a subject-relevant abstract/geometric motif; no cartoon mascot, stock art or default literal science equipment.
+- [ ] Overall presentation looks like a contemporary learning workbench; game energy comes from interactions, not decoration.
 - [ ] Four primary tabs follow the shared roles, **without numeric prefixes**.
 - [ ] All four tabs remain reachable at 320 px; mobile displays them in a 2 × 2 grid.
 - [ ] Active tab and preset selections are clearly and accessibly highlighted.
@@ -744,6 +784,7 @@ These record **why** the shared standard exists, so future work does not acciden
 | ADR-19 | JSON fetched at page start, not bundled into app logic | Non-programmers can add content, CI can validate it and code/design remain reusable across subjects |
 | ADR-20 | License files generated with strict scope separation | Open CC BY-SA learning content can coexist with proprietary app software without accidentally granting app rights |
 | ADR-21 | Difficulty controls must filter actual exercises | Students need predictable, meaningful levels, not cosmetic switches or arbitrary fallback behavior |
+| ADR-22 | Editorial Lab visual identity | Visual shell feels like a smart, contemporary study/design workbench; playful energy comes from interactive learning, not cartoons, gamification clutter or mascots |
 
 ---
 
@@ -751,7 +792,7 @@ These record **why** the shared standard exists, so future work does not acciden
 
 1. **Write a New Lab Brief** using §15: topic, age, curriculum, **instruction language vs. target/exercise language**, prior knowledge, core concepts, unique challenges.
 2. **Inventory subject content**: concepts, prerequisite graph, **student-friendly German explanations**, authentic target-language examples, common misconceptions, level definitions, sources/rights. Use §7.8 as the editorial checklist.
-3. **Keep the Lab shell**: replace name/lettermark, meta description, footer subject label and hero copy; preserve the design tokens, nav and responsive behavior.
+3. **Keep the Editorial Lab shell**: replace name/lettermark, meta description, footer subject label and hero copy; design one coherent subject-specific geometric hero motif (§4.0); preserve the wordmark grammar, design tokens, navigation and responsive behavior.
 4. **Implement topic data** and the overview. Don't embed topic facts inside UI functions.
 5. **Implement practice mechanics** appropriate to the subject and four level definitions.
 6. **Define the self-check skills** relevant to this subject, retaining the shared rating UX.
@@ -772,7 +813,7 @@ Copy this block into a new message or `NEW_LAB_BRIEF.md` alongside this spec.
 ```markdown
 # New Lab Brief
 
-Reference specification: LAB_APP_SPEC.md v1.2
+Reference specification: LAB_APP_SPEC.md v1.3
 
 Lab name:
 One-sentence subject description:
@@ -809,8 +850,8 @@ Use family baseline licensing? (default: yes; data CC BY-SA 4.0, app All Rights 
 Data files / content schema preferences:
 Known misconceptions or ambiguous cases to avoid:
 
-Lab-specific accent/illustration (optional; keep shared base design):
-Any approved deviations from LAB_APP_SPEC.md:
+Lab-specific abstract/geometric hero motif (optional; keep Editorial Lab identity in §4.0):
+Any approved deviations from LAB_APP_SPEC.md (especially Editorial Lab identity):
 Repository name (default: slug of Lab name):
 Planned public/private status and licensing scope (default: publicly accessible free learning site; repo visibility owner's choice):
 Any existing repository or files to preserve (optional):
@@ -820,7 +861,7 @@ Acceptance: shared UX + accessibility + privacy + GitHub Pages pipeline from LAB
 
 ### Copy/paste instruction for an AI builder — **full repository generation**
 
-The full, reusable prompt and acceptance/delivery rules are in **§17**. An attached copy of `LAB_APP_SPEC.md` v1.2 plus a subject sentence is sufficient to trigger those rules; the New Lab Brief is optional. Do not make the user copy §17 as well.
+The full, reusable prompt and acceptance/delivery rules are in **§17**. An attached copy of `LAB_APP_SPEC.md` v1.3 plus a subject sentence is sufficient to trigger those rules; the New Lab Brief is optional. Do not make the user copy §17 as well.
 
 ---
 
@@ -834,6 +875,8 @@ The full, reusable prompt and acceptance/delivery rules are in **§17**. An atta
 
 **v1.2 change (December 2026):** Promoted difficulty, ephemeral-only state, JSON-on-load and split licenses to non-optional build contracts; defined exact license artifact requirements and source verification; extended GitHub Pages packaging/QA; added one-prompt repository generation procedure, deliverables and a short reusable creation prompt (§17).
 
+**v1.3 change (December 2026):** Defined the **Editorial Lab** family identity (§4.0), including brand positioning, visual personality, logo/wordmark rules, abstract subject motif design, illustration exclusions, cross-Lab consistency and an acceptance test; added ADR-22 and reinforced the one-prompt bootstrap visual contract.
+
 **Maintenance rule:** update this file deliberately when a *family-wide* component or behavior changes (e.g. a new navigation pattern), bump the spec version, and record a new ADR. Subject-specific changes should stay in the individual Lab's README/brief/data, not inflate the shared specification.
 
 **Success condition:** A learner switching from Tense Lab to another Lab instantly recognizes the layout, navigation, selection controls, feedback, self-check, privacy expectations and basic interactions—even though the content and applied challenge are entirely new.
@@ -846,7 +889,7 @@ The full, reusable prompt and acceptance/delivery rules are in **§17**. An atta
 
 ### 17.1 Minimal input and assumptions
 
-The only essential subject inputs are **Lab name/subject** and, if the requester has one, a short educational goal. When omitted, default to the Tense Lab audience (German-speaking 12–13-year-old grade-7 students), German instructional language, accessible subject terminology, four navigation roles and standard design tokens. Reasonable initial curriculum topics can be chosen from widely taught concepts, clearly labeled as initial suggestions. Record assumptions in `README.md` or `NEW_LAB_BRIEF.md`.
+The only essential subject inputs are **Lab name/subject** and, if the requester has one, a short educational goal. When omitted, default to the Tense Lab audience (German-speaking 12–13-year-old grade-7 students), German instructional language, accessible subject terminology, **Editorial Lab** visual positioning (§4.0), four navigation roles and standard design tokens. Reasonable initial curriculum topics can be chosen from widely taught concepts, clearly labeled as initial suggestions. Record assumptions in `README.md` or `NEW_LAB_BRIEF.md`.
 
 - If the user provides handouts or a curriculum, use them **to identify topics and learning goals**, not to copy copyrighted passages, images or proprietary exercise banks.
 - If the copyright holder's name is missing, **generate all technical files and draft license files anyway** but flag the pending owner attribution prominently. Do not invent ownership or assert production-ready rights review.
@@ -856,8 +899,8 @@ The only essential subject inputs are **Lab name/subject** and, if the requester
 
 ### 17.2 Files that the generator MUST actually create
 
-1. `index.html` — fully functional four-tab responsive navigation, real accessible controls, subject-relevant hero, dialogs, loading and error states, linked license notices.
-2. `assets/style.css` — the **shared** visual tokens, responsive layout, selected-state button styles, mobile 2 × 2 nav, keyboard focus, reduced-motion handling.
+1. `index.html` — fully functional four-tab responsive navigation, real accessible controls, a subject-relevant **abstract/geometric Editorial Lab hero** (§4.0), consistent wordmark, dialogs, loading and error states, linked license notices.
+2. `assets/style.css` — the **shared Editorial Lab identity** from §4.0, visual tokens, typographic hierarchy, geometric/card components, responsive layout, selected-state button styles, mobile 2 × 2 nav, keyboard focus and reduced-motion handling.
 3. `assets/app.js` — browser-only app shell, dynamically fetched JSON, topic presets, functional four-level difficulty control(s), interactive exercises, feedback, reports, self-assessment, ephemeral session state. If additional files are necessary, generate and deploy them too.
 4. `data/manifest.json` (recommended), `data/topics.json`, `data/practice.json`, and `data/cases.json` (or clearly documented subject equivalents) — original, meaningful content with **correct answers, German explanations, hints, and real exercise coverage for all offered difficulties**. No English-grammar-only fields unless teaching English.
 5. `data/LICENSE` — **the complete official CC BY-SA 4.0 plain-text legal code**, unmodified and actually present; `LICENSE` — correctly scoped application **All Rights Reserved** notice; `LICENSING.md` — readable distinction, rights holder, links and third-party acknowledgments.
@@ -900,12 +943,12 @@ The generator MUST:
 
 ### 17.6 Short new-Lab prompt — copy and use verbatim
 
-> **Create a new [SUBJECT] Lab named [LAB NAME] for students in German schools. Follow the attached `LAB_APP_SPEC.md` (v1.2) as an executable specification, including §17. Generate the complete, working GitHub Pages repository with all actual folders/files, original German-guided JSON learning content, four interactive tabs, four real difficulty levels, session-only progress with no persistence, runtime JSON loading, validation scripts, deployment workflow, and the dual-scope repository licensing (`data/` = CC BY-SA 4.0; application = All Rights Reserved). Make content age-appropriate and explanatory rather than rote. Derive and include a `NEW_LAB_BRIEF.md` using sensible documented assumptions. Produce a downloadable ZIP and README, run available tests, and clearly identify any remaining owner-only actions. Do not stop at a proposal or ask me to set up the folder structure myself.**
+> **Create a new [SUBJECT] Lab named [LAB NAME] for students in German schools. Follow the attached `LAB_APP_SPEC.md` (v1.3) as an executable specification, including §17. Generate the complete, working GitHub Pages repository with the shared **Editorial Lab** geometric/typographic visual identity, all actual folders/files, original German-guided JSON learning content, four interactive tabs, four real difficulty levels, session-only progress with no persistence, runtime JSON loading, validation scripts, deployment workflow, and the dual-scope repository licensing (`data/` = CC BY-SA 4.0; application = All Rights Reserved). Make content age-appropriate and explanatory rather than rote. Derive and include a `NEW_LAB_BRIEF.md` using sensible documented assumptions. Produce a downloadable ZIP and README, run available tests, and clearly identify any remaining owner-only actions. Do not stop at a proposal or ask me to set up the folder structure myself.**
 
 ### 17.7 Shared standard versus unique subject — final check
 
-**Shared:** Brand system, color tokens, 4 tabs and purpose, mobile layout, accessibility, topic presets, 4 difficulties, German instructional voice, JSON-driven learning content, in-memory-only session, license boundaries, validation and GitHub Pages Actions.
+**Shared:** **Editorial Lab** positioning and geometry-led visual identity (§4.0), wordmark structure, typography, color tokens, 4 tabs and purpose, mobile layout, accessibility, topic presets, 4 difficulties, German instructional voice, JSON-driven learning content, in-memory-only session, license boundaries, validation and GitHub Pages Actions.
 
-**Unique:** Lab name, subject map, groupings, teaching rules, German explanations, target-language examples, subject-specific skills, exercise mechanics, scoring details, misconceptions and applied-case storytelling.
+**Unique:** Lab name, subject-specific abstract hero symbol/motif, subject map, groupings, teaching rules, German explanations, target-language examples, subject-specific skills, exercise mechanics, scoring details, misconceptions and applied-case storytelling.
 
 The new Lab is successful when students recognize the environment **immediately** yet learn a genuinely different subject by doing meaningful new tasks.
