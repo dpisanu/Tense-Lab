@@ -62,8 +62,8 @@ async function boot() {
 
 function bindEvents() {
   document.addEventListener('click', e => {
-    const labPreset = e.target.closest('[data-lab-preset]');
-    if(labPreset){const type=labPreset.dataset.labPreset;labState.selected=new Set(type==='none'?[]:tenses.filter(t=>type==='all'||t.school).map(t=>t.id));renderLabSetup();return;}
+    const presetButton = e.target.closest('[data-preset-target][data-preset]');
+    if(presetButton){applyTensePreset(presetButton.dataset.presetTarget,presetButton.dataset.preset);return;}
     const labCommand = e.target.closest('[data-lab-command]');
     if(labCommand){handleLabCommand(labCommand);return;}
     const labOption = e.target.closest('[data-lab-select]');
@@ -72,8 +72,6 @@ function bindEvents() {
     if(checkinRating){setCheckinRating(checkinRating.dataset.checkinRating,checkinRating.dataset.checkinSkill,checkinRating.dataset.rating);return;}
     const checkinExplain = e.target.closest('[data-checkin-explain]');
     if(checkinExplain){showCheckinHelp(checkinExplain.dataset.checkinExplain,checkinExplain.dataset.checkinSkill);return;}
-    const scope = e.target.closest('[data-checkin-scope]');
-    if(scope){state.checkinScope=scope.dataset.checkinScope;renderCheckin();return;}
     const reveal = e.target.closest('[data-checkin-reveal]');
     if(reveal){$('#checkinAnswer').hidden=false;reveal.hidden=true;return;}
     const openTense = e.target.closest('[data-tense-open]');
@@ -92,6 +90,7 @@ function bindEvents() {
     if(!e.target.matches('input[data-lab-choice]'))return;
     if(e.target.checked)labState.selected.add(e.target.value);else labState.selected.delete(e.target.value);
     e.target.closest('.lab-pick')?.classList.toggle('is-active',e.target.checked);
+    syncPresetButtons('lab',labState.selected);
   });
   $('#labLevels').addEventListener('change',e=>{if(e.target.name==='labLevel')labState.level=e.target.value;});
   $('#labStart').addEventListener('click',startLab);
@@ -109,9 +108,6 @@ function bindEvents() {
     if(e.target.checked)state.selected.add(e.target.value);else state.selected.delete(e.target.value);
     updateChoiceClasses();
   });
-  $('#selectSchool').addEventListener('click',()=>setChoices(tenses.filter(t=>t.school).map(t=>t.id)));
-  $('#selectAll').addEventListener('click',()=>setChoices(tenses.map(t=>t.id)));
-  $('#selectNone').addEventListener('click',()=>setChoices([]));
   $$('input[name="difficulty"]').forEach(radio=>radio.addEventListener('change',e=>{if(e.target.checked)state.level=e.target.value;}));
   $('#startGame').addEventListener('click',buildGame);
   $('#resetCheckin').addEventListener('click',()=>{
@@ -158,13 +154,50 @@ function renderOverview(){
   el.style.minWidth=`${106+columns.length*220+columns.length*10}px`;
 }
 
+// All three modules share the same preset labels, interaction and active state.
+// A manual selection has no highlighted preset unless it exactly matches one.
+function presetFromSelection(selection){
+  if(selection.size===0)return 'none';
+  const school=tenses.filter(t=>t.school);
+  if(selection.size===school.length && school.every(t=>selection.has(t.id)))return 'school';
+  if(selection.size===tenses.length && tenses.every(t=>selection.has(t.id)))return 'all';
+  return null;
+}
+function syncPresetButtons(target,selection){
+  const active=presetFromSelection(selection);
+  $$(`[data-preset-target="${target}"]`).forEach(button=>{
+    const preset=button.dataset.preset;
+    if(preset==='school')button.textContent=`Schulstoff (${tenses.filter(t=>t.school).length})`;
+    if(preset==='all')button.textContent=`Alle (${tenses.length})`;
+    const pressed=preset===active;
+    button.classList.toggle('is-active',pressed);
+    button.setAttribute('aria-pressed',String(pressed));
+  });
+}
+function applyTensePreset(target,preset){
+  if(!['practice','lab','checkin'].includes(target)||!['school','all','none'].includes(preset))return;
+  if(target==='checkin'){
+    state.checkinScope=preset;
+    renderCheckin();
+    return;
+  }
+  const ids=preset==='none'?[]:tenses.filter(t=>preset==='all'||t.school).map(t=>t.id);
+  if(target==='practice')setChoices(ids);
+  if(target==='lab'){
+    labState.selected=new Set(ids);
+    renderLabSetup();
+  }
+}
+
 function renderChoices(){
   // School content goes first; advanced forms are optional.
   const ordered=[...tenses.filter(t=>t.school),...tenses.filter(t=>!t.school)];
   $('#tenseChoices').innerHTML=ordered.map(t=>`<label class="choice ${state.selected.has(t.id)?'is-checked':''} ${t.school?'':'is-advanced'}"><input type="checkbox" data-choice="1" value="${esc(t.id)}" ${state.selected.has(t.id)?'checked':''}><span><strong>${esc(t.name)}</strong><small>${esc(t.de)}${t.school?'':' · Extra'}</small></span></label>`).join('');
+  syncPresetButtons('practice',state.selected);
 }
 function updateChoiceClasses(){
   $$('.choice',$('#tenseChoices')).forEach(label=>label.classList.toggle('is-checked',$('input',label).checked));
+  syncPresetButtons('practice',state.selected);
 }
 function setChoices(ids){state.selected=new Set(ids);renderChoices();}
 
@@ -224,7 +257,7 @@ function finishGame(){
 // A rating is stored only in this page's JS state (never cookies, localStorage or a server).
 function checkinKey(id, skill){return `${id}:${skill}`;}
 function visibleCheckinTenses(){
-  const visible=tenses.filter(t=>state.checkinScope==='all'||t.school);
+  const visible=tenses.filter(t=>state.checkinScope==='all'||(state.checkinScope==='school'&&t.school));
   return [...visible].sort((a,b)=>{
     const eraOrder=['present','past','future'];
     return eraOrder.indexOf(a.era)-eraOrder.indexOf(b.era) ||
@@ -257,13 +290,7 @@ function setCheckinRating(id,skill,value){
 }
 function renderCheckin(){
   const visible=visibleCheckinTenses();
-  if(!visible.length)return;
-  $$('.scope-buttons button').forEach(b=>{
-    b.textContent=b.dataset.checkinScope==='school'
-      ? `Schulstoff (${tenses.filter(t=>t.school).length})` : `Alle (${tenses.length})`;
-    const active=b.dataset.checkinScope===state.checkinScope;
-    b.classList.toggle('is-active',active);b.setAttribute('aria-pressed',String(active));
-  });
+  syncPresetButtons('checkin',new Set(visible.map(t=>t.id)));
   let mastered=0, practice=0;
   visible.forEach(t=>CHECKIN_SKILLS.forEach(skill=>{
     const rating=state.checkinRatings[checkinKey(t.id,skill.id)];
@@ -273,7 +300,7 @@ function renderCheckin(){
   const total=visible.length*CHECKIN_SKILLS.length;
   const open=total-mastered-practice;
   $('#checkinMetrics').innerHTML=`
-    <div class="checkin-metric"><strong>${mastered}<small> / ${total}</small></strong><span>Kann ich ✓</span><div class="metric-track"><i style="width:${mastered/total*100}%"></i></div></div>
+    <div class="checkin-metric"><strong>${mastered}<small> / ${total}</small></strong><span>Kann ich ✓</span><div class="metric-track"><i style="width:${total?mastered/total*100:0}%"></i></div></div>
     <div class="checkin-metric"><strong>${practice}</strong><span>Noch üben ↻</span></div>
     <div class="checkin-metric"><strong>${open}</strong><span>Noch offen ◯</span></div>
     <div class="checkin-metric view-count"><strong>${visible.length}<small> / ${tenses.length}</small></strong><span>Zeitformen sichtbar</span></div>`;
@@ -294,10 +321,14 @@ function renderCheckin(){
     }
     html+='</div>';
   }
-  $('#checkinTable').innerHTML=html;
+  $('#checkinTable').innerHTML=visible.length?html:'<div class="checkin-empty"><strong>Keine Zeitformen ausgewählt.</strong><p>Wähle „Schulstoff (7)“ oder „Alle (13)“, um deine Lern-Matrix anzuzeigen. Deine bisherigen Markierungen bleiben erhalten.</p></div>';
   renderCheckinFocus(visible);
 }
 function renderCheckinFocus(visible){
+  if(!visible.length){
+    $('#checkinFocus').innerHTML='<p class="checkin-empty-note">Wähle zuerst Zeitformen aus, um deinen Lernfokus anzuzeigen.</p>';
+    return;
+  }
   const skillTotals=CHECKIN_SKILLS.map(skill=>{
     const known=visible.filter(t=>state.checkinRatings[checkinKey(t.id,skill.id)]==='known').length;
     const practice=visible.filter(t=>state.checkinRatings[checkinKey(t.id,skill.id)]==='practice').length;
@@ -426,6 +457,7 @@ function renderLabSetup(){
   <input data-lab-choice type="checkbox" value="${esc(t.id)}" ${labState.selected.has(t.id)?'checked':''}>
   <span>${esc(t.name)}</span><small>${t.school?'07 / SCHULE':'EXTRA'}</small></label>`).join('');
   $$('#labLevels input').forEach(el=>{el.checked=el.value===labState.level;});
+  syncPresetButtons('lab',labState.selected);
 }
 function pickLabDeck(cases){
   const pools=shuffle([...labState.selected]).map(id=>shuffle(cases.filter(c=>c.tense===id)));
@@ -562,9 +594,6 @@ function handleLabCommand(button){
     if(!wrongIds.size)return;
     labState.deck=shuffle(labState.deck.filter(c=>wrongIds.has(c.id)));
     labState.index=0;labState.results=[];labState.score=0;newLabCase();
-  }
-  if(['school','all','none'].includes(cmd)){
-    labState.selected=new Set(cmd==='none'?[]:tenses.filter(t=>cmd==='all'||t.school).map(t=>t.id));renderLabSetup();
   }
 }
 

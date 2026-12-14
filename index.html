@@ -6,8 +6,8 @@
   <meta name="theme-color" content="#f5f4f0">
   <meta name="description" content="English Tense Lab – englische Zeitformen verstehen und mit Satzkarten üben. Ohne Anmeldung, ohne Tracking.">
   <title>Tense Lab — English, but make sense.</title>
-  <link rel="stylesheet" href="./assets/style.css?v=20261214-mobile-nav-1">
-  <script src="./assets/app.js?v=20261214-mobile-nav-1" defer></script>
+  <link rel="stylesheet" href="./assets/style.css?v=20261214-preset-controls-1">
+  <script src="./assets/app.js?v=20261214-preset-controls-1" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Zum Inhalt springen</a>
@@ -49,7 +49,7 @@
         </div>
         <div class="filter-panel" aria-label="Ansicht einstellen">
           <div class="filter-label"><span class="filter-icon">⌗</span> ANSICHT</div>
-          <label class="switch-wrap"><input type="checkbox" id="schoolOnly" checked><span class="switch-visual"></span><span>Nur aktueller Schulstoff</span></label>
+          <label class="switch-wrap"><input type="checkbox" id="schoolOnly" checked><span class="switch-visual"></span><span>Schulstoff (7)</span></label>
           <div class="filter-divider" aria-hidden="true"></div>
           <fieldset class="column-filters" id="columnFilters"><legend>Spalten anzeigen</legend></fieldset>
         </div>
@@ -66,7 +66,7 @@
         </div>
         <div class="settings-card">
           <div class="settings-title-line"><h2>Stell dir dein Set zusammen</h2><span class="settings-tag">YOUR GAME / YOUR RULES</span></div>
-          <div class="settings-top"><div class="setting-label">01 <strong>Zeitformen</strong></div><div class="settings-select-all"><button class="link-button" type="button" id="selectSchool">Schulstoff</button><span class="dotsep">·</span><button class="link-button" type="button" id="selectAll">Alle</button><span class="dotsep">·</span><button class="link-button" type="button" id="selectNone">Keine</button></div></div>
+          <div class="settings-top"><div class="setting-label">01 <strong>Zeitformen</strong></div><div class="preset-controls" role="group" aria-label="Zeitformen auswählen"><button type="button" data-preset-target="practice" data-preset="school">Schulstoff (7)</button><button type="button" data-preset-target="practice" data-preset="all">Alle (13)</button><button type="button" data-preset-target="practice" data-preset="none">Reset</button></div></div>
           <div id="tenseChoices" class="tense-choices" aria-label="Zeitformen auswählen"></div>
           <div class="settings-bottom"><div class="difficulty-control"><div class="setting-label">02 <strong>Schwierigkeit</strong></div><div class="difficulty-options" role="radiogroup" aria-label="Schwierigkeit wählen">
             <label><input type="radio" name="difficulty" value="easy" checked><span>Easy <small>Leicht</small></span></label>
@@ -98,7 +98,7 @@
         </div>
         <div class="checkin-toolbar">
           <div><p class="section-kicker">SELBSTEINSCHÄTZUNG</p><h2>Deine Lern-Matrix<span class="period">.</span></h2><p>Markiere <strong>Kann ich</strong> oder <strong>Üben</strong>. Mit <strong>?</strong> kannst du dich selbst überprüfen: erst überlegen, dann die Lösung aufdecken.</p></div>
-          <div class="checkin-tools"><fieldset class="checkin-scope"><legend>Zeitformen anzeigen</legend><div class="scope-buttons"><button type="button" data-checkin-scope="school">Schulstoff (7)</button><button type="button" class="is-active" data-checkin-scope="all">Alle (13)</button></div></fieldset><button type="button" class="checkin-reset" id="resetCheckin">Zurücksetzen ↺</button></div>
+          <div class="checkin-tools"><fieldset class="checkin-scope"><legend>Zeitformen anzeigen</legend><div class="preset-controls" role="group" aria-label="Zeitformen anzeigen"><button type="button" data-preset-target="checkin" data-preset="school">Schulstoff (7)</button><button type="button" data-preset-target="checkin" data-preset="all">Alle (13)</button><button type="button" data-preset-target="checkin" data-preset="none">Reset</button></div></fieldset><button type="button" class="checkin-reset" id="resetCheckin">Markierungen löschen ↺</button></div>
         </div>
         <div class="checkin-table-wrap" aria-label="Selbsteinschätzung für alle Zeitformen">
           <div class="checkin-table" id="checkinTable"><p class="loading">Lade Lern-Matrix…</p></div>
@@ -113,7 +113,7 @@
         </div>
         <div class="lab-setup" id="labSetup">
           <div class="lab-panel-head"><div><p class="section-kicker">MISSION SETUP</p><h2>Dein nächster Fall<span class="period">.</span></h2></div><span class="settings-tag">ONE ROUND / NO PRESSURE</span></div>
-          <div class="lab-setting-row"><strong>01 / Zeitformen</strong><div class="lab-batch"><button type="button" data-lab-preset="school">Schulstoff</button><button type="button" data-lab-preset="all">Alle 13</button><button type="button" data-lab-preset="none">Keine</button></div></div>
+          <div class="lab-setting-row"><strong>01 / Zeitformen</strong><div class="preset-controls" role="group" aria-label="Zeitformen auswählen"><button type="button" data-preset-target="lab" data-preset="school">Schulstoff (7)</button><button type="button" data-preset-target="lab" data-preset="all">Alle (13)</button><button type="button" data-preset-target="lab" data-preset="none">Reset</button></div></div>
           <div class="lab-tense-choices" id="labTenseChoices" aria-label="Zeitformen im Satzlabor auswählen"></div>
           <div class="lab-setting-footer"><fieldset><legend>02 / Schwierigkeit</legend><div class="lab-levels" id="labLevels">
             <label><input type="radio" name="labLevel" value="easy" checked><span>Easy <small>1 Satz</small></span></label>

@@ -10,9 +10,9 @@ Eine **fertige, statische Web-App** für deutschsprachige Schülerinnen und Sch�
 - **Regel-Overlay:** Wann? Wer? Hilfsverb? Verbform? Verneinung, Fragen, Signalwörter, Beispiele und typische Fehler.
 - **Test me:** Zeitformen und vier Schwierigkeitsgrade auswählen; Satzkarten werden gemischt. Per Drag-and-drop **oder** Tippen auf das Zielfeld einsortieren.
 - **Ergebnisse:** Jedes Feld zeigt richtige/falsche Zuordnungen; **Show me** öffnet einen Bericht inklusive der falschen Sätze, der korrekten Zeitform und einer Begründung.
-- **Lernstand (03 / Self-Check):** Interaktive Lern-Matrix für **alle 13 Zeitformen** mit fünf Kompetenzen pro Zeitform: Anwendung, Signalwörter, bejahte Sätze, verneinte Sätze, Fragen und Kurzantworten. Jede Kombination kann als **Kann ich** oder **Noch üben** markiert werden; unmarkierte bleiben **Noch offen**. Unter **?** wartet ein Mini-Check mit verdeckter Musterantwort. Die Übersicht zeigt Zähler und Übungsschwerpunkte.
-- **Lernstand-Filter:** Standardmäßig **alle 13 Zeitformen** (65 Kompetenzfelder); optional auf die **7 aktuellen Schulformen** reduzieren (35 Felder). Die Markierungen bleiben beim Umschalten erhalten.
-- **Satzlabor (04 / Clue Hunt):** Ausgewählte Zeitformen, vier Schwierigkeitsgrade, echte Satz- und Story-Fälle. Für jeden Fall Zeitform und Verbform wählen, Hinweise im Text antippen und die passende deutsche Begründung auswählen; bei Difficult die Verbform selbst eintippen. Hilfen, Teilpunkte, direktes Feedback und Fehlerwiederholung.
+- **Lernstand (Self-Check):** Interaktive Lern-Matrix für **alle 13 Zeitformen** mit fünf Kompetenzen pro Zeitform: Anwendung, Signalwörter, bejahte Sätze, verneinte Sätze, Fragen und Kurzantworten. Jede Kombination kann als **Kann ich** oder **Noch üben** markiert werden; unmarkierte bleiben **Noch offen**. Unter **?** wartet ein Mini-Check mit verdeckter Musterantwort. Die Übersicht zeigt Zähler und Übungsschwerpunkte.
+- **Einheitliche Auswahl:** Test me, Lernstand und Satzlabor verwenden die drei Presets **Schulstoff (7)**, **Alle (13)** und **Reset**. Reset leert die Zeitformenauswahl; im Lernstand bleiben vorhandene Markierungen erhalten. Standardmäßig zeigt der Lernstand alle 13 Zeitformen (65 Kompetenzfelder).
+- **Satzlabor (Clue Hunt):** Ausgewählte Zeitformen, vier Schwierigkeitsgrade, echte Satz- und Story-Fälle. Für jeden Fall Zeitform und Verbform wählen, Hinweise im Text antippen und die passende deutsche Begründung auswählen; bei Difficult die Verbform selbst eintippen. Hilfen, Teilpunkte, direktes Feedback und Fehlerwiederholung.
 - **Keine Speicherung:** Fortschritt existiert nur in der gerade geöffneten Browserseite. Ein Neuladen beginnt von vorne.
 - **Inhalte:** 13 Zeitformen, 156 Zuordnungskarten und 104 Satzlabor-Fälle in drei editierbaren JSON-Dateien.
 
@@ -109,10 +109,10 @@ Die App speichert weder Antworten noch Punkte: Beim Neuladen ist die Runde weg. 
 
 ### Lernstand: Inhalt und Bedienung
 
-1. Tab **03 Lernstand** öffnen. **Alle (13)** ist standardmäßig aktiv; bei Bedarf auf **Schulstoff (7)** umschalten.
+1. Tab **Lernstand** öffnen. **Alle (13)** ist standardmäßig aktiv; bei Bedarf auf **Schulstoff (7)** umschalten. **Reset** blendet alle Zeitformen aus, ohne Bewertungen zu löschen.
 2. Pro Zeitform in fünf Themen bewerten: **✓ = Kann ich**, **↻ = Noch üben**, unmarkiert = **Noch offen**. Ein erneuter Klick auf die aktive Bewertung entfernt die Markierung wieder.
 3. Mit **?** einen Mini-Check zu genau dieser Zeitform und Kompetenz öffnen. Erst selbst überlegen, dann **Antwort aufdecken** wählen; erst danach oder direkt die eigene Sicherheit markieren.
-4. Zähler und Fortschrittsbalken zeigen, was sitzt und was noch offen ist. **Zurücksetzen** löscht nach Rückfrage alle Markierungen. **Seite neu laden** löscht den Lernstand ebenfalls sofort.
+4. Zähler und Fortschrittsbalken zeigen, was sitzt und was noch offen ist. **Markierungen löschen** löscht nach Rückfrage alle Bewertungen; **Reset** leert nur die Anzeigeauswahl. **Seite neu laden** löscht den Lernstand ebenfalls sofort.
 5. Das Verhalten ist bewusst **keine benotete Prüfung**, sondern eine Selbsteinschätzung. Die Zuordnungsaufgabe im Tab **Test me** bleibt ein separater Test.
 
 Die Mini-Checks beziehen ihre Erklärung ebenfalls aus `data/tenses.json`. Für Fragen und Kurzantworten hat jede Zeitform einen neuen `checkin`-Block:
