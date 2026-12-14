@@ -1,13 +1,15 @@
 # Lab App — Shared Product, Design & Engineering Specification
 
 > **Reusable reference for building a family of learning Labs**  
-> Version: **1.1** · Reference application: **Tense Lab** (December 2026)  
-> Status: **Product/design specification**, not an executable starter template  
+> Version: **1.2** · Reference application: **Tense Lab** (December 2026)
+> Status: **Implementation contract and one-prompt repository-generation blueprint** (not an already-built starter repository)
 > Primary audience: developers, designers and AI coding assistants building the next Lab
 
 ## 0. How to use this document
 
-Put this file in the root of each new Lab repository as `LAB_APP_SPEC.md`. Supply it to whoever builds the next Lab, together with a short **New Lab Brief** (template in §15). The new implementation **MUST** follow the family-wide requirements marked **MUST** unless the brief explicitly documents an approved deviation.
+Put this file in the root of each new Lab repository as `LAB_APP_SPEC.md`. For a **new project**, attach only this spec to a build prompt such as **“Create a Biology Lab for grade 7 students in Germany”**. The builder MUST derive a New Lab Brief (§15), choose transparent subject-specific defaults where information is missing, and **generate the actual working repository**—not only a plan, sample UI, or folder list. If the user has supplied a New Lab Brief, it takes precedence for subject-specific details. Family-wide requirements marked **MUST** remain in force unless the brief explicitly documents an approved deviation.
+
+**Deliverable contract:** A new Lab request using this spec means: create the folders, working HTML/CSS/JavaScript, original/editable JSON learning content, content validator, static-build and cache-versioning scripts, GitHub Pages Actions workflow, complete license files, a concise README, and local smoke tests **in the same response/work session**. Bundle the generated project as a downloadable ZIP and, where useful, offer individual core files. Do not stop at proposing how to build it. Do not imply that GitHub has been configured or deployment has run unless those actions actually occurred. See **§17 — One-prompt bootstrap contract**.
 
 This specification is based on the **latest Tense Lab project package inspected for this document**, which has four tabs (Überblick, Test me, Lernstand, Satzlabor), the updated three-button selection presets, mobile two-row navigation and GitHub Pages asset versioning. It captures the **shared intended standard**, not a promise that every current Tense Lab detail has already been extracted into reusable components.
 
@@ -36,11 +38,15 @@ The **subject matter, sample questions, correct answers, skills, scoring rules a
 3. **Cool, not cringe.** Editorial typography, restrained color, purposeful motion; avoid cartoon mascots, childish badges, confetti explosions, forced slang and nagging gamification.
 4. **No punishment for mistakes.** Allow retries, reveal *why* something was wrong, and offer targeted practice.
 5. **Works on phones first.** Tap interaction MUST be sufficient; drag-and-drop, hover or precise selection MUST NOT be the only way to play.
-6. **No account and no retained progress.** All scores, answers, selections and self-assessment live in memory of the loaded page and reset on refresh/close.
-7. **Content belongs in editable data files.** Adding a new exercise MUST NOT require modifying JavaScript for an existing exercise type.
-8. **Static-first, dependable and inexpensive.** Vanilla HTML/CSS/JS and static JSON served by GitHub Pages; no backend needed for the community edition.
+6. **Strictly ephemeral in-page session.** All scores, answers, selections, difficulty choices and self-assessment ratings MUST live only in JavaScript memory of the currently loaded page. Reloading, leaving the page or closing its tab starts a completely fresh session. **No** `localStorage`, `sessionStorage`, IndexedDB, cookies, service worker caches, URL/query-encoded progress, remote state or analytics. This is a deliberate user-facing feature, not an implementation accident.
+7. **All teaching content is delivered by JSON at page load.** The app MUST fetch version-controlled, UTF-8 JSON files from `./data/` during initialization (not import content as hard-coded JavaScript objects or inline HTML). Adding an exercise of an existing type MUST require editing JSON only. Missing/malformed data must produce a recoverable error, never a broken navigation shell.
+8. **Four selectable difficulties.** All graded/practice modules MUST expose **Easy · Medium · Hard · Difficult** (same labels and interaction styling). Difficulty is a real exercise-bank filter and changes cognitive demand, not merely a decorative badge. See §6.7 and §7.6.
+9. **Two distinct licensing scopes.** Original educational JSON under `data/` is CC BY-SA 4.0; original application code, CSS, HTML, and first-party assets are **All Rights Reserved**, unless a future explicit license change is approved. Every new repository MUST generate the proper notices and full official CC legal text. See §11.
+10. **Static-first, dependable and inexpensive.** Vanilla HTML/CSS/JS and static JSON served by GitHub Pages; no backend needed for the community edition.
 
 **Non-goals for the shared baseline:** authentication, leaderboards across people, cloud profiles, persistent progress, analytics/tracking, paid subscriptions, native apps, heavy frontend frameworks, and dependency-heavy builds. These require explicit product decisions and potentially different hosting.
+
+**Implementation rule for AI builders:** Do not invent optional accounts, saved-progress features, cloud dependencies or extra monetization infrastructure to make a demonstration feel complete. A **fully working static app with original seed content** is the expected output.
 
 ---
 
@@ -53,12 +59,12 @@ The **subject matter, sample questions, correct answers, skills, scoring rules a
 | Main navigation | Four **conceptual roles**, button/tabs, mobile behavior, selected state | Fourth tab label and optionally explanatory page headings |
 | Learning flow | Overview → recognition practice → self-check → contextual Lab | The subject's teaching rules and exercise mechanics |
 | Topic selector | Same preset/button styling and active-state behavior | `Basis (N)`/`Schulstoff (N)`, `Alle (M)`, `Reset`; actual counts/topics |
-| Difficulty | Easy, Medium, Hard, Difficult | Meaning and content of each level |
+| Difficulty | Four functioning choices: Easy, Medium, Hard, Difficult, persisted only while page is loaded | Subject-specific cognitive demands, bank filtering, initial choice |
 | Feedback | Immediate, specific, non-shaming, retryable | Correctness rules and explanations |
 | Learner/content language | German as the default instructional/scaffolding language for students in Germany; subject content is taught step by step | Target language/notation for authentic examples (e.g. English in Tense Lab); configurable for future Labs |
-| Content | JSON loading, validation and clear IDs | Data schemas and content themselves |
+| Content | JSON fetched on startup, validated IDs/references, subject content never embedded in app logic | Data schemas, concepts, exercises, German explanations and authentic examples |
 | Hosting | GitHub Pages via Actions, static `dist/` | Repository name, page metadata, workflow display name |
-| Legal/privacy | Clear content-versus-code license scope; no session retention | Owner/license notices; third-party materials |
+| Legal/privacy | `data/LICENSE`: CC BY-SA 4.0; root `LICENSE`: All Rights Reserved notice; no persisted learner state | Rights holder identity, attribution to approved third-party sources |
 
 **Do not hard-code “7” or “13” in a shared component.** Those values describe Tense Lab's current content, not the Lab platform. Derive counts from the topic data. Conversely, **do not introduce `01 02 03 04` prefixes in navigation labels**—these were intentionally removed from Tense Lab. Small editorial section indexes *inside* pages are acceptable.
 
@@ -230,6 +236,15 @@ The **design and behavior** of these components are stable across Labs. Implemen
 
 Every interactive module should handle: **loading**, **ready**, **empty selection**, **invalid content**, **activity in progress**, **feedback**, **completed**, **recoverable error** and **retry/new round**. Errors must not break global navigation.
 
+### 6.7 Difficulty control contract (MUST)
+
+- **Test me** and the **Applied Lab** MUST provide a clearly labeled, accessible difficulty selector with exactly **Easy / Medium / Hard / Difficult**. It MUST show the currently selected level, support touch and keyboard use, and use the same visual tokens in both modules. Overview and Lernstand do not need a difficulty selector unless their subject-specific activity benefits from one.
+- The chosen level MUST affect **which JSON exercises are eligible**, and the difficulty's cognitive demands must follow §7.6. Random choice must be balanced across the selected topics. Do not silently substitute exercises at another level; clearly explain when a selection has no eligible content.
+- The initial/default level SHOULD be `easy` unless the Lab Brief specifies otherwise; each exercise has an explicit machine-readable level, not an inferred one.
+- Changing a level before beginning a round MUST update the eligible question pool; changing it mid-round MUST require a clear new-round action or defer until the next round, rather than silently mixing difficulties.
+- Difficulty selection is part of **ephemeral session state**; it MUST reset to the documented default on a full page reload. Changing tabs during the same page load may preserve it.
+- A content validator MUST confirm that each exercise's level belongs to the allowed four values and that every selectable topic/level combination is either supported by real items or handled honestly as unavailable (see §8.5).
+
 ---
 
 ## 7. Learner language, content design, difficulty and pedagogy
@@ -338,6 +353,8 @@ Keep the visible level names: **Easy / Medium / Hard / Difficult**. Their meanin
 
 Display what level changes before a round begins. Keep random selection **balanced across selected topics** so one topic does not dominate because its JSON file has more examples. Don't imply point totals are comparable across different exercise types unless the scoring models actually match.
 
+**Difficulty is a contract, not decoration:** Selecting `hard` MUST cause the generator to draw `hard` cases from the loaded JSON. If the chosen subjects have no matching content, show `Keine passenden Aufgaben für diese Auswahl.` with an actionable option to switch level or topics. Do not fabricate questions in the browser as a fallback or secretly reuse `easy` items.
+
 ### 7.7 Feedback contract (MUST)
 
 The feedback sequence should be **“Deine Antwort → richtige/stronger answer → decisive clue/rule → why the alternative was wrong → try again or continue.”** Give the **short German explanation first**, with more detail on request.
@@ -375,7 +392,10 @@ Before publishing a new concept or case, a reviewer SHOULD be able to answer **y
 
 ### 8.1 Design rules
 
-- Store subject content as **UTF-8 JSON** under `data/` and load with `fetch()` on startup.
+- Store **all original subject explanations, worked examples, practice questions, applied cases, hints and answer rationales** as **UTF-8 JSON** under `data/`. The browser MUST load them using `fetch()` **when the page starts** and construct the study interface from the returned data; do not embed a parallel hard-coded teaching corpus in HTML or JS.
+- A small `data/manifest.json` SHOULD list the subject JSON file paths and their content versions/schema versions, so a new Lab's loader and validator agree which files to expect. This manifest must also be loaded from `./data/` with a relative path. A simpler hardcoded list of *file paths only* in app code is acceptable for a small Lab, but subject content itself is not.
+- Initialize an **unblocked navigation shell immediately**, then load the manifest and content asynchronously. Show loading states and helpful German errors. Prevent invalid exercise start until required data is ready; avoid uncaught promises and silent failure.
+- Use relative fetch URLs (e.g. `./data/topics.json`) suitable for repository-subpath hosting; use `cache: 'no-store'` or a carefully documented content-versioning strategy so new published JSON is fetched when the site is reloaded.
 - Maintain stable, human-readable topic and exercise IDs; references between files MUST validate.
 - Content must be editable by contributors without coding knowledge. Document each JSON schema and at least one fully valid example in the Lab README.
 - Split **subject definitions** from **exercise banks**, so a concept can be explained in one place and reused across multiple activities.
@@ -396,7 +416,26 @@ Before publishing a new concept or case, a reviewer SHOULD be able to answer **y
 
 **Do not carry over English-grammar-specific schema fields** such as `era`, `track`, `correctForm` or `signal` into a science/history/math Lab unless they truly fit. Use a new subject schema and update the validator. Preserve the **data first, validation first** architectural principle.
 
-### 8.3 Example *generic* content schema for a future Lab (proposal, not Tense Lab's existing schema)
+### 8.3 Optional, recommended content manifest (target standard)
+
+Generate `data/manifest.json` for new Labs when practical. The manifest contains **file references and schema metadata, not learner state**:
+
+```json
+{
+  "schemaVersion": 1,
+  "contentVersion": "1.0.0",
+  "language": "de",
+  "files": {
+    "topics": "./data/topics.json",
+    "practice": "./data/practice.json",
+    "cases": "./data/cases.json"
+  }
+}
+```
+
+Paths here are resolved relative to the site's page/root, not relative to the JSON file itself. `cases` is only required when the Lab includes a separate applied-case bank (the four-tab baseline normally does). The validator MUST verify referenced files exist and contain expected structures. **Do not store or write progress into the manifest.**
+
+### 8.4 Example *generic* content schema for a future Lab (proposal, not Tense Lab's existing schema)
 
 `data/topics.json`:
 
@@ -435,7 +474,9 @@ Before publishing a new concept or case, a reviewer SHOULD be able to answer **y
 
 An applied Lab may have a separate `data/cases.json` schema tailored to its particular mission. Decide that schema **after** designing the interactive learning mechanic. Avoid forcing every future Lab into one generic question format.
 
-### 8.4 Small content checklist
+### 8.5 Small content checklist
+
+New repositories MUST include a generator-friendly validation script that checks: valid JSON; required manifests/files; globally or schema-appropriate unique IDs; valid topic references; exact difficulty values (`easy`, `medium`, `hard`, `difficult`); nonempty German explanations; sensible answer references; no missing images/resources; adequate coverage for offered presets and levels. It MUST fail with a nonzero exit code and informative file/ID diagnostics before GitHub Pages deployment.
 
 Each published case should pass: valid ID, selected topic exists, valid difficulty, **student-facing instruction in accessible German**, one clear intended solution or explicit multi-answer policy, plausible distractors, useful non-spoiling hint, **reasoned German explanation**, authentic/correct target-language example, appropriate level and vocabulary, no copied third-party worksheet passages without rights, accessible interactive fragments, no personal data. Apply the full human editorial checklist in §7.8.
 
@@ -448,14 +489,16 @@ The **current Tense Lab** uses a small static architecture. Start future Labs wi
 ```text
 my-next-lab/
 ├── index.html                     # Semantic shell, navigation, four sections, dialogs
-├── README.md                      # User-facing documentation for this Lab
-├── LAB_APP_SPEC.md                # This family-wide specification
-├── LICENSING.md                   # Explicit legal scope when applicable
+├── README.md                      # Concise, subject-specific edit/test guide
+├── LAB_APP_SPEC.md                # Full family-wide specification, v1.2
+├── LICENSE                        # Proprietary / All Rights Reserved notice; excludes data/
+├── LICENSING.md                   # Explicit legal scopes, attributions and future-license note
 ├── assets/
 │   ├── style.css                  # Shared tokens, layout, responsive rules, component styling
 │   └── app.js                     # UI, navigation, state, content loading, activities
 ├── data/
-│   ├── LICENSE                    # CC BY-SA 4.0 if these are creator-owned open materials
+│   ├── LICENSE                    # COMPLETE official CC BY-SA 4.0 legalcode.txt, verbatim
+│   ├── manifest.json              # JSON loading/validation inventory (recommended)
 │   ├── topics.json                # Subject concepts (example name)
 │   ├── practice.json              # Practice exercises (example name)
 │   └── cases.json                 # Optional contextual challenges (example name)
@@ -472,7 +515,9 @@ The Tense Lab filenames are `validate_cards.py`, `tenses.json`, `cards.json`, an
 **Engineering choices:**
 
 - Vanilla HTML, CSS and JavaScript. No build pipeline/framework necessary for the baseline.
-- State in JS memory (`Set`, objects, arrays) and `fetch()` for local JSON. No cookies, `localStorage`, `sessionStorage`, IndexedDB or external analytics.
+- **One in-memory application state** (ordinary JS objects, arrays, `Set` and/or `Map`) per loaded page; **no** cookies, `localStorage`, `sessionStorage`, IndexedDB, service worker, Browser Cache API, analytics, URL-carried scores or remote learner-state endpoint. This includes preset selection, current difficulty, answers, scores, progress and Lernstand ratings.
+- On initial page load, construct the app with documented defaults; switching modules retains memory, while a **full reload, tab close, or navigation away destroys all progress**. Browser-back behavior must not be used to circumvent the explicit no-persistence promise. If browser bfcache restoration could preserve sensitive in-page state, deliberately reinitialize on restoration, or document/test the mitigation.
+- `fetch()` local JSON on every fresh page initialization; this is **content retrieval, not learner-data collection**. The app NEVER writes to JSON in the browser.
 - Use `defer` for app JS, early event binding for navigation, and clear content loading/error states.
 - Prefer simple functions and small modules over framework machinery. A growing Lab MAY split `app.js` into `core/`, `components/`, and `labs/` modules, provided the deployed output remains static and the same UX is retained.
 - Explicitly test that a failed `fetch()` does not make the entire interface unresponsive.
@@ -517,6 +562,7 @@ jobs:
           mkdir -p dist
           cp index.html dist/
           cp -R assets data dist/
+          cp LICENSE LICENSING.md dist/
           python3 scripts/stamp_assets.py dist/index.html "$GITHUB_SHA"
           touch dist/.nojekyll
       - name: Configure GitHub Pages
@@ -548,7 +594,8 @@ The versions above reproduce the **reference project** as inspected, not a promi
 
 - `scripts/stamp_assets.py` inserts `?v=<12-char-commit-SHA>` on **exactly** `./assets/style.css` and `./assets/app.js` in the deployed `index.html`; the checked-in source can remain unchanged.
 - If a new Lab adds more entry-point CSS/JS, update the script and its expected asset count together. A failed stamp must fail deployment rather than silently ship stale assets.
-- Reference Tense Lab loads its JSON with `fetch(relativePath, { cache: 'no-store' })`; maintain equivalent freshness behavior for editable learning data.
+- Reference Tense Lab loads its JSON with `fetch(relativePath, { cache: 'no-store' })`; maintain equivalent freshness behavior for editable learning data. **Do not confuse HTTP content caching with student-progress storage:** responses may pass through normal browser/network handling, but no learning progress or personally identifying activity may be persisted.
+- The public deployed artifact MUST include `LICENSE`, `LICENSING.md`, and `data/LICENSE` (in addition to static runtime files) so the footer's license links work. Do not deploy a root `LICENSE` claiming ownership of `data/` licensed under CC.
 - `.nojekyll` is included in `dist/`.
 - Avoid absolute URLs rooted at `/` because GitHub project Pages commonly live below `/repository-name/`.
 - Test the published page, not only local `file://`; JSON `fetch()` requires a webserver and can fail on `file://`.
@@ -579,12 +626,32 @@ The static community app fits GitHub Pages. **Do not assume GitHub Pages is suit
 - Avoid placing student names, school data, contact details or personal stories in public exercise JSON.
 - Hosting providers (including GitHub) may independently process standard service logs; do **not** claim that network-level logs cannot exist.
 
-**Licensing scope, based on the current Tense Lab licensing direction:**
+**Mandatory two-scope licensing policy — current Lab family baseline:**
 
-- Creator-owned **educational content in `data/`**: intended under **Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)**, with `data/LICENSE` and an explicit repository notice. Confirm rights before licensing individual files.
-- **Application code, styles and original app assets**: currently **All Rights Reserved** in Tense Lab, pending a separately decided community/commercial license. **Do not automatically add MIT, GPL, PolyForm or any other software license to a new Lab.**
-- Avoid treating a general CC license as a license to the whole software repository; document the boundary explicitly. Respect third-party licenses and do not republish a teacher's worksheet without permission.
-- This document specifies the intended repository policy; it is **not legal advice** or a substitute for the actual license texts.
+1. **`data/LICENSE`: Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0).** For original educational JSON files and author-owned educational data in `data/` (including `manifest.json` if it is original project material). Generate the **full, unmodified official legal text**, not a short summary or AI-rewritten replacement, from [Creative Commons' plain-text legal code](https://creativecommons.org/licenses/by-sa/4.0/legalcode.txt). An AI builder MUST retrieve the authentic text from that official source or use a separately verified exact local copy. If it cannot access or verify the text, **report the missing file as a release blocker**; never pretend that a brief license notice is a complete CC license.
+2. **Root `LICENSE`: Proprietary / All Rights Reserved copyright notice.** Cover original application HTML, JavaScript, CSS, visual assets, scripts and other first-party software materials **excluding** the `data/` CC BY-SA material and any separately licensed dependencies. This is a copyright/reservation notice, **not an open-source software license**, and it MUST NOT purport to change the CC terms for `data/`.
+3. **Root `LICENSING.md`: Clear human-readable scope and attribution.** State the two scopes, link to `data/LICENSE` and root `LICENSE`, state the copyright holder and year, identify excluded or third-party assets, explain that the website can be freely *used* as deployed but source reuse is not broadly licensed, and say that commercial/community licensing of the app may be considered later. A future alternative app license must be an explicit owner decision, never silently selected by a generator.
+4. **Root README + footer:** Show a short, consistent notice such as `Lerninhalte: CC BY-SA 4.0 · Anwendung: Alle Rechte vorbehalten` with functioning links to the license files. The school/student audience should not encounter a misleading blanket “open source” claim.
+5. **Rights review:** Before publishing, verify that educational content and artwork can legally be licensed (including copied teacher worksheets, photographs and external code). Do not apply CC BY-SA to material whose rights the publisher does not hold. User-supplied copyright holder identity is the only acceptable source for personal/company attribution; if absent, generate a clearly labeled **rights-holder TODO** in an unpublished draft and flag it for completion rather than inventing a name. The app should still be fully generated and runnable locally.
+
+**Safe example of a root `LICENSE` notice (replace the owner before publication):**
+
+```text
+Copyright (c) 2026 [COPYRIGHT HOLDER]. All rights reserved.
+
+Except for original educational materials under data/ (licensed
+separately under CC BY-SA 4.0 as described in data/LICENSE),
+the original application software and first-party assets in this
+repository are proprietary. No general permission is granted to
+copy, modify, distribute or commercially exploit those materials,
+except as permitted by applicable law or separately granted in writing.
+
+Third-party components retain their own licenses. See LICENSING.md.
+```
+
+This text is a **proposed proprietary notice**, not a substitute for legal review. Do **not** invent or paraphrase the CC BY-SA legal code. A builder should create all three files as repository artifacts; verify that the actual generated file bytes are present, not merely promise to add them.
+
+**Future change policy:** Application licensing may evolve to a non-commercial or dual-license model after owner review. Existing CC BY-SA 4.0 grants for data remain governed by their terms; a later app license change does not automatically relicense the data. Avoid treating the root notice as a license to the whole repository. This document is **not legal advice**.
 
 ---
 
@@ -605,6 +672,8 @@ A new Lab is ready to ship when these acceptance checks pass:
 ### 12.2 Learning experience
 
 - [ ] Overview has understandable **German** quick summaries and detailed explanations for the target age group.
+- [ ] Both practice modules have visible **Easy / Medium / Hard / Difficult** selectors; switching them actually changes eligible JSON content. Active level is accessible and highlighted.
+- [ ] Each difficulty has real, reviewed exercises for the offered topics, or a clear unavailable-content state. No silent fallback to easier items.
 - [ ] Practice draws from user-selected topics and four difficulty levels.
 - [ ] Self-check has meaningful topic-specific skill dimensions and a reveal-answer mini-check.
 - [ ] Applied Lab offers real decisions, feedback with reasoning and retry.
@@ -618,10 +687,13 @@ A new Lab is ready to ship when these acceptance checks pass:
 
 ### 12.3 Technical, privacy and publication
 
-- [ ] All subject-specific text/exercises are in version-controlled JSON or documented configuration.
+- [ ] All subject-specific explanations, examples, questions, hints and answer feedback are in version-controlled JSON and **fetched from `./data/` on startup**, not hard-coded in JS or HTML.
+- [ ] A new content entry is usable after editing JSON and redeploying, with **no app-source modification** for existing exercise types.
+- [ ] A complete `data/LICENSE` (verified official CC BY-SA 4.0 legal text), root proprietary `LICENSE` and `LICENSING.md` are actually present and links work on GitHub Pages.
 - [ ] Validator passes valid fixtures and rejects malformed/unknown references.
 - [ ] Page navigation works even when JSON loading fails.
-- [ ] Browser refresh resets the whole session; no local/session storage or tracking.
+- [ ] Browser refresh, close and leave/re-enter reset **all** progress, difficulty, topic selection and ratings; switching tabs within one loaded page retains them.
+- [ ] No storage APIs, cookies, service workers, remote progress endpoint, analytics or persistent URL state are used.
 - [ ] Relative asset/JSON URLs work when deployed under a repository subpath.
 - [ ] GitHub Actions pipeline validates, stamps assets, uploads and deploys a static `dist/` artifact.
 - [ ] New JSON content appears after deployment without users being stuck on stale JS/CSS.
@@ -636,9 +708,12 @@ A new Lab is ready to ship when these acceptance checks pass:
 4. Start, complete and replay a practice round; test a wrong answer.
 5. Mark self-check skills, filter topics, verify marks remain, and test the separately confirmed clear action.
 6. Complete one applied case, deliberately miss an answer, review feedback, retry.
-7. Reload: progress must be gone and initial defaults restored.
-8. Introduce a malformed JSON fixture in CI: build must fail before deployment.
-9. Inspect browser console and narrow screen: no script errors or clipped fourth tab.
+7. Change Easy to Difficult: verify the eligible case bank, UI highlight and scoring behavior change; verify no hidden difficulty fallback.
+8. Reload: **all** progress, previous choices, self-check marks and difficulty must be gone and initial defaults restored.
+9. Edit a JSON exercise, reload and verify that the new exercise appears with no JS edit; break a JSON file and confirm the page remains navigable with an error.
+10. Introduce a malformed JSON fixture in CI: build must fail before deployment.
+11. Inspect browser console and narrow screen: no script errors or clipped fourth tab.
+12. Verify root `LICENSE`, `LICENSING.md`, `data/LICENSE` are in the generated project, and the published URLs open the expected files.
 
 ---
 
@@ -664,6 +739,11 @@ These record **why** the shared standard exists, so future work does not acciden
 | ADR-14 | Purposeful restrained design | Age-appropriate for young teens without infantilizing the learning experience |
 | ADR-15 | Three-question content scaffold + layered German explanations | Makes **wer/was → wie → wann/wofür** explicit, with examples and reasoning rather than a label-only fact sheet |
 | ADR-16 | Explicit educational-language fields and human editorial review | JSON correctness alone cannot guarantee pedagogically accurate, age-appropriate explanations or non-ambiguous grammar cases |
+| ADR-17 | One-prompt bootstrap generates a complete working repo | Future Labs should not require restating folder, UX, license, deploy and privacy requirements in every new prompt |
+| ADR-18 | Explicit in-memory-only learner state | Avoids hidden persistence for minors; guarantees fresh page load means fresh session, even if it is less convenient for multi-day study |
+| ADR-19 | JSON fetched at page start, not bundled into app logic | Non-programmers can add content, CI can validate it and code/design remain reusable across subjects |
+| ADR-20 | License files generated with strict scope separation | Open CC BY-SA learning content can coexist with proprietary app software without accidentally granting app rights |
+| ADR-21 | Difficulty controls must filter actual exercises | Students need predictable, meaningful levels, not cosmetic switches or arbitrary fallback behavior |
 
 ---
 
@@ -676,7 +756,8 @@ These record **why** the shared standard exists, so future work does not acciden
 5. **Implement practice mechanics** appropriate to the subject and four level definitions.
 6. **Define the self-check skills** relevant to this subject, retaining the shared rating UX.
 7. **Design the contextual Lab** around the subject's distinctive cognitive task—not a copy of Satzlabor if clues/verb forms don't apply.
-8. **Create JSON schemas, seed examples and validator**. Include representative content for every supported topic and level.
+8. **Generate complete subject JSON, optional content manifest, schemas and validator**. At least one real case per offered topic and difficulty (ideally multiple) and substantive German explanations; no dummy lorem-ipsum questions.
+8a. **Generate root `LICENSE`, `LICENSING.md`, and unmodified official `data/LICENSE`**; stop and flag a release blocker if rights holder identity or license text authenticity cannot be confirmed.
 9. **Wire a single-page session state model**, accessible input controls, retries, modal explanations and errors.
 10. **Adopt the exact GitHub Actions pattern** from §10; run automated and manual smoke tests from §12.
 11. **Confirm content rights, licenses, and privacy assertions**, then deploy.
@@ -691,10 +772,12 @@ Copy this block into a new message or `NEW_LAB_BRIEF.md` alongside this spec.
 ```markdown
 # New Lab Brief
 
-Reference specification: LAB_APP_SPEC.md v1.1
+Reference specification: LAB_APP_SPEC.md v1.2
 
 Lab name:
 One-sentence subject description:
+Copyright holder name (required before publishing; do not infer):
+Suggested number of initial topics (default: 6–8):
 Audience (age, school grade, region/country, learner language needs):
 Main curriculum / exam objectives:
 Instruction and explanation language (default): German
@@ -713,27 +796,31 @@ Test me — what must a student recognize or match?:
 Lernstand — which 4–7 skills should students self-assess?:
 Applied Lab tab label:
 Applied Lab — what decisions/evidence/problem-solving does a case require?:
+Default difficulty (default: Easy):
 Difficulty definitions for Easy / Medium / Hard / Difficult:
+Minimum validated exercise coverage per selected topic and level (default: at least 1 real item, preferably 2+):
 
 Seed content needed per topic and difficulty:
 Per-concept content fields (short German meaning, method/form, when/why, example, counterexample):
 Exercise hints and German feedback requirements:
 Editorial reviewer / quality-assurance approach (§7.8):
-Content sources and copyright status:
+Content sources and copyright status (must support CC BY-SA 4.0 for original data):
+Use family baseline licensing? (default: yes; data CC BY-SA 4.0, app All Rights Reserved):
 Data files / content schema preferences:
 Known misconceptions or ambiguous cases to avoid:
 
 Lab-specific accent/illustration (optional; keep shared base design):
 Any approved deviations from LAB_APP_SPEC.md:
-Repository name:
-Planned public/private status and licensing scope:
+Repository name (default: slug of Lab name):
+Planned public/private status and licensing scope (default: publicly accessible free learning site; repo visibility owner's choice):
+Any existing repository or files to preserve (optional):
 
 Acceptance: shared UX + accessibility + privacy + GitHub Pages pipeline from LAB_APP_SPEC.md.
 ```
 
-### Copy/paste instruction for an AI builder
+### Copy/paste instruction for an AI builder — **full repository generation**
 
-> **Build a new educational Lab using `LAB_APP_SPEC.md` as the authoritative product/design/engineering reference and the accompanying New Lab Brief as the subject-specific source of truth. The learning audience is students in German schools; German is the default language for explanations, prompts, hints and feedback. If the Lab teaches a foreign language, practice sentences must be authentic in that target language, as in Tense Lab (German teaching English). Explain every concept with a clear, age-appropriate what/who → how → when/why scaffold, examples, and reasoned feedback (§7); do not merely translate the interface. Preserve the four navigation roles, Lab family visual tokens, mobile 2 × 2 navigation, unified presets, session-only state, accessible tap-first games, JSON-driven content and GitHub Pages validate/deploy workflow. Replace all Tense Lab-specific grammar content, IDs, challenge logic and label counts. Provide working source files, content validation, a README, sample data, and a deployable static site. If there is a conflict, keep the family invariant unless the brief explicitly records a deviation.**
+The full, reusable prompt and acceptance/delivery rules are in **§17**. An attached copy of `LAB_APP_SPEC.md` v1.2 plus a subject sentence is sufficient to trigger those rules; the New Lab Brief is optional. Do not make the user copy §17 as well.
 
 ---
 
@@ -745,6 +832,80 @@ Acceptance: shared UX + accessibility + privacy + GitHub Pages pipeline from LAB
 
 **v1.1 change (December 2026):** Made the German-school learner explicit, established German scaffolding versus English target-language content, added the three-question pedagogical content scaffold, layered concept/exercise structure, copy examples, editorial QA and two content-related ADRs.
 
+**v1.2 change (December 2026):** Promoted difficulty, ephemeral-only state, JSON-on-load and split licenses to non-optional build contracts; defined exact license artifact requirements and source verification; extended GitHub Pages packaging/QA; added one-prompt repository generation procedure, deliverables and a short reusable creation prompt (§17).
+
 **Maintenance rule:** update this file deliberately when a *family-wide* component or behavior changes (e.g. a new navigation pattern), bump the spec version, and record a new ADR. Subject-specific changes should stay in the individual Lab's README/brief/data, not inflate the shared specification.
 
 **Success condition:** A learner switching from Tense Lab to another Lab instantly recognizes the layout, navigation, selection controls, feedback, self-check, privacy expectations and basic interactions—even though the content and applied challenge are entirely new.
+
+---
+
+## 17. One-prompt bootstrap contract — generate a full new Lab from this spec
+
+> **Purpose:** With **this single spec attached** and a request such as “Make a Fractions Lab for students in German schools”, an AI coding assistant MUST create a **real, locally runnable, deployable GitHub Pages application**. Do not require the user to remember the navigation design, project folders, licenses, GitHub workflow, session model or pedagogical rules.
+
+### 17.1 Minimal input and assumptions
+
+The only essential subject inputs are **Lab name/subject** and, if the requester has one, a short educational goal. When omitted, default to the Tense Lab audience (German-speaking 12–13-year-old grade-7 students), German instructional language, accessible subject terminology, four navigation roles and standard design tokens. Reasonable initial curriculum topics can be chosen from widely taught concepts, clearly labeled as initial suggestions. Record assumptions in `README.md` or `NEW_LAB_BRIEF.md`.
+
+- If the user provides handouts or a curriculum, use them **to identify topics and learning goals**, not to copy copyrighted passages, images or proprietary exercise banks.
+- If the copyright holder's name is missing, **generate all technical files and draft license files anyway** but flag the pending owner attribution prominently. Do not invent ownership or assert production-ready rights review.
+- Do not require a separate subject brief as a precondition; derive and save `NEW_LAB_BRIEF.md` from the request and document reasonable defaults.
+- Do not re-use Tense Lab-specific tense sentences, labels, grammatical logic or misleading subject-specific metaphors in a different Lab.
+- If this is an **update to an existing Lab**, preserve the user's existing license files, ownership details, JSON, repository structure and workflow where feasible; supply a minimal patch plus an updated ZIP, rather than silently overwriting local customizations.
+
+### 17.2 Files that the generator MUST actually create
+
+1. `index.html` — fully functional four-tab responsive navigation, real accessible controls, subject-relevant hero, dialogs, loading and error states, linked license notices.
+2. `assets/style.css` — the **shared** visual tokens, responsive layout, selected-state button styles, mobile 2 × 2 nav, keyboard focus, reduced-motion handling.
+3. `assets/app.js` — browser-only app shell, dynamically fetched JSON, topic presets, functional four-level difficulty control(s), interactive exercises, feedback, reports, self-assessment, ephemeral session state. If additional files are necessary, generate and deploy them too.
+4. `data/manifest.json` (recommended), `data/topics.json`, `data/practice.json`, and `data/cases.json` (or clearly documented subject equivalents) — original, meaningful content with **correct answers, German explanations, hints, and real exercise coverage for all offered difficulties**. No English-grammar-only fields unless teaching English.
+5. `data/LICENSE` — **the complete official CC BY-SA 4.0 plain-text legal code**, unmodified and actually present; `LICENSE` — correctly scoped application **All Rights Reserved** notice; `LICENSING.md` — readable distinction, rights holder, links and third-party acknowledgments.
+6. `scripts/validate_content.py` — schema/reference/difficulty/coverage checks with a nonzero exit for broken content; `scripts/stamp_assets.py` — fail-safe cache-busting for every generated CSS/JS entry point.
+7. `.github/workflows/deploy.yml` — working GitHub Pages **validate → package → deploy** automation, preserving repository-subpath compatibility and distributing the three licensing files.
+8. `README.md` — concise summary, features, keyboard/touch controls, exact local test commands, how to add JSON content, schema examples, license boundary, ephemeral-session promise and GitHub Pages Actions notes. **Omit** lengthy beginner chapters about creating/uploading a repository.
+9. `LAB_APP_SPEC.md` — a copy of this versioned family standard; `NEW_LAB_BRIEF.md` — the concrete assumptions/choices and subject-specific rules used for the generated Lab.
+
+All referenced assets must exist. Do not generate dead links, dummy buttons, placeholder exercises, unreachable routes or calls to unsupported backend services. Keep legal source files out of the training JSON structure if doing so would break the loader.
+
+### 17.3 Content-generation rules for the first release
+
+- Default to approximately **6–8 meaningful topics**, with a clear **Schulstoff/Basis** subset and a broader **Alle** set. For smaller subjects, use fewer real topics rather than invented filler.
+- Each concept receives a German **quick explanation, how-to/recognition guidance, when/why to use it, one worked example and a common mistake/contrast** when relevant.
+- Seed **at least one correct, substantive practice item per topic × difficulty combination offered**; two or more per combination is better for randomized rounds. Applied cases may have different coverage, but **do not offer an empty difficulty/topic pair without telling the learner**. Generate original case feedback in German.
+- Ensure lessons and explanations are pedagogically truthful, not just structurally valid. Numeric or scientific exercises must be checked computationally where possible. Any uncertain curriculum assumption goes in the subject brief.
+- Store the content only in editable JSON, with stable IDs. The only hard-coded strings in `app.js` should be shared UI labels, error messages, file paths and generic interaction copy—not substantive school subject content.
+
+### 17.4 Working-state behavior before delivering
+
+The builder MUST implement and verify these examples:
+
+- On page open: render navigation immediately, then fetch the JSON inventory and topic/exercise files; if loading fails, keep tabs accessible and show an actionable error.
+- Preset buttons **Schulstoff/Basis (N)**, **Alle (M)** and **Reset** work in Test me, Lernstand and the Applied Lab, with visually and programmatically marked selected presets; Überblick offers the consistent school filter.
+- **Easy / Medium / Hard / Difficult** controls are present in Test me and the Applied Lab and truly select different difficulty-tagged content.
+- Students can attempt real problems, see correctness **plus the German explanation**, retry, and inspect results. Lernstand remembers ratings across in-page tab/filter switches but does not mistake self-ratings for measured mastery.
+- Closing, navigating away or **reloading** the page resets **all** learner state; no persisted progress, saved answers, storage mechanisms, analytics, accounts or network-side submissions exist.
+- New JSON items can be added in GitHub and appear when the site is refreshed/redeployed without changes to the JavaScript for the same exercise type.
+- 320 px phones and desktop both show four reachable tabs and usable game controls; touch, mouse and keyboard interaction work without drag-only tasks.
+
+### 17.5 Build, review and delivery requirements
+
+The generator MUST:
+
+1. Create all files on disk and validate JSON syntax/links/identifiers with its generated script.
+2. Run local static serving and, where tooling allows, verify navigation, loading, presets, level switching, feedback, a wrong-answer path and reset-on-reload in a browser at mobile and desktop sizes. If live browser tests aren't possible, state exactly what was and wasn't tested.
+3. Assemble a real `dist/` output via the documented build path; verify relative URLs and stamped assets, and the presence of the root and data licenses in `dist/`.
+4. Provide a **downloadable complete repository ZIP** and the actual `README.md` and `NEW_LAB_BRIEF.md`; list any known limitations or manual reviewer actions (especially copyright-holder identification and pedagogical review).
+5. **Never claim to have published to GitHub or enabled Pages** unless those actions were actually carried out. Creating the workflow is part of bootstrapping; activating GitHub repository settings remains an explicit owner action.
+
+### 17.6 Short new-Lab prompt — copy and use verbatim
+
+> **Create a new [SUBJECT] Lab named [LAB NAME] for students in German schools. Follow the attached `LAB_APP_SPEC.md` (v1.2) as an executable specification, including §17. Generate the complete, working GitHub Pages repository with all actual folders/files, original German-guided JSON learning content, four interactive tabs, four real difficulty levels, session-only progress with no persistence, runtime JSON loading, validation scripts, deployment workflow, and the dual-scope repository licensing (`data/` = CC BY-SA 4.0; application = All Rights Reserved). Make content age-appropriate and explanatory rather than rote. Derive and include a `NEW_LAB_BRIEF.md` using sensible documented assumptions. Produce a downloadable ZIP and README, run available tests, and clearly identify any remaining owner-only actions. Do not stop at a proposal or ask me to set up the folder structure myself.**
+
+### 17.7 Shared standard versus unique subject — final check
+
+**Shared:** Brand system, color tokens, 4 tabs and purpose, mobile layout, accessibility, topic presets, 4 difficulties, German instructional voice, JSON-driven learning content, in-memory-only session, license boundaries, validation and GitHub Pages Actions.
+
+**Unique:** Lab name, subject map, groupings, teaching rules, German explanations, target-language examples, subject-specific skills, exercise mechanics, scoring details, misconceptions and applied-case storytelling.
+
+The new Lab is successful when students recognize the environment **immediately** yet learn a genuinely different subject by doing meaningful new tasks.
